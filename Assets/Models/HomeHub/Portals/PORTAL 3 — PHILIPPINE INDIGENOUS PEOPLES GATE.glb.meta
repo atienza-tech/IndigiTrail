@@ -2,7 +2,27 @@ fileFormatVersion: 2
 guid: 5e51096b421adf849b92d2b9ff9325e9
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_material_a8ca6c89-e285-42e5-831c-46e308a1fff3
+    second: {fileID: 2100000, guid: f14ad26124df79a4b95faacf700ff96a, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+3+\u2014+PHILIPPINE+INDIGENOUS+PEOPLES+GATE_basecolor.jpg"
+    second: {fileID: 2800000, guid: 89efc8e0203e5b84883735279c997e0e, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+3+\u2014+PHILIPPINE+INDIGENOUS+PEOPLES+GATE_normal.jpg.normal"
+    second: {fileID: 2800000, guid: 188f1149ec9a3a74e9f1c3221fbcc4d2, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+3+\u2014+PHILIPPINE+INDIGENOUS+PEOPLES+GATE_rm.jpg.standard"
+    second: {fileID: 2800000, guid: 0dca66871e4fdad46bf521182ae587ea, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 71bc63c9dfaf0e943a913cad18f1a28c
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_5058650e-ee0f-40fb-aca4-37b46c0d093a
+    second: {fileID: 2100000, guid: 32dbf9bc27a9b324ca0024f003b6a407, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: Entrance_basecolor
+    second: {fileID: 2800000, guid: 93d0d3b17304a9d45893279864229c01, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

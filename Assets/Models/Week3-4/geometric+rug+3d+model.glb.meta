@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 7f8b23003f9da8c42a02baa8a0e77601
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_d846425b-f8dc-4d0d-9f4d-dd39e91d3af6
+    second: {fileID: 2100000, guid: 3f2678f035e2d2e439220c250b1080d5, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: geometric_rug_3d_model_basecolor
+    second: {fileID: 2800000, guid: d26befe2a4e217a429784e7c6355af55, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

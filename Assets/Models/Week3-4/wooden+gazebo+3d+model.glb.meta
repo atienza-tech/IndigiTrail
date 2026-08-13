@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 78c309428c6bf4947ac4098d42888c8f
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_c953626f-dd4d-44b5-8966-a439e404bb4c
+    second: {fileID: 2100000, guid: e9af34668fe8e7e4599bf37889a0e9bc, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden_gazebo_3d_model_basecolor
+    second: {fileID: 2800000, guid: 774e9e5c90dd27b40b46b7c62b701eb1, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

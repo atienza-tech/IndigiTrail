@@ -2,7 +2,27 @@ fileFormatVersion: 2
 guid: ce8b77ac134a02b4b9c9b1623419da1d
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_material_2b961114-8123-4875-82e8-963df45017d2
+    second: {fileID: 2100000, guid: 3900db97fe5466b47a8b7e494e98a52f, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+5+\u2014+ISLAND+HERITAGE+GATE_basecolor.jpg"
+    second: {fileID: 2800000, guid: 116275be3c612ea48988d01972a61c4f, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+5+\u2014+ISLAND+HERITAGE+GATE_normal.jpg.normal"
+    second: {fileID: 2800000, guid: d13e1ab84e95a1a47866b166b8e902bd, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+5+\u2014+ISLAND+HERITAGE+GATE_rm.jpg.standard"
+    second: {fileID: 2800000, guid: 678a1592a5e843e40b72b3067f3893bc, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

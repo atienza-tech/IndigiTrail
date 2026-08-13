@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 71f718eb32a2b1340a702fe88ff15656
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_4caf09df-9dde-45d6-955e-64eef429b8d4
+    second: {fileID: 2100000, guid: 5c32a2f58bffda24293c84071c51e643, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: stone_pillar_3d_model_basecolor
+    second: {fileID: 2800000, guid: 7cee766606cb05045b825039650b7377, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

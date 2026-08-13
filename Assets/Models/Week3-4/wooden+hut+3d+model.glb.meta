@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: a700148f0c499b046a609f2d087b8515
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_8426d6a1-9f4a-445e-a099-59bc929b5c99
+    second: {fileID: 2100000, guid: d38419fdd06e5e04192962f2c1f8d14b, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden_hut_3d_model_basecolor
+    second: {fileID: 2800000, guid: 68dd342d5711bae4fa7643cec432c4c6, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 5154acb2de9b36a4aad7935cb165ad9b
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_da33d383-588b-4b28-b873-35a47310a3ec
+    second: {fileID: 2100000, guid: 6c48ba9410eda634ba2d98aa4dcc4dd4, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: stone_circular_platform_3d_model_basecolor
+    second: {fileID: 2800000, guid: 893a1b565b732a243af2e3f547295934, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

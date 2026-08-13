@@ -2,7 +2,27 @@ fileFormatVersion: 2
 guid: bde60a0f847c57e4b8c289567d0c844c
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_material_964f4ad1-f9a4-4f21-9087-1a42d2fc86c9
+    second: {fileID: 2100000, guid: 0a1e11a2fb8b1a847b24a20593b1144f, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+2+\u2014+FOUNDATIONS+GATE_basecolor.jpg"
+    second: {fileID: 2800000, guid: fcc6d6b43c4c00c4f838ad177c019c24, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+2+\u2014+FOUNDATIONS+GATE_normal.jpg.normal"
+    second: {fileID: 2800000, guid: 3495ce781bd77e74f825774a8f312a4e, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+2+\u2014+FOUNDATIONS+GATE_rm.jpg.standard"
+    second: {fileID: 2800000, guid: 618a585b64a08df4c869991662a37547, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

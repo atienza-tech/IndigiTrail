@@ -2,7 +2,27 @@ fileFormatVersion: 2
 guid: aa12194ee5ac7c64d8a5633a0a2d0281
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_material_7239c491-8a95-4964-a5c3-71c9d72bd561
+    second: {fileID: 2100000, guid: 48d6441297b25f947b3bcd5fd94a0014, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+6+\u2014+LUMAD+HERITAGE+GATE_basecolor.jpg"
+    second: {fileID: 2800000, guid: 44c1bb3f6c995804680e5e07fbfdca49, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+6+\u2014+LUMAD+HERITAGE+GATE_normal.jpg.normal"
+    second: {fileID: 2800000, guid: b0c8530dea40eb141b45164a80a3c44c, type: 3}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: "PORTAL+6+\u2014+LUMAD+HERITAGE+GATE_rm.jpg.standard"
+    second: {fileID: 2800000, guid: c3501aba8fcefa441a1045341638022d, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

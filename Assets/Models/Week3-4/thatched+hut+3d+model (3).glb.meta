@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 7aa334f50eb78b74dbe533a0b7c46d16
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_3635b0f9-4655-4180-94b3-27fbcbe5a308
+    second: {fileID: 2100000, guid: 80ae91535c4982e4d893e46515ca1bd7, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: thatched_hut_3d_model_basecolor
+    second: {fileID: 2800000, guid: f6ab121451ef39847b73d3f7719d34ca, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 
