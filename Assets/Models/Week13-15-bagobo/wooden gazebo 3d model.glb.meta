@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 82455037746afdb459a254b3f09be76a
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_23ccfd85-84a6-4407-857f-17b35a31ac26_material
+    second: {fileID: 2100000, guid: b480521868edca846891f110bb3d1106, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+gazebo+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: ae9d149fc371d384382a1a677a82543c, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

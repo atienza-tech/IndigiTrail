@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 4499f191302baa247a79a491cdf67d55
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_7ded9ec7-03e6-4b09-82dc-579659ca679d_material
+    second: {fileID: 2100000, guid: 5d4910669ee9d9448924536211c3e26c, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: crop+field+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 61b053de9be599a4d9f7ea24dff1ebfe, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

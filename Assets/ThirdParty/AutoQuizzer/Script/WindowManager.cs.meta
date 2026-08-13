@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: cc9d99661e671c04b9ef1fde523e8453
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/Script/WindowManager.cs
+  uploadId: 338807

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: bde4d054762761b489ed2a9af8a4f4bc
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_ccebd23d-cad7-4475-b9d0-01ee026a492d_material
+    second: {fileID: 2100000, guid: 6c843db5c916eb440a4662a2052fcf8d, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: basket+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: af615acd12ab4284fb59d77b681c3ab8, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 8fb3d344e7b203a4f9c80b61358b7ee4
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_fd837263-292e-4047-b092-9a2265f91d6f_material
+    second: {fileID: 2100000, guid: 94f7fa8d66f206146bea2bb0a6ba2b36, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+hut+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: fe87de7cb03f4d046b8b8b733551825f, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

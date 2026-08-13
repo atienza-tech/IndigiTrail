@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: fa5f17503806c0a469d5c6b7b5ebd7fb
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_c424cd76-65f9-4059-ad14-f049343dc201_material
+    second: {fileID: 2100000, guid: 897ed89ac9da1574ab14bffc1cfeb29d, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: tribal+rug+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: db223df2bf8929548934df4607e3ff96, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

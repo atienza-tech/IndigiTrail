@@ -1,0 +1,32 @@
+fileFormatVersion: 2
+guid: cae42382e86138647a8a7899ec27e18e
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Florencesans
+  fontNames:
+  - Florencesans
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 125903d144cae9e47a10cea3188bdcaf, type: 3}
+  - {fileID: 12800000, guid: 804ab39891e2c594eab829a717141b6b, type: 3}
+  - {fileID: 12800000, guid: 03f9db4f0132d6e49bc3304a3f87806c, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/font/florencesans/Florsn02.ttf
+  uploadId: 338807

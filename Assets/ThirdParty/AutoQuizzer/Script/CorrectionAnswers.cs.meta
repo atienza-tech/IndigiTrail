@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 1bbe938846677e94dace5ef68af971be
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/Script/CorrectionAnswers.cs
+  uploadId: 338807

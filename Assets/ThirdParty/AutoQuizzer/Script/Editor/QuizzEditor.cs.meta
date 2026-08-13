@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: f77dc95706d6b7c4aab08ff032490702
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/Script/Editor/QuizzEditor.cs
+  uploadId: 338807

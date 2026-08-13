@@ -1,0 +1,19 @@
+ ;test quizz;0;2
+?;Combien compte de marches la tour eiffel?;QCM;;
+1;1665
+0;Trop
+0;2000
+0;666
+
+?;Quand vous tirez la chasse d'eau, dans quel sens s'évacue l'eau ? ;QCM;;
+1;Dans le sens inverse des aiguilles d'une montre. 
+0;Quoi il y a un sens ? 
+0;Dans le sens des aiguilles d'une montre. 
+0;Dans n'importe quel sens l'eau fait ce qu'elle veut. 
+
+?;Qui chante la chanson «la tempête »;QCM;;
+1;Personne cette chanson n'existe pas !
+0;Francis cabrel
+0;Patricia kaas
+0;Stephanie de monaco
+

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 60d44c70e395ea54299c2acda9937a3b
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_3a6ad6fb-5bf1-4198-90ff-0c983411dde7_material
+    second: {fileID: 2100000, guid: 2fcfd0dc72e1c5e4ca2ba8723477b7d6, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+log+bundle+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: f189b23e87e01ff47aade071bd23270e, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

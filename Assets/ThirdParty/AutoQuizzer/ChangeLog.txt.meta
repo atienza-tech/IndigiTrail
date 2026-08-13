@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 64c36232f00104242a16bfa3e67dd065
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/ChangeLog.txt
+  uploadId: 338807

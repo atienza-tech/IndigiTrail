@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: fdf2494c5df5e854abf7bbc08fb10320
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_1f218e78-a7df-413d-8568-4c2a2b881774_material
+    second: {fileID: 2100000, guid: 6d22acb124632c74eb9b04a623b8c34a, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+hut+on+stilts+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 5f3b1199016619d44a64413244b64c84, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

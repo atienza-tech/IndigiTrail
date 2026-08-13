@@ -1,0 +1,448 @@
+using System.Collections;
+using UnityEngine;
+using StarterAssets;
+
+public class Week3Manager : MonoBehaviour
+{
+    public static Week3Manager Instance;
+
+    [Header("UI")]
+    [SerializeField] private GameObject objectivePanel;
+    [SerializeField] private InteractionPromptUI promptUI;
+
+    [Header("Map Progress UI")]
+    [SerializeField] private GameObject mapProgressPanel;
+    [SerializeField] private TMPro.TMP_Text mapProgressTitleText;
+    [SerializeField] private TMPro.TMP_Text mapProgressValueText;
+
+    [Header("Community Member Progress UI")]
+    [SerializeField] private GameObject communityProgressPanel;
+    [SerializeField] private TMPro.TMP_Text communityProgressTitleText;
+    [SerializeField] private TMPro.TMP_Text communityProgressValueText;
+
+    [Header("Player")]
+    [SerializeField] private ThirdPersonController thirdPersonController;
+    [SerializeField] private StarterAssetsInputs starterAssetsInputs;
+    [SerializeField] private PlayerInteractor playerInteractor;
+    [Tooltip("Animator attached to the Adventurer model. Automatically detected when left empty.")]
+    [SerializeField] private Animator playerAnimator;
+
+    [Header("Quest Progress")]
+    [SerializeField] private int totalMaps = 3;
+    [SerializeField] private int totalCommunityMembers = 3;
+
+    private int mapsObserved;
+    private int communityMembersTalked;
+
+    public Week3State CurrentState { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        if (starterAssetsInputs == null)
+            starterAssetsInputs = FindFirstObjectByType<StarterAssetsInputs>();
+
+        if (thirdPersonController == null)
+            thirdPersonController = FindFirstObjectByType<ThirdPersonController>();
+
+        if (playerInteractor == null)
+            playerInteractor = FindFirstObjectByType<PlayerInteractor>();
+
+        if (playerAnimator == null && thirdPersonController != null)
+        {
+            playerAnimator =
+                thirdPersonController.GetComponentInChildren<Animator>(true);
+        }
+
+        DisableGameplay();
+
+        if (objectivePanel != null)
+            objectivePanel.SetActive(false);
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    private IEnumerator Start()
+    {
+        yield return new WaitForSeconds(0.2f);
+        StartGameplay();
+    }
+
+    public void StartGameplay()
+    {
+        mapsObserved = 0;
+        communityMembersTalked = 0;
+
+        SetState(Week3State.Introduction);
+        ShowObjective();
+        ResumeGameplay();
+
+        if (ObjectiveManager.Instance != null)
+            ObjectiveManager.Instance.SetObjective("Talk to the Guide");
+
+        if (mapProgressPanel != null)
+            mapProgressPanel.SetActive(false);
+
+        if (communityProgressPanel != null)
+            communityProgressPanel.SetActive(false);
+    }
+
+    public void SetState(Week3State newState)
+    {
+        CurrentState = newState;
+
+        Debug.Log($"Week 3 State -> {CurrentState}");
+        UpdateObjective();
+    }
+
+    public void AdvanceQuest()
+    {
+        switch (CurrentState)
+        {
+            case Week3State.Introduction:
+                SetState(Week3State.FindElder);
+                break;
+
+            case Week3State.FindElder:
+                SetState(Week3State.ObserveHouse);
+                break;
+
+            case Week3State.ObserveHouse:
+                SetState(Week3State.ReturnToElder);
+                break;
+
+            case Week3State.ReturnToElder:
+                SetState(Week3State.FindWeaver);
+                break;
+
+            case Week3State.FindWeaver:
+                SetState(Week3State.ObserveCloth);
+                break;
+
+            case Week3State.ObserveCloth:
+                SetState(Week3State.ReturnToWeaver);
+                break;
+
+            case Week3State.ReturnToWeaver:
+                SetState(Week3State.FindFarmer);
+                break;
+
+            case Week3State.FindFarmer:
+                SetState(Week3State.ObserveRiceTerraces);
+                break;
+
+            case Week3State.ObserveRiceTerraces:
+                SetState(Week3State.ReturnToFarmer);
+                break;
+
+            case Week3State.ReturnToFarmer:
+                SetState(Week3State.FindLeader);
+                break;
+
+            case Week3State.FindLeader:
+                SetState(Week3State.ObserveMaps);
+
+                if (mapProgressPanel != null)
+                    mapProgressPanel.SetActive(true);
+
+                if (mapProgressTitleText != null)
+                    mapProgressTitleText.text = "Maps: ";
+
+                if (mapProgressValueText != null)
+                    mapProgressValueText.text = $"0/{totalMaps}";
+                break;
+
+            case Week3State.ReturnToLeader:
+                SetState(Week3State.TalkToCommunityMembers);
+
+                if (mapProgressPanel != null)
+                    mapProgressPanel.SetActive(false);
+
+                if (communityProgressPanel != null)
+                    communityProgressPanel.SetActive(true);
+
+                if (communityProgressTitleText != null)
+                    communityProgressTitleText.text = "Community Members: ";
+
+                if (communityProgressValueText != null)
+                {
+                    communityProgressValueText.text =
+                        $"0/{totalCommunityMembers}";
+                }
+                break;
+
+            case Week3State.ReturnToLeaderFinal:
+                SetState(Week3State.ReturnToGuide);
+                break;
+
+            case Week3State.ReturnToGuide:
+                SetState(Week3State.Completed);
+                break;
+        }
+    }
+
+    private void UpdateObjective()
+    {
+        if (ObjectiveManager.Instance == null)
+            return;
+
+        switch (CurrentState)
+        {
+            case Week3State.Introduction:
+                ObjectiveManager.Instance.SetObjective("Talk to the Guide");
+                break;
+
+            case Week3State.FindElder:
+                ObjectiveManager.Instance.SetObjective("Find and talk to the Elder");
+                break;
+
+            case Week3State.ObserveHouse:
+                ObjectiveManager.Instance.SetObjective(
+                    "Observe the Traditional Ifugao House");
+                break;
+
+            case Week3State.ReturnToElder:
+                ObjectiveManager.Instance.SetObjective("Return to the Elder");
+                break;
+
+            case Week3State.FindWeaver:
+                ObjectiveManager.Instance.SetObjective("Find and talk to the Weaver");
+                break;
+
+            case Week3State.ObserveCloth:
+                ObjectiveManager.Instance.SetObjective(
+                    "Observe the Traditional Woven Cloth");
+                break;
+
+            case Week3State.ReturnToWeaver:
+                ObjectiveManager.Instance.SetObjective("Return to the Weaver");
+                break;
+
+            case Week3State.FindFarmer:
+                ObjectiveManager.Instance.SetObjective("Find and talk to the Farmer");
+                break;
+
+            case Week3State.ObserveRiceTerraces:
+                ObjectiveManager.Instance.SetObjective("Observe the Rice Terraces");
+                break;
+
+            case Week3State.ReturnToFarmer:
+                ObjectiveManager.Instance.SetObjective("Return to the Farmer");
+                break;
+
+            case Week3State.FindLeader:
+                ObjectiveManager.Instance.SetObjective(
+                    "Find and talk to the Community Leader");
+                break;
+
+            case Week3State.ObserveMaps:
+                ObjectiveManager.Instance.SetObjective(
+                    $"Observe the 3 Indigenous Maps ({mapsObserved}/{totalMaps})");
+                break;
+
+            case Week3State.ReturnToLeader:
+                ObjectiveManager.Instance.SetObjective(
+                    "Return to the Community Leader");
+                break;
+
+            case Week3State.TalkToCommunityMembers:
+                ObjectiveManager.Instance.SetObjective(
+                    $"Talk to the Community Members ({communityMembersTalked}/{totalCommunityMembers})");
+                break;
+
+            case Week3State.ReturnToLeaderFinal:
+                ObjectiveManager.Instance.SetObjective(
+                    "Return to the Community Leader");
+                break;
+
+            case Week3State.ReturnToGuide:
+                ObjectiveManager.Instance.SetObjective("Return to the Guide");
+                break;
+
+            case Week3State.Completed:
+                ObjectiveManager.Instance.SetObjective("Week 3–4 Completed");
+                break;
+        }
+    }
+
+    public void PauseGameplay(bool showCursor = true)
+    {
+        // ThirdPersonController stops updating Animator parameters when disabled.
+        // Reset locomotion first so the last walk/run animation cannot keep looping.
+        ResetPlayerLocomotionAnimation();
+
+        if (thirdPersonController != null)
+            thirdPersonController.enabled = false;
+
+        if (starterAssetsInputs != null)
+        {
+            starterAssetsInputs.enabled = false;
+            starterAssetsInputs.cursorLocked = false;
+            starterAssetsInputs.cursorInputForLook = false;
+        }
+
+        if (playerInteractor != null)
+            playerInteractor.DisableInteraction();
+
+        if (promptUI != null)
+            promptUI.HidePrompt();
+
+        Cursor.visible = showCursor;
+        Cursor.lockState = showCursor
+            ? CursorLockMode.None
+            : CursorLockMode.Locked;
+    }
+
+    public void ResumeGameplay()
+    {
+        if (thirdPersonController != null)
+            thirdPersonController.enabled = true;
+
+        if (starterAssetsInputs != null)
+        {
+            starterAssetsInputs.enabled = true;
+            starterAssetsInputs.cursorLocked = true;
+            starterAssetsInputs.cursorInputForLook = true;
+        }
+
+        if (playerInteractor != null)
+            playerInteractor.EnableInteraction();
+
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    private void DisableGameplay()
+    {
+        ResetPlayerLocomotionAnimation();
+
+        if (thirdPersonController != null)
+            thirdPersonController.enabled = false;
+
+        if (starterAssetsInputs != null)
+        {
+            starterAssetsInputs.enabled = false;
+            starterAssetsInputs.cursorLocked = false;
+            starterAssetsInputs.cursorInputForLook = false;
+        }
+
+        if (playerInteractor != null)
+            playerInteractor.DisableInteraction();
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    private void ResetPlayerLocomotionAnimation()
+    {
+        if (playerAnimator == null)
+            return;
+
+        SetAnimatorFloatIfPresent("Speed", 0f);
+        SetAnimatorFloatIfPresent("MotionSpeed", 0f);
+        SetAnimatorBoolIfPresent("Jump", false);
+        SetAnimatorBoolIfPresent("FreeFall", false);
+    }
+
+    private void SetAnimatorFloatIfPresent(string parameterName, float value)
+    {
+        foreach (AnimatorControllerParameter parameter in playerAnimator.parameters)
+        {
+            if (parameter.name == parameterName &&
+                parameter.type == AnimatorControllerParameterType.Float)
+            {
+                playerAnimator.SetFloat(parameterName, value);
+                return;
+            }
+        }
+    }
+
+    private void SetAnimatorBoolIfPresent(string parameterName, bool value)
+    {
+        foreach (AnimatorControllerParameter parameter in playerAnimator.parameters)
+        {
+            if (parameter.name == parameterName &&
+                parameter.type == AnimatorControllerParameterType.Bool)
+            {
+                playerAnimator.SetBool(parameterName, value);
+                return;
+            }
+        }
+    }
+
+    public void ShowObjective()
+    {
+        if (objectivePanel != null)
+            objectivePanel.SetActive(true);
+    }
+
+    public void HideObjective()
+    {
+        if (objectivePanel != null)
+            objectivePanel.SetActive(false);
+    }
+
+    public void RegisterMapObserved()
+    {
+        if (CurrentState != Week3State.ObserveMaps)
+            return;
+
+        mapsObserved++;
+
+        Debug.Log($"Maps Observed: {mapsObserved}/{totalMaps}");
+
+        if (mapProgressValueText != null)
+            mapProgressValueText.text = $"{mapsObserved}/{totalMaps}";
+
+        if (mapsObserved >= totalMaps)
+        {
+            if (mapProgressPanel != null)
+                mapProgressPanel.SetActive(false);
+
+            SetState(Week3State.ReturnToLeader);
+        }
+        else
+        {
+            UpdateObjective();
+        }
+    }
+
+    public void RegisterCommunityMemberTalked()
+    {
+        if (CurrentState != Week3State.TalkToCommunityMembers)
+            return;
+
+        communityMembersTalked++;
+
+        Debug.Log(
+            $"Community Members: {communityMembersTalked}/{totalCommunityMembers}");
+
+        if (communityProgressValueText != null)
+        {
+            communityProgressValueText.text =
+                $"{communityMembersTalked}/{totalCommunityMembers}";
+        }
+
+        if (communityMembersTalked >= totalCommunityMembers)
+        {
+            if (communityProgressPanel != null)
+                communityProgressPanel.SetActive(false);
+
+            SetState(Week3State.ReturnToLeaderFinal);
+        }
+        else
+        {
+            UpdateObjective();
+        }
+    }
+}

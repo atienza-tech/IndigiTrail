@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e144af61848409e40ab3d3519b235083, type: 3}
+  m_Name: mon quizz
+  m_EditorClassIdentifier: 
+  prefabWindow: {fileID: 1308061597553032, guid: 81f7b688127356b47ada84ece3f2e721, type: 3}
+  prefabManagers: {fileID: 1616036678559942, guid: 8c6d5e4760b906d4bb98f7a22b0993ae, type: 3}
+  prefabResultat: {fileID: 1360884668058778, guid: d6aa1b8f8d82d2b41a085839229fe6ec, type: 3}
+  prefabAnswers: {fileID: 1662729454973800, guid: db38a7714eb5f334b826af83ebb41a0e, type: 3}
+  thePage: {fileID: 0}
+  nameQuizz: Pretest
+  tempsReponse: 5
+  limiteTemps: 1
+  noResultat: 0
+  resultatEnContinu: 1
+  resultatFin: 0
+  myquizz:
+  - name: Question 1
+    question: What is the primary focus of Indigenous Studies?
+    withImage: 0
+    pathImage: AutoQuizzer/Sprites/Images quizz/ou-est-charlie.png
+    texture: {fileID: 21300000, guid: 0d5ea4cd2619f6f4ea8d8dcf17ef2bdf, type: 3}
+    reponsesVisibles: 4
+    reponseUnique: 1
+    pathClip: 
+    clipReponse: {fileID: 0}
+    mauvaisesReponses:
+    - reponse: Studying only ancient civilizations and archaeology
+      selected: 0
+      visible: 1
+    - reponse: Learning about world geography and politics
+      selected: 0
+      visible: 1
+    - reponse: Studying modern technology and innovation
+      selected: 0
+      visible: 1
+    bonnesReponses:
+    - reponse: Examining the histories, cultures, identities, knowledge systems,
+        and lived experiences of Indigenous Peoples
+      selected: 0
+      visible: 0
+  - name: Question 2
+    question: Which Knowledge Tablet explains Indigenous languages, beliefs, traditions,
+      customs, and cultural practices?
+    withImage: 0
+    pathImage: 
+    texture: {fileID: 0}
+    reponsesVisibles: 4
+    reponseUnique: 1
+    pathClip: 
+    clipReponse: {fileID: 0}
+    mauvaisesReponses:
+    - reponse: History Tablet
+      selected: 0
+      visible: 1
+    - reponse: Identity Tablet
+      selected: 1
+      visible: 1
+    - reponse: Contemporary Issues Tablet
+      selected: 0
+      visible: 1
+    bonnesReponses:
+    - reponse: Culture Tablet
+      selected: 0
+      visible: 0
+  - name: Question 3
+    question: According to the Identity Tablet, what is emphasized in Indigenous
+      Studies?
+    withImage: 0
+    pathImage: 
+    texture: {fileID: 0}
+    reponsesVisibles: 4
+    reponseUnique: 1
+    pathClip: 
+    clipReponse: {fileID: 0}
+    mauvaisesReponses:
+    - reponse: Economic development of Indigenous communities
+      selected: 0
+      visible: 1
+    - reponse: Modern political systems
+      selected: 1
+      visible: 1
+    - reponse: Tourism and recreation
+      selected: 0
+      visible: 1
+    bonnesReponses:
+    - reponse: Indigenous identity, self-determination, and preservation of cultural
+        heritage
+      selected: 0
+      visible: 0
+  - name: Question 4
+    question: Which Knowledge Tablet discusses the valuable knowledge developed through
+      generations of Indigenous communities?
+    withImage: 0
+    pathImage: 
+    texture: {fileID: 0}
+    reponsesVisibles: 4
+    reponseUnique: 1
+    pathClip: 
+    clipReponse: {fileID: 0}
+    mauvaisesReponses:
+    - reponse: Contemporary Issues Tablet
+      selected: 0
+      visible: 1
+    - reponse: History Tablet
+      selected: 0
+      visible: 1
+    - reponse: Culture Tablet
+      selected: 1
+      visible: 1
+    bonnesReponses:
+    - reponse: Knowledge Systems Tablet
+      selected: 0
+      visible: 0
+  - name: Question 5
+    question: Why does Indigenous Studies examine present-day Indigenous issues?
+    withImage: 0
+    pathImage: 
+    texture: {fileID: 0}
+    reponsesVisibles: 4
+    reponseUnique: 1
+    pathClip: 
+    clipReponse: {fileID: 0}
+    mauvaisesReponses:
+    - reponse: To compare Indigenous communities with modern cities
+      selected: 0
+      visible: 1
+    - reponse: To focus only on technological advancements
+      selected: 1
+      visible: 1
+    - reponse: To replace traditional Indigenous practices
+      selected: 0
+      visible: 1
+    bonnesReponses:
+    - reponse: To understand the current rights, challenges, and contributions of
+        Indigenous Peoples
+      selected: 0
+      visible: 0

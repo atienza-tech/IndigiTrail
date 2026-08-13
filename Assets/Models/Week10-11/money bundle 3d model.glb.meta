@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: c7bb9643f3bd7a94f81d9a497361130a
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_a5f96327-2396-447f-88fd-630031fc9acd_material
+    second: {fileID: 2100000, guid: 6b9b0afe65e752e45b4a0003651e678d, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: money+bundle+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 1af7a0d5c34f3f546939f75d7c2bfbbd, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

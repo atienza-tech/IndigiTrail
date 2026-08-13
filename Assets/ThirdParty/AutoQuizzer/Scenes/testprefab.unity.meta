@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 551eb11255949424a851b6945bcade41
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/Scenes/testprefab.unity
+  uploadId: 338807

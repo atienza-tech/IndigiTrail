@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 47b0964626196644bbaf2d288e5e7ffc
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_94c79487-afae-4b89-8716-6c58ba8f3c2c_material
+    second: {fileID: 2100000, guid: 00754eb4dc9f20945b44d63ca52e3dfc, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: rice+field+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 057b3e9e6fdd75c4ea0c85e89f40f02a, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

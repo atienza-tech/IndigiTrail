@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 0dd7d352647cc2e4d94dd3df4cbfad9f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_d24c5b37-4b8a-4e9c-8cea-090fcb808a39_material
+    second: {fileID: 2100000, guid: f25a96d9168bfb744a832a894ec054e9, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: bamboo+tray+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: f277ecd70a98ca54ab2123665fa8e73b, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

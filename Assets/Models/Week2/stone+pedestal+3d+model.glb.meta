@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: fe7af0a2eca86ea44aa77047bffe642b
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_42530bd1-3f35-423a-9ee0-53b721903223
+    second: {fileID: 2100000, guid: a04ff369e75ff824aa60f59cf87c540b, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: stone_pedestal_3d_model_basecolor
+    second: {fileID: 2800000, guid: 3aa2efb76761633498b88160853cbe4c, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

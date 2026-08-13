@@ -1,0 +1,30 @@
+fileFormatVersion: 2
+guid: a78a2787e2561d04c8a0c5c9a515c735
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Florencesans Black
+  fontNames:
+  - Florencesans Black
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 8d50695c46a7f574bb33ffd8f76badd6, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/font/florencesans/Florsn33.ttf
+  uploadId: 338807

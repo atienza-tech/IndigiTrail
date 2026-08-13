@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 95218a0b822af054b83bc6679b0ba568
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/Prefabs/Resources/WindowQuestionPrefab.prefab
+  uploadId: 338807

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: cbeac81371dbc504a90db17f9b3f8507
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_9943227b-0a1f-473d-bbbe-0a4800e1341d_material
+    second: {fileID: 2100000, guid: c9f773b3af7ff7d49a9773c381c68640, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: circular+stone+arena+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: df9f2766293cb4a4185c4f364216af7d, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

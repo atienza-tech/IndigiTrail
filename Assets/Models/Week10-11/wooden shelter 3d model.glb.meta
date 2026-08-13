@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 952b0db150e2d6940b72f04315768ce3
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_bc700848-0230-4eec-9275-5d92b47394dd_material
+    second: {fileID: 2100000, guid: c8d7e4c2f887869478aa107690d4bc61, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+shelter+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: f9e376e976f07564285c5877562151c6, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

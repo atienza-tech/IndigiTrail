@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 68c8e29519d308443987744d39ffb926
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_b357cacb-4a36-40db-a7fb-c17268659883_material
+    second: {fileID: 2100000, guid: 5066bcb6c4f05774f99353b1c7d9acb5, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+sticks+bundle+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: e87d4758bdbba0642938b8a5d6d64800, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

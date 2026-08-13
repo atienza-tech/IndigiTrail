@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e144af61848409e40ab3d3519b235083, type: 3}
+  m_Name: NewQuizz 1
+  m_EditorClassIdentifier: 
+  prefabWindow: {fileID: 0}
+  prefabManagers: {fileID: 0}
+  prefabResultat: {fileID: 0}
+  prefabAnswers: {fileID: 0}
+  thePage: {fileID: 0}
+  nameQuizz: NewQuizz 1
+  tempsReponse: 0
+  limiteTemps: 0
+  noResultat: 0
+  resultatEnContinu: 1
+  resultatFin: 0
+  myquizz: []

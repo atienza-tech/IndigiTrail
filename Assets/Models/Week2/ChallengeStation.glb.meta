@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: cd9adee23b8b0f04698610f3167224ee
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_ab00af56-d770-4594-9b1c-a03bc3b10e44
+    second: {fileID: 2100000, guid: d54d5af845ce9c34b8cb665db70fbc2a, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: ChallengeStation_basecolor
+    second: {fileID: 2800000, guid: 57d85a165e8bc5a4b8654548c090b2f7, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

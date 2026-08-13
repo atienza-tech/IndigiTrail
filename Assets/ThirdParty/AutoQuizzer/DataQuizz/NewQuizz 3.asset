@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e144af61848409e40ab3d3519b235083, type: 3}
+  m_Name: NewQuizz 3
+  m_EditorClassIdentifier: 
+  prefabWindow: {fileID: 1308061597553032, guid: 81f7b688127356b47ada84ece3f2e721,
+    type: 2}
+  prefabManagers: {fileID: 1616036678559942, guid: 8c6d5e4760b906d4bb98f7a22b0993ae,
+    type: 2}
+  prefabResultat: {fileID: 1360884668058778, guid: d6aa1b8f8d82d2b41a085839229fe6ec,
+    type: 2}
+  prefabAnswers: {fileID: 1662729454973800, guid: db38a7714eb5f334b826af83ebb41a0e,
+    type: 2}
+  thePage: {fileID: 0}
+  nameQuizz: NewQuizz 3
+  tempsReponse: 0
+  limiteTemps: 0
+  noResultat: 0
+  resultatEnContinu: 1
+  resultatFin: 0
+  myquizz:
+  - name: Question 1
+    question: ' it''s a question ?'
+    withImage: 0
+    pathImage: 
+    texture: {fileID: 0}
+    reponsesVisibles: 4
+    reponseUnique: 1
+    pathClip: 
+    clipReponse: {fileID: 0}
+    mauvaisesReponses:
+    - reponse: ' answer ko'
+      selected: 0
+      visible: 1
+    - reponse: ' answer ko'
+      selected: 0
+      visible: 1
+    - reponse: ' answer ko'
+      selected: 0
+      visible: 1
+    bonnesReponses:
+    - reponse: answer ok
+      selected: 1
+      visible: 0

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: e07a772ab83b496498689beb85017cf4
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_7bf384f8-64cd-40e0-ad26-27657ef84e1a_material
+    second: {fileID: 2100000, guid: 0f41de6ba6a62d04a8269c694938f3ab, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: thatched+hut+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 3a4c3bb461259894ca29207c1e64e891, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

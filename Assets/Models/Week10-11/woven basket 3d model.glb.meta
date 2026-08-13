@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 6c1ffc872f24a654fa940cb072842c6f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_e1294846-8957-4936-8da8-f79e23758c1e_material
+    second: {fileID: 2100000, guid: 5d9d87cef495bd0498ce049f40aa8b19, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: woven+basket+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 7d86f5b378c451443bd276b28e47bc8f, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

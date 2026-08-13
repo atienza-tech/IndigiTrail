@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 9b033a89eac7c894390426649724e73e
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_435d12c6-b0a7-4b1c-8fb7-d76d398ba48b
+    second: {fileID: 2100000, guid: 9fdf8cb03a27b9341b1240085a2489d1, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: Identity_Tablet_basecolor
+    second: {fileID: 2800000, guid: cd46ad2151ee9c5458126357b1876afd, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

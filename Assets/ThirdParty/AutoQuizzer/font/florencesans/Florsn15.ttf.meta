@@ -1,0 +1,31 @@
+fileFormatVersion: 2
+guid: 7f6cbf6af0e595a4c994bc0c781c4a5d
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Florencesans Exp
+  fontNames:
+  - Florencesans Exp
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 57004e851448b364db508c011766cce6, type: 3}
+  - {fileID: 12800000, guid: 221ce32e485ea60498a35a6203e61f08, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/font/florencesans/Florsn15.ttf
+  uploadId: 338807

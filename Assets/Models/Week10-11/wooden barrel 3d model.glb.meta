@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: afefb5110c5037649a07ea43b989c405
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_03cdcbb2-9a23-411b-a197-70ea6322c44e_material
+    second: {fileID: 2100000, guid: 05d305cd8db1f7e438369dc644a155f8, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+barrel+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: c95143082c9158e4482e433317c9ee0b, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

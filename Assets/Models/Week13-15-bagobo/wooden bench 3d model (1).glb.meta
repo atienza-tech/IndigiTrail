@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: eed82a348a14f9143a6b6f31124ae392
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_77a073d5-66bd-47e6-b668-6b5b1c2c4a62_material
+    second: {fileID: 2100000, guid: cea5d5ff9e76b1c489ddcd02bb7c93e2, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+bench+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: cd3949dc0a95acb4e980df130dbbfb5c, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

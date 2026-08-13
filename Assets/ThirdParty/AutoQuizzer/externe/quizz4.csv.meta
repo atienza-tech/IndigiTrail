@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 59e9c8ab26b56c7498582e5420cc652e
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156736
+  packageName: AutoQuizzer
+  packageVersion: 1.0
+  assetPath: Assets/AutoQuizzer/externe/quizz4.csv
+  uploadId: 338807

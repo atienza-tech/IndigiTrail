@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 2f429e314fb799042b09177b10a8ee3c
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_92476d9e-db27-4eee-8776-1aa66d4484f1_material
+    second: {fileID: 2100000, guid: ecb02a39cb71b4c43aef40cf8a2cf2dd, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+mortar+and+pestle+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: f6a7e4552e274d545aecb74f705be224, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 69bc0e54ebc2e61498ddf836ca8569ac
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_d6d6c79e-5d60-4273-a58a-991ed0152ba2_material
+    second: {fileID: 2100000, guid: 52a7a5343db549944b0d298e9b034d96, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: weaving+loom+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 41e734980f3642540abee1b06cc30985, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

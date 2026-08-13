@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 6af27caa19483904cb4621a041a0f32f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_986bf678-b17b-44b9-bea5-7c1f4073ddb9_material
+    second: {fileID: 2100000, guid: 4c61ffb6edd85b34086447b5caec29db, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+stage+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 948a9045324b5584a92c587f40394027, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

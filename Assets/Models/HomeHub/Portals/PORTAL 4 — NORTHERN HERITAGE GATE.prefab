@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5175414167705004407
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -9202605092671148497, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_Name
+      value: "PORTAL 4 \u2014 NORTHERN HERITAGE GATE"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 4.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.278
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70399076
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.71020913
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90.504
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 7446590082972375451, guid: 07cede4e883cef34fb909bbad0538d6f, type: 3}

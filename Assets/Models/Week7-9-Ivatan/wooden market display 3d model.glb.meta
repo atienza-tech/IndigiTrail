@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: d011e7fc2f03ecb49aa3528b8261396a
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_3d2fbf21-e9b2-4599-a17a-9d04dc989245_material
+    second: {fileID: 2100000, guid: ea213088ebdd6a64a9c0f538913789b1, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+market+display+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: e394b3336c3c7da4c84dc29010490a84, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

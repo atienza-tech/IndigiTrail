@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 4ca2fd4e143350f47b4a5634861bf917
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_43099e98-535c-474c-b565-acbeec5c1a5a_material
+    second: {fileID: 2100000, guid: 257175a06320d5f46a49b20528fca74c, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: cinnamon+sticks+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: d20026ce42876d642bd44716a80a1f52, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

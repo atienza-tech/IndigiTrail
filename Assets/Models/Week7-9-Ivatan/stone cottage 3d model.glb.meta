@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: cbb1f9dfeabc1e74a8497c4deb7726b4
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_440ba268-4ee7-4848-82d8-5d18eb84b25b_material
+    second: {fileID: 2100000, guid: 2aac52f72097b5c4c9733113083538d0, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: stone+cottage+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: 2532b50fa8930404993dfbfea620d3b3, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0

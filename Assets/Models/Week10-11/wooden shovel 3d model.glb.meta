@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 2e2d2cc2ff97a2244ae07e8e3537b33e
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_node_12cff3a2-ce9d-4bf8-a512-ea652103e19d_material
+    second: {fileID: 2100000, guid: d0326abda4db39c4a80bec4fb6859e2c, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: wooden+shovel+3d+model_basecolor.jpg
+    second: {fileID: 2800000, guid: c47731d489a3b4d49aa5216b89a4615b, type: 3}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: cc45016b844e7624dae3aec10fb443ea, type: 3}
+  reverseAxis: 0
+  renderPipeline: 0
