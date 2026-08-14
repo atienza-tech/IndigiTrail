@@ -28,7 +28,7 @@ public class KalingaQuestManager : MonoBehaviour
 
     [Tooltip(
         "Animator attached to the Adventurer model. " +
-        "It will be detected automatically when left empty.")]
+        "It is detected automatically when left empty.")]
     [SerializeField] private Animator playerAnimator;
 
     [Header("Quest Requirements")]
@@ -66,8 +66,9 @@ public class KalingaQuestManager : MonoBehaviour
 
     private IEnumerator Start()
     {
-        // Short delay allows the scene and shared UI managers to initialize.
+        // Allow shared managers and UI objects to initialize first.
         yield return new WaitForSeconds(0.2f);
+
         StartGameplay();
     }
 
@@ -83,6 +84,7 @@ public class KalingaQuestManager : MonoBehaviour
         communityItemsFound = 0;
 
         SetState(KalingaState.Introduction);
+
         ShowObjective();
         HideAllProgressPanels();
         ResumeGameplay();
@@ -144,10 +146,6 @@ public class KalingaQuestManager : MonoBehaviour
         {
             SetState(KalingaState.TalkToCommunityMember);
         }
-        else
-        {
-            UpdateObjective();
-        }
     }
 
     public void RegisterCommunityItemFound()
@@ -170,10 +168,6 @@ public class KalingaQuestManager : MonoBehaviour
         {
             SetState(KalingaState.ReturnToCommunityMember);
         }
-        else
-        {
-            UpdateObjective();
-        }
     }
 
     private void UpdateObjective()
@@ -190,8 +184,7 @@ public class KalingaQuestManager : MonoBehaviour
 
             case KalingaState.ExploreLocations:
                 ObjectiveManager.Instance.SetObjective(
-                    $"Explore the 3 important locations " +
-                    $"({locationsExplored}/{totalLocations})");
+                    "Explore the 3 important locations");
                 break;
 
             case KalingaState.TalkToCommunityMember:
@@ -201,8 +194,7 @@ public class KalingaQuestManager : MonoBehaviour
 
             case KalingaState.CollectCommunityItems:
                 ObjectiveManager.Instance.SetObjective(
-                    $"Find the 3 Community Items " +
-                    $"({communityItemsFound}/{totalCommunityItems})");
+                    "Find the 3 Community Items");
                 break;
 
             case KalingaState.ReturnToCommunityMember:
@@ -244,7 +236,10 @@ public class KalingaQuestManager : MonoBehaviour
         if (showLocationProgress)
         {
             if (locationProgressTitleText != null)
-                locationProgressTitleText.text = "Locations Explored:";
+            {
+                locationProgressTitleText.text =
+                    "Locations Explored:";
+            }
 
             UpdateLocationProgressUI();
         }
@@ -306,6 +301,7 @@ public class KalingaQuestManager : MonoBehaviour
             promptUI.HidePrompt();
 
         Cursor.visible = showCursor;
+
         Cursor.lockState = showCursor
             ? CursorLockMode.None
             : CursorLockMode.Locked;
@@ -354,19 +350,29 @@ public class KalingaQuestManager : MonoBehaviour
     private void ResolvePlayerReferences()
     {
         if (starterAssetsInputs == null)
-            starterAssetsInputs = FindFirstObjectByType<StarterAssetsInputs>();
+        {
+            starterAssetsInputs =
+                FindFirstObjectByType<StarterAssetsInputs>();
+        }
 
         if (thirdPersonController == null)
+        {
             thirdPersonController =
                 FindFirstObjectByType<ThirdPersonController>();
+        }
 
         if (playerInteractor == null)
-            playerInteractor = FindFirstObjectByType<PlayerInteractor>();
+        {
+            playerInteractor =
+                FindFirstObjectByType<PlayerInteractor>();
+        }
 
-        if (playerAnimator == null && thirdPersonController != null)
+        if (playerAnimator == null &&
+            thirdPersonController != null)
         {
             playerAnimator =
-                thirdPersonController.GetComponentInChildren<Animator>(true);
+                thirdPersonController.GetComponentInChildren<
+                    Animator>(true);
         }
     }
 
