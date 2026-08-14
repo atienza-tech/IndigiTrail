@@ -29,6 +29,11 @@ public class KalingaObservationTarget : MonoBehaviour
     [SerializeField]
     private KalingaInformationPanelManager informationPanelManager;
 
+    [SerializeField] private string informationTitle;
+
+    [SerializeField, TextArea(4, 10)]
+    private string informationContent;
+
     [Header("Timing")]
     [SerializeField, Min(0.05f)]
     private float transitionDuration = 1f;
@@ -55,6 +60,9 @@ public class KalingaObservationTarget : MonoBehaviour
 
     public KalingaInformationPanelManager InformationPanelManager =>
         informationPanelManager;
+
+    public string InformationTitle => informationTitle;
+    public string InformationContent => informationContent;
 
     public float TransitionDuration => transitionDuration;
     public float ObservationDuration => observationDuration;
@@ -83,6 +91,22 @@ public class KalingaObservationTarget : MonoBehaviour
         {
             errorMessage =
                 $"{name}: Kalinga Information Panel is not assigned.";
+
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(informationTitle))
+        {
+            errorMessage =
+                $"{name}: Information Title is empty.";
+
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(informationContent))
+        {
+            errorMessage =
+                $"{name}: Information Content is empty.";
 
             return false;
         }

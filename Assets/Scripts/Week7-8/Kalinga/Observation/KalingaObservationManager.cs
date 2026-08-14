@@ -128,7 +128,9 @@ public class KalingaObservationManager : MonoBehaviour
         KalingaInformationPanelManager informationPanel =
             target.InformationPanelManager;
 
-        informationPanel.OpenPanel();
+        informationPanel.OpenPanel(
+    target.InformationTitle,
+    target.InformationContent);
 
         // Wait for the Close button.
         while (informationPanel != null && informationPanel.IsOpen)
