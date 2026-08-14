@@ -8518,16 +8518,15 @@ MonoBehaviour:
   informationTitle: Indigenous Peoples in the Visayas
   informationBody: 'The Visayas is also home to Indigenous communities.
 
-    
+
 
     Examples
     include the Ati and Tumandok.
 
-    
 
-    Like other Indigenous Peoples, these
-    communities maintain their own histories, identities, traditions, and cultural
-    practices.'
+
+    Like other Indigenous Peoples, these communities
+    maintain their own histories, identities, traditions, and cultural practices.'
 --- !u!114 &1532935117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8772,6 +8771,10 @@ PrefabInstance:
     - target: {fileID: 3900108755062758285, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3900108755196472086, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+      propertyPath: ScrollText
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3900108755196472086, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
       propertyPath: ScrollSpeed
@@ -12839,15 +12842,15 @@ MonoBehaviour:
   informationTitle: Indigenous Peoples in Luzon
   informationBody: 'Luzon is home to various Indigenous communities.
 
-    
+
 
     Examples
     include the Ifugao, Kalinga, and Aeta.
 
-    
 
-    Each community has its own
-    histories, identities, traditions, and cultural practices.'
+
+    Each community has its own histories,
+    identities, traditions, and cultural practices.'
 --- !u!114 &1984600199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13709,15 +13712,15 @@ MonoBehaviour:
   informationTitle: Indigenous Peoples in Mindanao
   informationBody: 'Mindanao is home to diverse Indigenous communities.
 
-    
+
 
     Examples
     include the Manobo, T''boli, and Bagobo.
 
-    
 
-    These communities have
-    their own distinct histories, cultures, identities, and traditions.'
+
+    These communities have their
+    own distinct histories, cultures, identities, and traditions.'
 --- !u!114 &2095876120
 MonoBehaviour:
   m_ObjectHideFlags: 0
