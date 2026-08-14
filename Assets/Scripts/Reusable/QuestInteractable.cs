@@ -1,66 +1,336 @@
+using System;
 using UnityEngine;
 using DialogueEditor;
+
+
+/// <summary>
+/// Connects a Week 3 quest state to its corresponding dialogue.
+/// This allows one NPC to use different conversations at different
+/// stages of the quest.
+/// </summary>
+[Serializable]
+public class QuestStateConversation
+{
+    [SerializeField] private Week3State requiredState;
+    [SerializeField] private NPCConversation conversation;
+
+    public Week3State RequiredState => requiredState;
+    public NPCConversation Conversation => conversation;
+}
+
 
 public class QuestInteractable : MonoBehaviour, IInteractable
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
 
+
     [Header("Quest")]
+    [Tooltip("The quest states during which this object can be interacted with.")]
     [SerializeField] private Week3State[] requiredStates;
+
 
     [Header("Progress")]
     [SerializeField] private QuestInteractionType interactionType =
         QuestInteractionType.AdvanceQuest;
 
-    [Header("Observation (Optional)")]
-    [Tooltip("Assign this only to objects that use a cinematic observation sequence.")]
-    [SerializeField] private ObservationTarget observationTarget;
 
-    [Header("Dialogue (Optional)")]
+    [Header("Dialogue")]
+    [Tooltip(
+        "Optional fallback conversation. " +
+        "State Conversations should be used for NPCs with multiple dialogues.")]
     [SerializeField] private NPCConversation conversation;
 
-    // Progress objects are one-time, while normal quest NPCs remain reusable.
+    [Tooltip(
+        "Assign a separate conversation for each required quest state.")]
+    [SerializeField]
+    private QuestStateConversation[] stateConversations;
+
+
+    [Header("Observation")]
+    [Tooltip("Leave empty for NPCs and regular interactions.")]
+    [SerializeField] private ObservationTarget observationTarget;
+
+
+    [Header("Information Board")]
+    [SerializeField] private bool showInformationBoardAfterObservation;
+
+    [SerializeField] private string informationTitle;
+
+    [SerializeField, TextArea(5, 12)]
+    private string informationBody;
+
+
+    // Prevents Maps and Community Members from being counted twice.
     private bool interactionCompleted;
-    private bool interactionInProgress;
+
+    // Prevents dialogue completion from being processed more than once.
+    private bool dialogueInProgress;
+
+
+    private void Awake()
+    {
+        // Automatically finds the ObservationTarget when it is
+        // attached to the same GameObject.
+        if (observationTarget == null)
+            observationTarget = GetComponent<ObservationTarget>();
+    }
+
+
+    // =========================================================
+    // INTERACTION PROMPT
+    // =========================================================
 
     public string GetInteractionText()
     {
-        return CanInteract() ? interactionText : string.Empty;
+        if (!CanInteract())
+            return string.Empty;
+
+        return interactionText;
     }
+
+
+    // =========================================================
+    // PLAYER INTERACTION
+    // =========================================================
 
     public void Interact()
     {
-        if (!CanInteract() || Week3Manager.Instance == null)
+        if (!CanInteract())
             return;
 
-        if (observationTarget != null)
+        if (Week3Manager.Instance == null)
         {
-            BeginObservation();
+            Debug.LogError(
+                $"{gameObject.name}: Week3Manager is missing.");
+
             return;
         }
 
-        if (conversation == null)
+        // Observation interactions take priority.
+        if (observationTarget != null)
         {
+            StartObservation();
+            return;
+        }
+
+        NPCConversation selectedConversation =
+            GetConversationForCurrentState();
+
+        // No dialogue assigned: execute the interaction immediately.
+        if (selectedConversation == null)
+        {
+            // If the object has State Conversations but no matching
+            // dialogue was found, prevent the quest from advancing.
+            if (stateConversations != null &&
+                stateConversations.Length > 0)
+            {
+                Debug.LogError(
+                    $"{gameObject.name}: No conversation is assigned " +
+                    $"for state {Week3Manager.Instance.CurrentState}.");
+
+                return;
+            }
+
             ExecuteInteraction();
             return;
         }
 
-        BeginDialogue();
+        StartDialogue(selectedConversation);
     }
+
+
+    // =========================================================
+    // STATE-BASED DIALOGUE
+    // =========================================================
+
+    private NPCConversation GetConversationForCurrentState()
+    {
+        if (Week3Manager.Instance == null)
+            return conversation;
+
+        Week3State currentState =
+            Week3Manager.Instance.CurrentState;
+
+        if (stateConversations != null)
+        {
+            for (int i = 0; i < stateConversations.Length; i++)
+            {
+                QuestStateConversation entry =
+                    stateConversations[i];
+
+                if (entry == null)
+                    continue;
+
+                if (entry.RequiredState == currentState)
+                    return entry.Conversation;
+            }
+        }
+
+        // Used only when the NPC has one general conversation.
+        return conversation;
+    }
+
+
+    private void StartDialogue(
+        NPCConversation selectedConversation)
+    {
+        if (Week3Manager.Instance == null)
+            return;
+
+        Week3Manager.Instance.PauseGameplay();
+
+        if (ConversationManager.Instance == null)
+        {
+            Debug.LogError(
+                $"{gameObject.name}: ConversationManager is missing.");
+
+            Week3Manager.Instance.ResumeGameplay();
+            return;
+        }
+
+        dialogueInProgress = true;
+
+        ConversationManager.Instance.StartConversation(
+            selectedConversation);
+    }
+
+
+    // =========================================================
+    // OBSERVATION
+    // =========================================================
+
+    private void StartObservation()
+    {
+        if (Week3Manager.Instance == null)
+            return;
+
+        Week3Manager.Instance.PauseGameplay();
+
+        // Hide and lock the cursor during the cinematic.
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        if (ObservationManager.Instance == null)
+        {
+            Debug.LogError(
+                $"{gameObject.name}: ObservationManager is missing.");
+
+            Week3Manager.Instance.ResumeGameplay();
+            return;
+        }
+
+        bool observationStarted =
+            ObservationManager.Instance.BeginObservation(
+                observationTarget,
+                OnObservationDurationFinished,
+                OnCameraReturned);
+
+        if (!observationStarted)
+            Week3Manager.Instance.ResumeGameplay();
+    }
+
+
+    /// <summary>
+    /// Called after the orbit, close-up, or panorama movement
+    /// finishes, while the camera is still in observation view.
+    /// </summary>
+    private void OnObservationDurationFinished()
+    {
+        if (showInformationBoardAfterObservation)
+        {
+            if (QuestInformationBoardUI.Instance != null)
+            {
+                bool boardOpened =
+                    QuestInformationBoardUI.Instance.Show(
+                        informationTitle,
+                        informationBody,
+                        OnInformationBoardClosed);
+
+                if (boardOpened)
+                    return;
+            }
+
+            Debug.LogError(
+                $"{gameObject.name}: Information Board could not open.");
+        }
+
+        // No Information Board is required, so begin returning
+        // to the gameplay camera immediately.
+        OnInformationBoardClosed();
+    }
+
+
+    /// <summary>
+    /// Called when the Information Board Close button is clicked.
+    /// </summary>
+    private void OnInformationBoardClosed()
+    {
+        // Hide the cursor during the return transition.
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        if (ObservationManager.Instance == null)
+        {
+            Debug.LogError(
+                $"{gameObject.name}: ObservationManager is missing.");
+
+            if (Week3Manager.Instance != null)
+                Week3Manager.Instance.ResumeGameplay();
+
+            return;
+        }
+
+        bool returnRequested =
+            ObservationManager.Instance
+                .RequestReturnToGameplayCamera();
+
+        if (!returnRequested)
+        {
+            Debug.LogError(
+                $"{gameObject.name}: Camera return could not be started.");
+
+            if (Week3Manager.Instance != null)
+                Week3Manager.Instance.ResumeGameplay();
+        }
+    }
+
+
+    /// <summary>
+    /// Called after the camera finishes returning to the player.
+    /// </summary>
+    private void OnCameraReturned()
+    {
+        ExecuteInteraction();
+
+        if (Week3Manager.Instance != null)
+            Week3Manager.Instance.ResumeGameplay();
+    }
+
+
+    // =========================================================
+    // QUEST STATE CHECK
+    // =========================================================
 
     private bool CanInteract()
     {
         if (Week3Manager.Instance == null)
             return false;
 
-        if (interactionCompleted || interactionInProgress)
+        if (interactionCompleted)
             return false;
 
-        if (requiredStates == null || requiredStates.Length == 0)
+        if (dialogueInProgress)
             return false;
 
-        Week3State currentState = Week3Manager.Instance.CurrentState;
+        if (requiredStates == null ||
+            requiredStates.Length == 0)
+        {
+            return false;
+        }
+
+        Week3State currentState =
+            Week3Manager.Instance.CurrentState;
 
         for (int i = 0; i < requiredStates.Length; i++)
         {
@@ -71,57 +341,10 @@ public class QuestInteractable : MonoBehaviour, IInteractable
         return false;
     }
 
-    private void BeginObservation()
-    {
-        if (ObservationManager.Instance == null)
-        {
-            Debug.LogError(
-                $"{name}: ObservationManager is missing from the scene.");
-            return;
-        }
 
-        interactionInProgress = true;
-        Week3Manager.Instance.PauseGameplay(showCursor: false);
-
-        bool observationStarted =
-            ObservationManager.Instance.BeginObservation(
-                observationTarget,
-                OnObservationFinished);
-
-        if (observationStarted)
-            return;
-
-        interactionInProgress = false;
-        Week3Manager.Instance.ResumeGameplay();
-    }
-
-    private void OnObservationFinished()
-    {
-        interactionInProgress = false;
-
-        ExecuteInteraction();
-
-        if (Week3Manager.Instance != null)
-            Week3Manager.Instance.ResumeGameplay();
-    }
-
-    private void BeginDialogue()
-    {
-        interactionInProgress = true;
-        Week3Manager.Instance.PauseGameplay();
-
-        if (ConversationManager.Instance != null)
-        {
-            ConversationManager.Instance.StartConversation(conversation);
-            return;
-        }
-
-        Debug.LogError(
-            $"{name}: ConversationManager.Instance is missing.");
-
-        interactionInProgress = false;
-        Week3Manager.Instance.ResumeGameplay();
-    }
+    // =========================================================
+    // QUEST PROGRESSION
+    // =========================================================
 
     private void ExecuteInteraction()
     {
@@ -131,35 +354,58 @@ public class QuestInteractable : MonoBehaviour, IInteractable
         switch (interactionType)
         {
             case QuestInteractionType.AdvanceQuest:
-                // Quest NPCs and single-step quest objects are state-gated,
-                // so they are not permanently marked as completed here.
+
                 Week3Manager.Instance.AdvanceQuest();
                 break;
 
+
             case QuestInteractionType.MapProgress:
-                // Each map can contribute progress only once.
+
+                // Each Map can be observed only once.
                 interactionCompleted = true;
+
                 Week3Manager.Instance.RegisterMapObserved();
                 break;
 
+
             case QuestInteractionType.CommunityMemberProgress:
-                // Each member can contribute progress only once.
+
+                // Each Community Member can be counted only once.
                 interactionCompleted = true;
-                Week3Manager.Instance.RegisterCommunityMemberTalked();
+
+                Week3Manager.Instance
+                    .RegisterCommunityMemberTalked();
+
                 break;
 
+
             case QuestInteractionType.None:
+
                 break;
         }
     }
 
+
+    // =========================================================
+    // DIALOGUE COMPLETION
+    // =========================================================
+
+    /// <summary>
+    /// Call this method from the final node/event of every
+    /// NPCConversation.
+    /// </summary>
     public void OnDialogueFinished()
     {
-        if (!interactionInProgress || Week3Manager.Instance == null)
+        if (!dialogueInProgress)
             return;
 
-        interactionInProgress = false;
+        dialogueInProgress = false;
+
+        if (Week3Manager.Instance == null)
+            return;
+
         ExecuteInteraction();
+
         Week3Manager.Instance.ResumeGameplay();
     }
 }
