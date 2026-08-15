@@ -8,19 +8,20 @@ public class ObservationManager : MonoBehaviour
     public static ObservationManager Instance { get; private set; }
 
     [Header("Camera")]
-    [Tooltip("Assign the actual Main Camera, not a Cinemachine virtual camera.")]
+    [Tooltip("Assign the actual Main Camera.")]
     [SerializeField] private Camera gameplayCamera;
 
-    [Tooltip("Assign the Cinemachine Brain from the Main Camera. It is kept as a generic Behaviour for Cinemachine version compatibility.")]
+    [Tooltip("Optional Cinemachine Brain reference.")]
     [SerializeField] private Behaviour cameraDriver;
 
     [Header("Timing")]
-    [Tooltip("Keeps observation animation running even if Time.timeScale is changed later.")]
     [SerializeField] private bool useUnscaledTime = true;
 
     private Coroutine observationRoutine;
+    private bool returnRequested;
 
     public bool IsObserving => observationRoutine != null;
+    public bool IsWaitingForReturn { get; private set; }
 
     private void Awake()
     {
@@ -37,19 +38,27 @@ public class ObservationManager : MonoBehaviour
         ResolveCameraReferences();
     }
 
+    /// <summary>
+    /// Starts an observation that can pause before returning.
+    /// </summary>
     public bool BeginObservation(
         ObservationTarget observationTarget,
-        Action onObservationCompleted)
+        Action onObservationDurationFinished,
+        Action onCameraReturned)
     {
         if (IsObserving)
         {
-            Debug.LogWarning("An observation sequence is already running.");
+            Debug.LogWarning(
+                "An observation sequence is already running.");
+
             return false;
         }
 
         if (observationTarget == null)
         {
-            Debug.LogError("Cannot begin observation: ObservationTarget is missing.");
+            Debug.LogError(
+                "Cannot begin observation: ObservationTarget is missing.");
+
             return false;
         }
 
@@ -64,28 +73,69 @@ public class ObservationManager : MonoBehaviour
         if (gameplayCamera == null)
         {
             Debug.LogError(
-                "Cannot begin observation: assign the Main Camera to ObservationManager.");
+                "Cannot begin observation: Main Camera is missing.");
+
             return false;
         }
 
-        observationRoutine = StartCoroutine(
-            RunObservation(observationTarget, onObservationCompleted));
+        returnRequested = false;
+        IsWaitingForReturn = false;
 
+        observationRoutine = StartCoroutine(
+            RunObservation(
+                observationTarget,
+                onObservationDurationFinished,
+                onCameraReturned));
+
+        return true;
+    }
+
+    /// <summary>
+    /// Compatibility overload for observations without an Information Board.
+    /// </summary>
+    public bool BeginObservation(
+        ObservationTarget observationTarget,
+        Action onCameraReturned)
+    {
+        return BeginObservation(
+            observationTarget,
+            null,
+            onCameraReturned);
+    }
+
+    /// <summary>
+    /// Called after the Information Board is closed.
+    /// </summary>
+    public bool RequestReturnToGameplayCamera()
+    {
+        if (!IsObserving || !IsWaitingForReturn)
+        {
+            Debug.LogWarning(
+                "The observation camera is not waiting to return.");
+
+            return false;
+        }
+
+        returnRequested = true;
         return true;
     }
 
     private IEnumerator RunObservation(
         ObservationTarget observationTarget,
-        Action onObservationCompleted)
+        Action onObservationDurationFinished,
+        Action onCameraReturned)
     {
         Transform cameraTransform = gameplayCamera.transform;
 
+        // Save the normal gameplay camera position.
         Vector3 gameplayPosition = cameraTransform.position;
         Quaternion gameplayRotation = cameraTransform.rotation;
 
         bool cameraDriverWasEnabled =
             cameraDriver != null && cameraDriver.enabled;
 
+        // Temporarily disable Cinemachine so the camera
+        // can be moved directly.
         if (cameraDriver != null)
             cameraDriver.enabled = false;
 
@@ -97,6 +147,7 @@ public class ObservationManager : MonoBehaviour
             observationTarget.FocusPoint.position,
             cameraTransform.rotation);
 
+        // Transition from player view to observation view.
         yield return MoveCamera(
             cameraTransform,
             observationStartPosition,
@@ -104,8 +155,31 @@ public class ObservationManager : MonoBehaviour
             observationTarget.TransitionDuration,
             observationTarget);
 
-        yield return PlayObservation(cameraTransform, observationTarget);
+        // Play the orbit, close-up, or panorama movement.
+        yield return PlayObservation(
+            cameraTransform,
+            observationTarget);
 
+        /*
+         * The observation duration is finished.
+         * Keep the camera at its current cinematic position
+         * while the Information Board is displayed.
+         */
+        if (onObservationDurationFinished != null)
+        {
+            IsWaitingForReturn = true;
+
+            onObservationDurationFinished.Invoke();
+
+            // Wait until the Information Board Close button
+            // requests the camera to return.
+            while (!returnRequested)
+                yield return null;
+
+            IsWaitingForReturn = false;
+        }
+
+        // Transition back only after the board is closed.
         yield return MoveCamera(
             cameraTransform,
             gameplayPosition,
@@ -120,8 +194,11 @@ public class ObservationManager : MonoBehaviour
         if (cameraDriver != null)
             cameraDriver.enabled = cameraDriverWasEnabled;
 
+        returnRequested = false;
         observationRoutine = null;
-        onObservationCompleted?.Invoke();
+
+        // Quest progression happens after the camera returns.
+        onCameraReturned?.Invoke();
     }
 
     private IEnumerator PlayObservation(
@@ -131,31 +208,43 @@ public class ObservationManager : MonoBehaviour
         float duration = observationTarget.ObservationDuration;
         float elapsedTime = 0f;
 
-        Vector3 focusPosition = observationTarget.FocusPoint.position;
-        Vector3 startPosition = observationTarget.CameraStartPoint.position;
-        Vector3 endPosition = observationTarget.CameraEndPoint != null
-            ? observationTarget.CameraEndPoint.position
-            : startPosition;
+        Vector3 focusPosition =
+            observationTarget.FocusPoint.position;
 
-        Vector3 orbitOffset = startPosition - focusPosition;
+        Vector3 startPosition =
+            observationTarget.CameraStartPoint.position;
+
+        Vector3 endPosition =
+            observationTarget.CameraEndPoint != null
+                ? observationTarget.CameraEndPoint.position
+                : startPosition;
+
+        Vector3 orbitOffset =
+            startPosition - focusPosition;
 
         while (elapsedTime < duration)
         {
             elapsedTime += GetDeltaTime();
 
-            float normalizedTime = Mathf.Clamp01(elapsedTime / duration);
-            float curvedTime = observationTarget.EvaluateMovement(normalizedTime);
+            float normalizedTime =
+                Mathf.Clamp01(elapsedTime / duration);
+
+            float curvedTime =
+                observationTarget.EvaluateMovement(normalizedTime);
 
             Vector3 cameraPosition;
 
             switch (observationTarget.Style)
             {
                 case ObservationStyle.Orbit:
-                    Quaternion orbitRotation = Quaternion.AngleAxis(
-                        observationTarget.OrbitDegrees * curvedTime,
-                        Vector3.up);
+                    Quaternion orbitRotation =
+                        Quaternion.AngleAxis(
+                            observationTarget.OrbitDegrees * curvedTime,
+                            Vector3.up);
 
-                    cameraPosition = focusPosition + orbitRotation * orbitOffset;
+                    cameraPosition =
+                        focusPosition +
+                        orbitRotation * orbitOffset;
                     break;
 
                 case ObservationStyle.CloseUp:
@@ -172,6 +261,7 @@ public class ObservationManager : MonoBehaviour
             }
 
             cameraTransform.position = cameraPosition;
+
             cameraTransform.rotation = GetLookRotation(
                 cameraPosition,
                 observationTarget.FocusPoint.position,
@@ -197,8 +287,11 @@ public class ObservationManager : MonoBehaviour
         {
             elapsedTime += GetDeltaTime();
 
-            float normalizedTime = Mathf.Clamp01(elapsedTime / duration);
-            float curvedTime = observationTarget.EvaluateMovement(normalizedTime);
+            float normalizedTime =
+                Mathf.Clamp01(elapsedTime / duration);
+
+            float curvedTime =
+                observationTarget.EvaluateMovement(normalizedTime);
 
             cameraTransform.position = Vector3.Lerp(
                 startPosition,
@@ -213,7 +306,9 @@ public class ObservationManager : MonoBehaviour
             yield return null;
         }
 
-        cameraTransform.SetPositionAndRotation(targetPosition, targetRotation);
+        cameraTransform.SetPositionAndRotation(
+            targetPosition,
+            targetRotation);
     }
 
     private Quaternion GetLookRotation(
@@ -221,12 +316,15 @@ public class ObservationManager : MonoBehaviour
         Vector3 focusPosition,
         Quaternion fallbackRotation)
     {
-        Vector3 lookDirection = focusPosition - cameraPosition;
+        Vector3 lookDirection =
+            focusPosition - cameraPosition;
 
         if (lookDirection.sqrMagnitude < 0.0001f)
             return fallbackRotation;
 
-        return Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
+        return Quaternion.LookRotation(
+            lookDirection.normalized,
+            Vector3.up);
     }
 
     private float GetDeltaTime()

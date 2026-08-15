@@ -61,6 +61,10 @@ Material:
     - Vector1_6c82dffdd68049bcb019d3a9c64c92a0: 0.25
     - Vector1_6f56a0970372485390c6587863c2374e: 4
     - Vector1_7273530c27a34c9f8ee5723b84f96baa: 0.1
+    - Vector1_687f54e8c371429f86b9eaab0e7dfe3e: 0.2
+    - Vector1_6c82dffdd68049bcb019d3a9c64c92a0: 0.12
+    - Vector1_6f56a0970372485390c6587863c2374e: -340.65
+    - Vector1_7273530c27a34c9f8ee5723b84f96baa: 0
     - Vector1_dada42ebfac44076897b6de67441ba32: 0.3
     - _QueueControl: 0
     - _QueueOffset: 0
@@ -68,6 +72,8 @@ Material:
     - Color_36218622185947c6a5ae36366d8e21d8: {r: 0.19077952, g: 0.39158225, b: 0.8792453, a: 1}
     - Color_93e06cd551a5449091bcde90b46765a0: {r: 0, g: 0.60715777, b: 0.78867924, a: 0.30588236}
     - Vector2_4351ac2be1d74054986ec5378db9d578: {r: 10, g: 10, b: 0, a: 0}
+    - Color_93e06cd551a5449091bcde90b46765a0: {r: 0, g: 0.60715777, b: 0.78867924, a: 0.8901961}
+    - Vector2_4351ac2be1d74054986ec5378db9d578: {r: 60.35, g: 60, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5370639755108161947
