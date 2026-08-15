@@ -1,6 +1,14 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using DialogueEditor;
+
+[Serializable]
+public class KalingaStateConversation
+{
+    public KalingaState requiredState;
+    public NPCConversation conversation;
+}
 
 [DisallowMultipleComponent]
 public class KalingaQuestInteractable : MonoBehaviour, IInteractable
@@ -9,8 +17,6 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
     [SerializeField] private string interactionText = "Interact";
 
     [Header("Required Quest States")]
-    [Tooltip(
-        "The object can only be used during these Kalinga states.")]
     [SerializeField] private KalingaState[] requiredStates;
 
     [Header("Progress Type")]
@@ -18,21 +24,34 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
     private KalingaInteractionType interactionType =
         KalingaInteractionType.AdvanceQuest;
 
-    [Header("Observation (Optional)")]
+    [Header("Collectible Visual (Optional)")]
     [Tooltip(
-        "Assign this only when the object uses a cinematic observation.")]
+        "Assign the item's visual child. Do not assign this " +
+        "KalingaQuestInteractable GameObject itself.")]
+    [SerializeField] private GameObject collectibleVisual;
+
+    [SerializeField]
+    private bool hideVisualAfterCollection = true;
+
+    [Header("Observation (Optional)")]
     [SerializeField]
     private KalingaObservationTarget observationTarget;
 
     [Header("Information Panel (Optional)")]
-    [Tooltip(
-        "Assign this for collectible items that show information " +
-        "without a cinematic observation.")]
     [SerializeField]
     private KalingaInformationPanelManager informationPanelManager;
 
-    [Header("Dialogue (Optional)")]
+    [SerializeField] private string informationTitle;
+
+    [SerializeField, TextArea(4, 10)]
+    private string informationContent;
+
+    [Header("Default Dialogue (Optional)")]
     [SerializeField] private NPCConversation conversation;
+
+    [Header("State-Based Dialogues (Optional)")]
+    [SerializeField]
+    private KalingaStateConversation[] stateConversations;
 
     private bool interactionCompleted;
     private bool interactionInProgress;
@@ -56,9 +75,12 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
             return;
         }
 
-        if (conversation != null)
+        NPCConversation selectedConversation =
+            GetConversationForCurrentState();
+
+        if (selectedConversation != null)
         {
-            BeginDialogue();
+            BeginDialogue(selectedConversation);
             return;
         }
 
@@ -79,8 +101,11 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
         if (interactionCompleted || interactionInProgress)
             return false;
 
-        if (requiredStates == null || requiredStates.Length == 0)
+        if (requiredStates == null ||
+            requiredStates.Length == 0)
+        {
             return false;
+        }
 
         KalingaState currentState =
             KalingaQuestManager.Instance.CurrentState;
@@ -92,6 +117,35 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
         }
 
         return false;
+    }
+
+    private NPCConversation GetConversationForCurrentState()
+    {
+        if (KalingaQuestManager.Instance == null)
+            return null;
+
+        KalingaState currentState =
+            KalingaQuestManager.Instance.CurrentState;
+
+        if (stateConversations != null)
+        {
+            for (int i = 0; i < stateConversations.Length; i++)
+            {
+                KalingaStateConversation entry =
+                    stateConversations[i];
+
+                if (entry == null)
+                    continue;
+
+                if (entry.requiredState == currentState &&
+                    entry.conversation != null)
+                {
+                    return entry.conversation;
+                }
+            }
+        }
+
+        return conversation;
     }
 
     private void BeginObservation()
@@ -138,7 +192,9 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
         KalingaQuestManager.Instance.PauseGameplay(
             showCursor: true);
 
-        informationPanelManager.OpenPanel();
+        informationPanelManager.OpenPanel(
+            informationTitle,
+            informationContent);
 
         StartCoroutine(WaitForInformationPanel());
     }
@@ -159,7 +215,8 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
             KalingaQuestManager.Instance.ResumeGameplay();
     }
 
-    private void BeginDialogue()
+    private void BeginDialogue(
+        NPCConversation selectedConversation)
     {
         interactionInProgress = true;
 
@@ -169,7 +226,7 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
         if (ConversationManager.Instance != null)
         {
             ConversationManager.Instance.StartConversation(
-                conversation);
+                selectedConversation);
 
             return;
         }
@@ -204,6 +261,8 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
 
                 KalingaQuestManager.Instance
                     .RegisterCommunityItemFound();
+
+                HideCollectibleVisual();
                 break;
 
             case KalingaInteractionType.None:
@@ -211,10 +270,26 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
         }
     }
 
-    /// <summary>
-    /// Add this method to the Dialogue Editor conversation's
-    /// end event.
-    /// </summary>
+    private void HideCollectibleVisual()
+    {
+        if (!hideVisualAfterCollection ||
+            collectibleVisual == null)
+        {
+            return;
+        }
+
+        if (collectibleVisual == gameObject)
+        {
+            Debug.LogError(
+                $"{name}: Collectible Visual must be a child " +
+                "GameObject, not the interaction parent.");
+
+            return;
+        }
+
+        collectibleVisual.SetActive(false);
+    }
+
     public void OnDialogueFinished()
     {
         if (!interactionInProgress ||
