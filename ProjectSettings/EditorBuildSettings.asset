@@ -17,21 +17,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Week3-4.unity
     guid: b00dd02f0131f2d4cbb615c6a47d0ded
-  - enabled: 1
-    path: Assets/Scenes/Week7-9-Kalinga.unity
-    guid: b0316ec10a051584ca419b305fd2c8b9
-  - enabled: 1
-    path: Assets/Scenes/Week7-9-Ivatan.unity
-    guid: a1c394b59c007d642a1b4b9db7c44547
-  - enabled: 1
-    path: Assets/Scenes/Week10-11.unity
-    guid: 001c04ed5cc705045a7072141945bb49
-  - enabled: 1
-    path: Assets/Scenes/Week13-15-Bagobo.unity
-    guid: d7e3ed7755b3fa546aada9dc415d92ad
-  - enabled: 1
-    path: Assets/Scenes/Week13-15-T-boli.unity
-    guid: 886c783ed75631342ad710a00f7c5a7f
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
