@@ -1,56 +1,67 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class PortalLoader : MonoBehaviour
+public sealed class PortalLoader : MonoBehaviour
 {
-    [Header("Portal Settings")]
-    [SerializeField] private string sceneToLoad = "Week2_Introduction";
-    [SerializeField] private KeyCode interactKey = KeyCode.E;
+    [Header("Portal Destination")]
+    [SerializeField]
+    private string sceneToLoad =
+        "Week2_Introduction";
 
     [Header("Optional")]
     [SerializeField] private bool disableAfterUse = false;
 
-    private bool playerInside = false;
-    private bool hasLoaded = false;
-
-    private void Update()
-    {
-        if (!playerInside || hasLoaded)
-            return;
-
-        if (Input.GetKeyDown(interactKey))
-        {
-            hasLoaded = true;
-
-            if (disableAfterUse)
-            {
-                gameObject.SetActive(false);
-            }
-
-            SceneManager.LoadScene(sceneToLoad);
-        }
-    }
+    private bool hasLoaded;
 
     private void OnTriggerEnter(Collider other)
     {
+        if (hasLoaded)
+            return;
+
         if (!other.CompareTag("Player"))
             return;
 
-        playerInside = true;
-
-        // Kung may interaction prompt ka sa future,
-        // dito mo ito pwede i-enable.
-        Debug.Log($"Press {interactKey} to enter.");
+        TravelToDestination();
     }
 
-    private void OnTriggerExit(Collider other)
+    private void TravelToDestination()
     {
-        if (!other.CompareTag("Player"))
+        if (string.IsNullOrWhiteSpace(sceneToLoad))
+        {
+            Debug.LogError(
+                $"Portal '{gameObject.name}' has no destination scene.",
+                this
+            );
+
             return;
+        }
 
-        playerInside = false;
+        if (!Application.CanStreamedLevelBeLoaded(sceneToLoad))
+        {
+            Debug.LogError(
+                $"Scene '{sceneToLoad}' cannot be loaded. " +
+                "Add it to the active Build Profile's Scene List.",
+                this
+            );
 
-        // Kung may interaction prompt,
-        // dito mo ito pwede i-hide.
+            return;
+        }
+
+        hasLoaded = true;
+
+        Debug.Log(
+            $"Entering portal. Loading scene: {sceneToLoad}",
+            this
+        );
+
+        if (disableAfterUse)
+        {
+            gameObject.SetActive(false);
+        }
+
+        SceneManager.LoadScene(
+            sceneToLoad,
+            LoadSceneMode.Single
+        );
     }
 }
