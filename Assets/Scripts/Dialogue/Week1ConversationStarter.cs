@@ -11,6 +11,14 @@ private IEnumerator Start()
 {
     Debug.Log("ConversationStarter Started");
 
+    yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+    BookInteraction bookInteraction =
+        FindFirstObjectByType<BookInteraction>(FindObjectsInactive.Include);
+
+    if (bookInteraction != null && bookInteraction.HasMeaningfulProgress)
+        yield break;
+
     if (myConversation == null)
     {
         Debug.LogError("NPCConversation is not assigned!");

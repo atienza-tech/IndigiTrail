@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using StarterAssets;
 
-public class Week3Manager : MonoBehaviour
+public class Week3Manager : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
     public static Week3Manager Instance;
 
@@ -33,8 +35,11 @@ public class Week3Manager : MonoBehaviour
 
     private int mapsObserved;
     private int communityMembersTalked;
+    private bool restoredFromSave;
 
     public Week3State CurrentState { get; private set; }
+    public string SaveKey => "week3-4.quest";
+    public int SavePriority => 0;
 
     private void Awake()
     {
@@ -74,6 +79,14 @@ public class Week3Manager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+        if (restoredFromSave)
+        {
+            ApplyRestoredPresentation();
+            yield break;
+        }
+
         yield return new WaitForSeconds(0.2f);
         StartGameplay();
     }
@@ -83,7 +96,7 @@ public class Week3Manager : MonoBehaviour
         mapsObserved = 0;
         communityMembersTalked = 0;
 
-        SetState(Week3State.Introduction);
+        ApplyState(Week3State.Introduction, requestSave: false);
         ShowObjective();
         ResumeGameplay();
 
@@ -99,10 +112,18 @@ public class Week3Manager : MonoBehaviour
 
     public void SetState(Week3State newState)
     {
+        ApplyState(newState, requestSave: true);
+    }
+
+    private void ApplyState(Week3State newState, bool requestSave)
+    {
         CurrentState = newState;
 
         Debug.Log($"Week 3 State -> {CurrentState}");
         UpdateObjective();
+
+        if (requestSave)
+            CentralSaveSystem.RequestAutosave("week3-4-state:" + CurrentState);
     }
 
     public void AdvanceQuest()
@@ -414,6 +435,7 @@ public class Week3Manager : MonoBehaviour
         else
         {
             UpdateObjective();
+            CentralSaveSystem.RequestAutosave("week3-4-map-observed");
         }
     }
 
@@ -443,6 +465,72 @@ public class Week3Manager : MonoBehaviour
         else
         {
             UpdateObjective();
+            CentralSaveSystem.RequestAutosave(
+                "week3-4-community-member-talked");
         }
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailQuestStateData
+        {
+            state = CurrentState.ToString(),
+            primaryCount = mapsObserved,
+            secondaryCount = communityMembersTalked
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailQuestStateData data =
+            JsonUtility.FromJson<IndigiTrailQuestStateData>(stateJson);
+
+        if (data == null)
+            return;
+
+        if (!Enum.TryParse(data.state, out Week3State restoredState))
+            restoredState = Week3State.Introduction;
+
+        mapsObserved = Mathf.Clamp(data.primaryCount, 0, totalMaps);
+        communityMembersTalked = Mathf.Clamp(
+            data.secondaryCount,
+            0,
+            totalCommunityMembers);
+
+        ApplyState(restoredState, requestSave: false);
+        restoredFromSave = true;
+    }
+
+    private void ApplyRestoredPresentation()
+    {
+        ShowObjective();
+
+        bool showMaps = CurrentState == Week3State.ObserveMaps;
+        bool showCommunity =
+            CurrentState == Week3State.TalkToCommunityMembers;
+
+        if (mapProgressPanel != null)
+            mapProgressPanel.SetActive(showMaps);
+
+        if (mapProgressTitleText != null)
+            mapProgressTitleText.text = "Maps: ";
+
+        if (mapProgressValueText != null)
+            mapProgressValueText.text = $"{mapsObserved}/{totalMaps}";
+
+        if (communityProgressPanel != null)
+            communityProgressPanel.SetActive(showCommunity);
+
+        if (communityProgressTitleText != null)
+            communityProgressTitleText.text = "Community Members: ";
+
+        if (communityProgressValueText != null)
+        {
+            communityProgressValueText.text =
+                $"{communityMembersTalked}/{totalCommunityMembers}";
+        }
+
+        UpdateObjective();
+        ResumeGameplay();
     }
 }

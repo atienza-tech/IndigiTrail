@@ -8132,12 +8132,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 639be1d51f3a3fe469160a68e5bb8875, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeResultManager
-  challengeResultPanel: {fileID: 1908251851}
-  scoreText: {fileID: 1138396924}
-  correctText: {fileID: 318302575}
-  wrongText: {fileID: 413402154}
-  percentageText: {fileID: 178410041}
-  quizChallengeManager: {fileID: 0}
 --- !u!1001 &1920694948
 PrefabInstance:
   m_ObjectHideFlags: 0

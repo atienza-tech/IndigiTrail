@@ -31,6 +31,9 @@ public class IvatanCulturalGatheringTrigger : MonoBehaviour
 
     private void TryRegisterArrival(Collider other)
     {
+        if (!CentralSaveSystem.IsCurrentSceneReady)
+            return;
+
         if (hasTriggered || IvatanQuestManager.Instance == null)
             return;
 

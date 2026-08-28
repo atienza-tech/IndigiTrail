@@ -10,6 +10,12 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
 
     private bool collected = false;
 
+    public bool IsCollected => collected;
+    public string PersistentSaveId =>
+        !string.IsNullOrWhiteSpace(tabletTitle)
+            ? "tablet:" + tabletTitle.Trim()
+            : StableSaveId.ForComponent(this, "week2.tablet");
+
     public void Interact()
     {
         if (collected)
@@ -35,6 +41,12 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
         }
 
         gameObject.SetActive(false);
+    }
+
+    public void RestoreCollected(bool wasCollected)
+    {
+        collected = wasCollected;
+        gameObject.SetActive(!wasCollected);
     }
     
     public string GetInteractionText()

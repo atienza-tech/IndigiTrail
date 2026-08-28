@@ -24,6 +24,9 @@ public class TagbanuaStateTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!CentralSaveSystem.IsCurrentSceneReady)
+            return;
+
         if ((triggerOnlyOnce && hasTriggered) ||
             TagbanuaQuestManager.Instance == null ||
             TagbanuaQuestManager.Instance.CurrentState != requiredState)

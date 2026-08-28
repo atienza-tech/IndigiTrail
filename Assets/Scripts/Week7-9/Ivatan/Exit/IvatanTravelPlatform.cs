@@ -42,6 +42,7 @@ public class IvatanTravelPlatform : MonoBehaviour, IInteractable
         if (IvatanQuestManager.Instance != null)
             IvatanQuestManager.Instance.PauseGameplay();
 
+        CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
         SceneManager.LoadScene(destinationScene);
     }
 

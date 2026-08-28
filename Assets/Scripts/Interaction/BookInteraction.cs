@@ -1,9 +1,19 @@
+using System;
 using UnityEngine;
 using System.Collections;
 using DialogueEditor;
 
-public class BookInteraction : MonoBehaviour
+public class BookInteraction : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
+    [Serializable]
+    private sealed class BookInteractionSaveData
+    {
+        public int version = 1;
+        public bool bookOpen;
+        public bool completionStarted;
+    }
+
     [Header("Book UI")]
     [SerializeField] private GameObject cover;
     [SerializeField] private GameObject pages;
@@ -30,8 +40,15 @@ public class BookInteraction : MonoBehaviour
     private bool bookOpen = false;
     private bool completionStarted = false;
 
+    public bool HasMeaningfulProgress => bookOpen || completionStarted;
+    public string SaveKey => "week1.book-interaction";
+    public int SavePriority => 10;
+
     private void OnMouseDown()
     {
+        if (!CentralSaveSystem.IsCurrentSceneReady)
+            return;
+
         // Hindi pa puwedeng buksan hangga't wala ang instruction
         if (instructionPanel == null || !instructionPanel.activeSelf)
             return;
@@ -72,6 +89,7 @@ public class BookInteraction : MonoBehaviour
             closeButton.SetActive(true);
 
         bookOpen = true;
+        CentralSaveSystem.RequestAutosave("week1-book-opened");
     }
 
     // Ito ang tatawagin ng X Button
@@ -109,6 +127,7 @@ public class BookInteraction : MonoBehaviour
         if (!completionStarted)
         {
             completionStarted = true;
+            CentralSaveSystem.RequestAutosave("week1-book-finished");
             StartCoroutine(StartCompletionDialogue());
         }
     }
@@ -122,5 +141,65 @@ public class BookInteraction : MonoBehaviour
         {
             ConversationManager.Instance.StartConversation(completionConversation);
         }
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new BookInteractionSaveData
+        {
+            bookOpen = bookOpen,
+            completionStarted = completionStarted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        BookInteractionSaveData data =
+            JsonUtility.FromJson<BookInteractionSaveData>(stateJson);
+
+        if (data == null)
+            return;
+
+        bookOpen = data.bookOpen;
+        completionStarted = data.completionStarted;
+        ApplyBookVisualState();
+
+        if (completionStarted && !bookOpen)
+            StartCoroutine(StartCompletionDialogue());
+    }
+
+    private void ApplyBookVisualState()
+    {
+        if (instructionPanel != null)
+            instructionPanel.SetActive(!bookOpen && !completionStarted);
+
+        if (blurOverlay != null)
+            blurOverlay.SetActive(bookOpen);
+
+        if (cover != null)
+            cover.SetActive(bookOpen);
+
+        if (pages != null)
+            pages.SetActive(bookOpen);
+
+        if (pg1 != null)
+            pg1.SetActive(bookOpen);
+
+        if (pg2 != null)
+            pg2.SetActive(bookOpen);
+
+        // BookManager restores the correct Next/Previous availability for the
+        // saved page. Only force both off when the book itself is closed.
+        if (!bookOpen)
+        {
+            if (nextButton != null)
+                nextButton.SetActive(false);
+
+            if (previousButton != null)
+                previousButton.SetActive(false);
+        }
+
+        if (closeButton != null)
+            closeButton.SetActive(bookOpen);
     }
 }

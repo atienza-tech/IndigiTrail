@@ -40,6 +40,7 @@ public class BagoboTravelPlatform : MonoBehaviour, IInteractable
         if (BagoboQuestManager.Instance != null)
             BagoboQuestManager.Instance.PauseGameplay();
 
+        CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
         SceneManager.LoadScene(destinationScene);
     }
 

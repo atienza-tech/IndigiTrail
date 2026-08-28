@@ -14,7 +14,7 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Update()
     {
-        if (!InteractionEnabled)
+        if (!CentralSaveSystem.IsCurrentSceneReady || !InteractionEnabled)
         {
             nearestInteractable = null;
 

@@ -9,6 +9,10 @@ public sealed class HomeHubPortalManager : MonoBehaviour
     private sealed class PortalAccessPayload
     {
         public PortalAccessRecord[] portals;
+        public string accountId;
+        public string userId;
+        public string studentId;
+        public string uid;
     }
 
     [Serializable]
@@ -93,6 +97,19 @@ public sealed class HomeHubPortalManager : MonoBehaviour
             return;
         }
 
+        string authenticatedAccountId =
+            FirstNonEmpty(
+                payload.accountId,
+                payload.userId,
+                payload.studentId,
+                payload.uid);
+
+        if (!string.IsNullOrWhiteSpace(authenticatedAccountId))
+        {
+            CentralSaveSystem.SupplyAuthenticatedAccount(
+                authenticatedAccountId);
+        }
+
         var accessByModuleKey =
             new Dictionary<string, bool>(StringComparer.Ordinal);
 
@@ -168,5 +185,19 @@ public sealed class HomeHubPortalManager : MonoBehaviour
                 portal.SetUnlocked(unlocked);
             }
         }
+    }
+
+    private static string FirstNonEmpty(params string[] values)
+    {
+        if (values == null)
+            return null;
+
+        for (int i = 0; i < values.Length; i++)
+        {
+            if (!string.IsNullOrWhiteSpace(values[i]))
+                return values[i];
+        }
+
+        return null;
     }
 }

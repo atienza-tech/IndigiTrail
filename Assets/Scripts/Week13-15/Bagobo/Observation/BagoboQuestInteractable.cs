@@ -11,7 +11,8 @@ public class BagoboStateConversation
 }
 
 [DisallowMultipleComponent]
-public class BagoboQuestInteractable : MonoBehaviour, IInteractable
+public class BagoboQuestInteractable : MonoBehaviour, IInteractable,
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -53,6 +54,10 @@ public class BagoboQuestInteractable : MonoBehaviour, IInteractable
 
     private bool interactionCompleted;
     private bool interactionInProgress;
+
+    public string SaveKey =>
+        StableSaveId.ForComponent(this, "week13-15.bagobo.interaction");
+    public int SavePriority => 100;
 
     public string GetInteractionText()
     {
@@ -292,6 +297,29 @@ public class BagoboQuestInteractable : MonoBehaviour, IInteractable
         yield return null;
 
         if (BagoboQuestManager.Instance != null)
-            BagoboQuestManager.Instance.ResumeGameplay();
+        BagoboQuestManager.Instance.ResumeGameplay();
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailInteractionStateData
+        {
+            completed = interactionCompleted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailInteractionStateData data =
+            JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
+
+        interactionCompleted = data != null && data.completed;
+        interactionInProgress = false;
+
+        if (interactionCompleted &&
+            interactionType == BagoboInteractionType.FarmingMaterialProgress)
+        {
+            HideCollectibleVisual();
+        }
     }
 }

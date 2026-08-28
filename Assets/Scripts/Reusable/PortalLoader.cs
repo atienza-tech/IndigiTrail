@@ -15,6 +15,9 @@ public sealed class PortalLoader : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!CentralSaveSystem.IsCurrentSceneReady)
+            return;
+
         if (hasLoaded)
             return;
 
@@ -58,6 +61,8 @@ public sealed class PortalLoader : MonoBehaviour
         {
             gameObject.SetActive(false);
         }
+
+        CentralSaveSystem.SaveBeforeSceneChange(sceneToLoad);
 
         SceneManager.LoadScene(
             sceneToLoad,

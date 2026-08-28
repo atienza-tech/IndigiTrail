@@ -41,6 +41,7 @@ public class KalingaTravelPlatform : MonoBehaviour, IInteractable
         if (KalingaQuestManager.Instance != null)
             KalingaQuestManager.Instance.PauseGameplay();
 
+        CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
         SceneManager.LoadScene(destinationScene);
     }
 

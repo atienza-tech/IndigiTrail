@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -5,7 +6,8 @@ using UnityEngine.Events;
 using StarterAssets;
 
 [DisallowMultipleComponent]
-public class BagoboQuestManager : MonoBehaviour
+public class BagoboQuestManager : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
     public static BagoboQuestManager Instance { get; private set; }
 
@@ -43,11 +45,14 @@ public class BagoboQuestManager : MonoBehaviour
     private int farmingMaterialsGathered;
     private int culturalObjectsObserved;
     private bool landscapeObserved;
+    private bool restoredFromSave;
 
     public BagoboState CurrentState { get; private set; }
 
     public int FarmingMaterialsGathered => farmingMaterialsGathered;
     public int CulturalObjectsObserved => culturalObjectsObserved;
+    public string SaveKey => "week13-15.bagobo.quest";
+    public int SavePriority => 0;
 
     private void Awake()
     {
@@ -75,6 +80,14 @@ public class BagoboQuestManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+        if (restoredFromSave)
+        {
+            ApplyRestoredPresentation();
+            yield break;
+        }
+
         // Allow shared UI and dialogue singletons to initialize first.
         yield return new WaitForSeconds(0.2f);
         StartGameplay();
@@ -92,17 +105,26 @@ public class BagoboQuestManager : MonoBehaviour
         culturalObjectsObserved = 0;
         landscapeObserved = false;
 
-        SetState(BagoboState.Introduction);
+        ApplyState(BagoboState.Introduction, requestSave: false);
         ShowObjective();
         ResumeGameplay();
     }
 
     public void SetState(BagoboState newState)
     {
+        ApplyState(newState, requestSave: true);
+    }
+
+    private void ApplyState(BagoboState newState, bool requestSave)
+    {
         if (CurrentState == newState)
         {
             UpdateObjective();
             ConfigureProgressPanel();
+
+            if (requestSave)
+                CentralSaveSystem.RequestAutosave("bagobo-state:" + CurrentState);
+
             return;
         }
 
@@ -111,6 +133,9 @@ public class BagoboQuestManager : MonoBehaviour
 
         ConfigureProgressPanel();
         UpdateObjective();
+
+        if (requestSave)
+            CentralSaveSystem.RequestAutosave("bagobo-state:" + CurrentState);
     }
 
     public void AdvanceQuest()
@@ -174,6 +199,8 @@ public class BagoboQuestManager : MonoBehaviour
 
         if (farmingMaterialsGathered >= totalFarmingMaterials)
             SetState(BagoboState.ReturnToFarmer);
+        else
+            CentralSaveSystem.RequestAutosave("bagobo-material-gathered");
     }
 
     public void RegisterCulturalObjectObserved()
@@ -193,6 +220,9 @@ public class BagoboQuestManager : MonoBehaviour
 
         if (culturalObjectsObserved >= totalCulturalObjects)
             SetState(BagoboState.ReturnToCraftsperson);
+        else
+            CentralSaveSystem.RequestAutosave(
+                "bagobo-cultural-object-observed");
     }
 
     private void UpdateObjective()
@@ -484,5 +514,49 @@ public class BagoboQuestManager : MonoBehaviour
     {
         if (objectivePanel != null)
             objectivePanel.SetActive(false);
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailQuestStateData
+        {
+            state = CurrentState.ToString(),
+            primaryCount = farmingMaterialsGathered,
+            secondaryCount = culturalObjectsObserved,
+            tertiaryCount = landscapeObserved ? 1 : 0
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailQuestStateData data =
+            JsonUtility.FromJson<IndigiTrailQuestStateData>(stateJson);
+
+        if (data == null)
+            return;
+
+        if (!Enum.TryParse(data.state, out BagoboState restoredState))
+            restoredState = BagoboState.Introduction;
+
+        farmingMaterialsGathered = Mathf.Clamp(
+            data.primaryCount,
+            0,
+            totalFarmingMaterials);
+        culturalObjectsObserved = Mathf.Clamp(
+            data.secondaryCount,
+            0,
+            totalCulturalObjects);
+        landscapeObserved = data.tertiaryCount > 0;
+
+        ApplyState(restoredState, requestSave: false);
+        restoredFromSave = true;
+    }
+
+    private void ApplyRestoredPresentation()
+    {
+        ShowObjective();
+        ConfigureProgressPanel();
+        UpdateObjective();
+        ResumeGameplay();
     }
 }

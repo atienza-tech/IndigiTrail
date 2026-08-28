@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
 using StarterAssets;
 
-public class KalingaQuestManager : MonoBehaviour
+public class KalingaQuestManager : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
     public static KalingaQuestManager Instance { get; private set; }
 
@@ -37,8 +39,11 @@ public class KalingaQuestManager : MonoBehaviour
 
     private int locationsExplored;
     private int communityItemsFound;
+    private bool restoredFromSave;
 
     public KalingaState CurrentState { get; private set; }
+    public string SaveKey => "week7-9.kalinga.quest";
+    public int SavePriority => 0;
 
     private void Awake()
     {
@@ -66,6 +71,14 @@ public class KalingaQuestManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+        if (restoredFromSave)
+        {
+            ApplyRestoredPresentation();
+            yield break;
+        }
+
         // Allow shared managers and UI objects to initialize first.
         yield return new WaitForSeconds(0.2f);
 
@@ -83,7 +96,7 @@ public class KalingaQuestManager : MonoBehaviour
         locationsExplored = 0;
         communityItemsFound = 0;
 
-        SetState(KalingaState.Introduction);
+        ApplyState(KalingaState.Introduction, requestSave: false);
 
         ShowObjective();
         HideAllProgressPanels();
@@ -92,12 +105,20 @@ public class KalingaQuestManager : MonoBehaviour
 
     public void SetState(KalingaState newState)
     {
+        ApplyState(newState, requestSave: true);
+    }
+
+    private void ApplyState(KalingaState newState, bool requestSave)
+    {
         CurrentState = newState;
 
         Debug.Log($"Kalinga State -> {CurrentState}");
 
         ConfigureProgressPanels();
         UpdateObjective();
+
+        if (requestSave)
+            CentralSaveSystem.RequestAutosave("kalinga-state:" + CurrentState);
     }
 
     public void AdvanceQuest()
@@ -146,6 +167,10 @@ public class KalingaQuestManager : MonoBehaviour
         {
             SetState(KalingaState.TalkToCommunityMember);
         }
+        else
+        {
+            CentralSaveSystem.RequestAutosave("kalinga-location-explored");
+        }
     }
 
     public void RegisterCommunityItemFound()
@@ -167,6 +192,10 @@ public class KalingaQuestManager : MonoBehaviour
         if (communityItemsFound >= totalCommunityItems)
         {
             SetState(KalingaState.ReturnToCommunityMember);
+        }
+        else
+        {
+            CentralSaveSystem.RequestAutosave("kalinga-item-found");
         }
     }
 
@@ -433,5 +462,44 @@ public class KalingaQuestManager : MonoBehaviour
     {
         if (objectivePanel != null)
             objectivePanel.SetActive(false);
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailQuestStateData
+        {
+            state = CurrentState.ToString(),
+            primaryCount = locationsExplored,
+            secondaryCount = communityItemsFound
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailQuestStateData data =
+            JsonUtility.FromJson<IndigiTrailQuestStateData>(stateJson);
+
+        if (data == null)
+            return;
+
+        if (!Enum.TryParse(data.state, out KalingaState restoredState))
+            restoredState = KalingaState.Introduction;
+
+        locationsExplored = Mathf.Clamp(data.primaryCount, 0, totalLocations);
+        communityItemsFound = Mathf.Clamp(
+            data.secondaryCount,
+            0,
+            totalCommunityItems);
+
+        ApplyState(restoredState, requestSave: false);
+        restoredFromSave = true;
+    }
+
+    private void ApplyRestoredPresentation()
+    {
+        ShowObjective();
+        ConfigureProgressPanels();
+        UpdateObjective();
+        ResumeGameplay();
     }
 }

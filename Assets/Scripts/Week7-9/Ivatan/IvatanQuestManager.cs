@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -5,7 +6,8 @@ using UnityEngine.Events;
 using StarterAssets;
 
 [DisallowMultipleComponent]
-public class IvatanQuestManager : MonoBehaviour
+public class IvatanQuestManager : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
     public static IvatanQuestManager Instance { get; private set; }
 
@@ -59,8 +61,11 @@ public class IvatanQuestManager : MonoBehaviour
     private int houseFeaturesObserved;
     private int livelihoodItemsCollected;
     private Coroutine livelihoodInformationRoutine;
+    private bool restoredFromSave;
 
     public IvatanState CurrentState { get; private set; }
+    public string SaveKey => "week7-9.ivatan.quest";
+    public int SavePriority => 0;
 
     private void Awake()
     {
@@ -88,6 +93,14 @@ public class IvatanQuestManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+        if (restoredFromSave)
+        {
+            ApplyRestoredPresentation();
+            yield break;
+        }
+
         // Allow shared managers and UI objects to initialize first.
         yield return new WaitForSeconds(0.2f);
         StartGameplay();
@@ -105,7 +118,7 @@ public class IvatanQuestManager : MonoBehaviour
         houseFeaturesObserved = 0;
         livelihoodItemsCollected = 0;
 
-        SetState(IvatanState.Introduction);
+        ApplyState(IvatanState.Introduction, requestSave: false);
 
         ShowObjective();
         HideAllProgressPanels();
@@ -114,12 +127,20 @@ public class IvatanQuestManager : MonoBehaviour
 
     public void SetState(IvatanState newState)
     {
+        ApplyState(newState, requestSave: true);
+    }
+
+    private void ApplyState(IvatanState newState, bool requestSave)
+    {
         CurrentState = newState;
 
         Debug.Log($"Ivatan State -> {CurrentState}");
 
         ConfigureProgressPanels();
         UpdateObjective();
+
+        if (requestSave)
+            CentralSaveSystem.RequestAutosave("ivatan-state:" + CurrentState);
     }
 
     public void AdvanceQuest()
@@ -175,6 +196,8 @@ public class IvatanQuestManager : MonoBehaviour
 
         if (locationsExplored >= totalLocations)
             SetState(IvatanState.TalkToIvatanResident);
+        else
+            CentralSaveSystem.RequestAutosave("ivatan-location-explored");
     }
 
     public void RegisterHouseFeatureObserved()
@@ -195,6 +218,8 @@ public class IvatanQuestManager : MonoBehaviour
 
         if (houseFeaturesObserved >= totalHouseFeatures)
             SetState(IvatanState.TalkToIslandWorker);
+        else
+            CentralSaveSystem.RequestAutosave("ivatan-house-feature-observed");
     }
 
     public void RegisterLivelihoodItemCollected()
@@ -214,7 +239,10 @@ public class IvatanQuestManager : MonoBehaviour
         UpdateActivityProgressUI();
 
         if (livelihoodItemsCollected < totalLivelihoodItems)
+        {
+            CentralSaveSystem.RequestAutosave("ivatan-item-collected");
             return;
+        }
 
         SetState(IvatanState.LivelihoodInformation);
 
@@ -314,6 +342,11 @@ public class IvatanQuestManager : MonoBehaviour
             case IvatanState.TalkToCommunityElder:
                 ObjectiveManager.Instance.SetObjective(
                     "Find and talk to the Community Elder");
+                break;
+
+            case IvatanState.GoToCulturalGatheringArea:
+                ObjectiveManager.Instance.SetObjective(
+                    "Go to the Cultural Gathering Area");
                 break;
 
 
@@ -554,5 +587,61 @@ public class IvatanQuestManager : MonoBehaviour
     {
         if (objectivePanel != null)
             objectivePanel.SetActive(false);
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailQuestStateData
+        {
+            state = CurrentState.ToString(),
+            primaryCount = locationsExplored,
+            secondaryCount = houseFeaturesObserved,
+            tertiaryCount = livelihoodItemsCollected
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailQuestStateData data =
+            JsonUtility.FromJson<IndigiTrailQuestStateData>(stateJson);
+
+        if (data == null)
+            return;
+
+        if (!Enum.TryParse(data.state, out IvatanState restoredState))
+            restoredState = IvatanState.Introduction;
+
+        locationsExplored = Mathf.Clamp(data.primaryCount, 0, totalLocations);
+        houseFeaturesObserved = Mathf.Clamp(
+            data.secondaryCount,
+            0,
+            totalHouseFeatures);
+        livelihoodItemsCollected = Mathf.Clamp(
+            data.tertiaryCount,
+            0,
+            totalLivelihoodItems);
+
+        ApplyState(restoredState, requestSave: false);
+        restoredFromSave = true;
+    }
+
+    private void ApplyRestoredPresentation()
+    {
+        ShowObjective();
+        ConfigureProgressPanels();
+        UpdateObjective();
+
+        if (CurrentState == IvatanState.LivelihoodInformation)
+        {
+            if (livelihoodInformationRoutine == null)
+            {
+                livelihoodInformationRoutine = StartCoroutine(
+                    ShowLivelihoodInformationThenContinue());
+            }
+
+            return;
+        }
+
+        ResumeGameplay();
     }
 }
