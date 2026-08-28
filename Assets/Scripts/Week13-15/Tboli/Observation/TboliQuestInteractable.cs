@@ -11,7 +11,8 @@ public class TboliStateConversation
 }
 
 [DisallowMultipleComponent]
-public class TboliQuestInteractable : MonoBehaviour, IInteractable
+public class TboliQuestInteractable : MonoBehaviour, IInteractable,
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -53,6 +54,10 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable
 
     private bool interactionCompleted;
     private bool interactionInProgress;
+
+    public string SaveKey =>
+        StableSaveId.ForComponent(this, "week13-15.tboli.interaction");
+    public int SavePriority => 100;
 
     public string GetInteractionText()
     {
@@ -293,6 +298,29 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable
         yield return null;
 
         if (TboliQuestManager.Instance != null)
-            TboliQuestManager.Instance.ResumeGameplay();
+        TboliQuestManager.Instance.ResumeGameplay();
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailInteractionStateData
+        {
+            completed = interactionCompleted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailInteractionStateData data =
+            JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
+
+        interactionCompleted = data != null && data.completed;
+        interactionInProgress = false;
+
+        if (interactionCompleted &&
+            interactionType == TboliInteractionType.MaterialProgress)
+        {
+            HideCollectibleVisual();
+        }
     }
 }

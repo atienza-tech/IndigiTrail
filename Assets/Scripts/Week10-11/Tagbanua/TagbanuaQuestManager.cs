@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using DialogueEditor;
 using TMPro;
@@ -6,7 +7,8 @@ using UnityEngine.Events;
 using StarterAssets;
 
 [DisallowMultipleComponent]
-public class TagbanuaQuestManager : MonoBehaviour
+public class TagbanuaQuestManager : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
     public static TagbanuaQuestManager Instance { get; private set; }
 
@@ -61,10 +63,13 @@ public class TagbanuaQuestManager : MonoBehaviour
     private int farmingToolsFound;
     private int culturalObjectsObserved;
     private Coroutine automaticInformationRoutine;
+    private bool restoredFromSave;
 
     public TagbanuaState CurrentState { get; private set; }
     public int FarmingToolsFound => farmingToolsFound;
     public int CulturalObjectsObserved => culturalObjectsObserved;
+    public string SaveKey => "week10-11.tagbanua.quest";
+    public int SavePriority => 0;
 
     private void Awake()
     {
@@ -91,6 +96,14 @@ public class TagbanuaQuestManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+        if (restoredFromSave)
+        {
+            ApplyRestoredPresentation();
+            yield break;
+        }
+
         // Let shared UI and Dialogue Editor singletons initialize first.
         yield return new WaitForSeconds(0.2f);
         StartGameplay();
@@ -130,18 +143,26 @@ public class TagbanuaQuestManager : MonoBehaviour
         farmingToolsFound = 0;
         culturalObjectsObserved = 0;
 
-        SetState(TagbanuaState.FollowForestTrail);
+        ApplyState(TagbanuaState.FollowForestTrail, requestSave: false);
         ShowObjective();
         ResumeGameplay();
     }
 
     public void SetState(TagbanuaState newState)
     {
+        ApplyState(newState, requestSave: true);
+    }
+
+    private void ApplyState(TagbanuaState newState, bool requestSave)
+    {
         CurrentState = newState;
         Debug.Log($"Tagbanua State -> {CurrentState}");
 
         ConfigureProgressPanel();
         UpdateObjective();
+
+        if (requestSave)
+            CentralSaveSystem.RequestAutosave("tagbanua-state:" + CurrentState);
     }
 
     public void AdvanceQuest()
@@ -230,6 +251,7 @@ public class TagbanuaQuestManager : MonoBehaviour
             $"Tagbanua farming tools: {farmingToolsFound}/{totalFarmingTools}");
 
         UpdateProgressValue();
+        CentralSaveSystem.RequestAutosave("tagbanua-farming-tool-found");
 
         if (farmingToolsFound >= totalFarmingTools &&
             automaticInformationRoutine == null)
@@ -256,6 +278,9 @@ public class TagbanuaQuestManager : MonoBehaviour
 
         if (culturalObjectsObserved >= totalCulturalObjects)
             SetState(TagbanuaState.ReturnToCommunityElder);
+        else
+            CentralSaveSystem.RequestAutosave(
+                "tagbanua-cultural-object-observed");
     }
 
     private IEnumerator ShowEconomicActivitiesBoardNextFrame()
@@ -627,5 +652,60 @@ public class TagbanuaQuestManager : MonoBehaviour
     {
         if (objectivePanel != null)
             objectivePanel.SetActive(false);
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailQuestStateData
+        {
+            state = CurrentState.ToString(),
+            primaryCount = farmingToolsFound,
+            secondaryCount = culturalObjectsObserved
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailQuestStateData data =
+            JsonUtility.FromJson<IndigiTrailQuestStateData>(stateJson);
+
+        if (data == null)
+            return;
+
+        if (!Enum.TryParse(data.state, out TagbanuaState restoredState))
+            restoredState = TagbanuaState.FollowForestTrail;
+
+        farmingToolsFound = Mathf.Clamp(
+            data.primaryCount,
+            0,
+            totalFarmingTools);
+        culturalObjectsObserved = Mathf.Clamp(
+            data.secondaryCount,
+            0,
+            totalCulturalObjects);
+
+        ApplyState(restoredState, requestSave: false);
+        restoredFromSave = true;
+    }
+
+    private void ApplyRestoredPresentation()
+    {
+        ShowObjective();
+        ConfigureProgressPanel();
+        UpdateObjective();
+
+        if (CurrentState == TagbanuaState.CollectFarmingTools &&
+            farmingToolsFound >= totalFarmingTools)
+        {
+            if (automaticInformationRoutine == null)
+            {
+                automaticInformationRoutine = StartCoroutine(
+                    ShowEconomicActivitiesBoardNextFrame());
+            }
+
+            return;
+        }
+
+        ResumeGameplay();
     }
 }

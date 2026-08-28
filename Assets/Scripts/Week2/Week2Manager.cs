@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using StarterAssets;
 
@@ -11,8 +13,20 @@ public enum Week2State
     Finished
 }
 
-public class Week2Manager : MonoBehaviour
+public class Week2Manager : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
+    [Serializable]
+    private sealed class Week2SaveData
+    {
+        public int version = 1;
+        public string state;
+        public string[] collectedTabletIds;
+        public int[] matchedMemoryPairIds;
+        public bool memoryActivityCompleted;
+        public bool tabletQuestAccepted;
+    }
+
     public static Week2Manager Instance;
 
     public Week2State CurrentState { get; private set; }
@@ -27,6 +41,13 @@ public class Week2Manager : MonoBehaviour
     [SerializeField] private StarterAssetsInputs starterAssetsInputs;
     [SerializeField] private PlayerInteractor playerInteractor;
     [SerializeField] private Week2ConversationStarter conversationStarter;
+
+    private bool restoredFromSave;
+    private bool tabletQuestAccepted;
+
+    public string SaveKey => "week2.quest";
+    public int SavePriority => 0;
+    public bool RestoredFromSave => restoredFromSave;
 
     private void Awake()
     {
@@ -53,9 +74,16 @@ public class Week2Manager : MonoBehaviour
 
     private System.Collections.IEnumerator Start()
     {
+        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+        if (restoredFromSave)
+        {
+            ApplyRestoredPresentation();
+            yield break;
+        }
+
         // Hintayin munang ma-initialize ang scene bago magsimula ang dialogue.
         yield return new WaitForSeconds(0.2f);
-
         StartIntroduction();
     }
 
@@ -138,8 +166,16 @@ public class Week2Manager : MonoBehaviour
 
     public void SetState(Week2State newState)
     {
+        ApplyState(newState, requestSave: true);
+    }
+
+    private void ApplyState(Week2State newState, bool requestSave)
+    {
         CurrentState = newState;
         Debug.Log("Week 2 State -> " + CurrentState);
+
+        if (requestSave)
+            CentralSaveSystem.RequestAutosave("week2-state:" + CurrentState);
     }
 
     // Dialogue 1 finished
@@ -168,6 +204,8 @@ public class Week2Manager : MonoBehaviour
     // Dialogue 2 - Accept Tablet Quest
     if (CurrentState == Week2State.TabletQuest)
     {
+        tabletQuestAccepted = true;
+
         if (ObjectiveManager.Instance != null)
         {
             ObjectiveManager.Instance.SetObjective("Collect the 5 Knowledge Tablets");
@@ -175,6 +213,8 @@ public class Week2Manager : MonoBehaviour
 
         if (tabletsRoot != null)
             tabletsRoot.SetActive(true);
+
+        CentralSaveSystem.RequestAutosave("week2-tablet-quest-accepted");
     }
 
     // Dialogue 3 - After collecting all tablets
@@ -197,6 +237,15 @@ if (MemoryCardInteraction.Instance != null)
     MemoryCardInteraction.Instance.EnableInteraction();
 }
         // TODO: I-aactivate natin dito ang Memory Cards mamaya.
+    }
+
+    // Final Guide dialogue finished.
+    else if (CurrentState == Week2State.MemoryCompleted)
+    {
+        SetState(Week2State.Finished);
+
+        if (ObjectiveManager.Instance != null)
+            ObjectiveManager.Instance.SetObjective("Week 2 Completed");
     }
 
     ResumeGameplay();
@@ -225,5 +274,186 @@ if (MemoryCardInteraction.Instance != null)
     {
         if (objectivePanel != null)
             objectivePanel.SetActive(true);
+    }
+
+    public string CaptureSaveState()
+    {
+        var collectedTabletIds = new List<string>();
+        KnowledgeTablet[] tablets = FindObjectsByType<KnowledgeTablet>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+
+        for (int i = 0; i < tablets.Length; i++)
+        {
+            KnowledgeTablet tablet = tablets[i];
+
+            if (tablet != null &&
+                tablet.gameObject.scene == gameObject.scene &&
+                tablet.IsCollected)
+            {
+                collectedTabletIds.Add(tablet.PersistentSaveId);
+            }
+        }
+
+        MemoryCardManager cardManager =
+            FindFirstObjectByType<MemoryCardManager>(FindObjectsInactive.Include);
+        MemoryCardInteraction cardInteraction =
+            FindFirstObjectByType<MemoryCardInteraction>(FindObjectsInactive.Include);
+
+        return JsonUtility.ToJson(new Week2SaveData
+        {
+            state = CurrentState.ToString(),
+            collectedTabletIds = collectedTabletIds.ToArray(),
+            matchedMemoryPairIds = cardManager != null
+                ? cardManager.GetMatchedPairIds()
+                : Array.Empty<int>(),
+            memoryActivityCompleted =
+                cardInteraction != null && cardInteraction.ActivityCompleted,
+            tabletQuestAccepted = tabletQuestAccepted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        Week2SaveData data = JsonUtility.FromJson<Week2SaveData>(stateJson);
+
+        if (data == null)
+            return;
+
+        if (!Enum.TryParse(data.state, out Week2State restoredState))
+            restoredState = Week2State.Introduction;
+
+        if (restoredState == Week2State.MemoryCards &&
+            data.memoryActivityCompleted)
+        {
+            restoredState = Week2State.MemoryCompleted;
+        }
+
+        ApplyState(restoredState, requestSave: false);
+        tabletQuestAccepted = data.tabletQuestAccepted;
+
+        var collectedIds = new HashSet<string>(
+            data.collectedTabletIds ?? Array.Empty<string>(),
+            StringComparer.Ordinal);
+
+        tabletQuestAccepted =
+            tabletQuestAccepted || collectedIds.Count > 0 ||
+            restoredState >= Week2State.TabletsCompleted;
+
+        KnowledgeTablet[] tablets = FindObjectsByType<KnowledgeTablet>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+        int restoredTabletCount = 0;
+
+        for (int i = 0; i < tablets.Length; i++)
+        {
+            KnowledgeTablet tablet = tablets[i];
+
+            if (tablet == null || tablet.gameObject.scene != gameObject.scene)
+                continue;
+
+            bool wasCollected = collectedIds.Contains(tablet.PersistentSaveId);
+            tablet.RestoreCollected(wasCollected);
+
+            if (wasCollected)
+                restoredTabletCount++;
+        }
+
+        if (TabletCollectionManager.Instance != null)
+            TabletCollectionManager.Instance.RestoreCollectedCount(restoredTabletCount);
+
+        MemoryCardManager cardManager =
+            FindFirstObjectByType<MemoryCardManager>(FindObjectsInactive.Include);
+
+        if (cardManager != null)
+            cardManager.RestoreMatchedPairIds(data.matchedMemoryPairIds);
+
+        MemoryCardInteraction cardInteraction =
+            FindFirstObjectByType<MemoryCardInteraction>(FindObjectsInactive.Include);
+
+        if (cardInteraction != null)
+        {
+            cardInteraction.RestoreCompletion(
+                data.memoryActivityCompleted ||
+                restoredState == Week2State.MemoryCompleted ||
+                restoredState == Week2State.Finished);
+        }
+
+        restoredFromSave = true;
+    }
+
+    private void ApplyRestoredPresentation()
+    {
+        if (objectivePanel != null)
+        {
+            objectivePanel.SetActive(CurrentState != Week2State.Introduction);
+        }
+
+        int collected = TabletCollectionManager.Instance != null
+            ? TabletCollectionManager.Instance.GetCollectedCount()
+            : 0;
+
+        int total = TabletCollectionManager.Instance != null
+            ? TabletCollectionManager.Instance.GetTotalCount()
+            : 5;
+
+        if (tabletsRoot != null)
+        {
+            tabletsRoot.SetActive(
+                (CurrentState == Week2State.TabletQuest &&
+                 tabletQuestAccepted) ||
+                CurrentState == Week2State.TabletsCompleted);
+        }
+
+        if (TabletProgressUI.Instance != null)
+        {
+            if (CurrentState == Week2State.TabletQuest)
+                TabletProgressUI.Instance.UpdateProgress(collected, total);
+            else
+                TabletProgressUI.Instance.HideProgress();
+        }
+
+        if (MemoryCardInteraction.Instance != null)
+        {
+            if (CurrentState == Week2State.MemoryCards)
+                MemoryCardInteraction.Instance.EnableInteraction();
+            else
+                MemoryCardInteraction.Instance.DisableInteraction();
+        }
+
+        if (ObjectiveManager.Instance != null)
+        {
+            switch (CurrentState)
+            {
+                case Week2State.Introduction:
+                    break;
+                case Week2State.TabletQuest:
+                    ObjectiveManager.Instance.SetObjective(
+                        collected > 0
+                            ? "Collect the 5 Knowledge Tablets"
+                            : tabletQuestAccepted
+                                ? "Collect the 5 Knowledge Tablets"
+                                : "Talk to the Guide");
+                    break;
+                case Week2State.TabletsCompleted:
+                    ObjectiveManager.Instance.SetObjective("Return to the Guide");
+                    break;
+                case Week2State.MemoryCards:
+                    ObjectiveManager.Instance.SetObjective(
+                        "Complete the Memory Card Activity");
+                    break;
+                case Week2State.MemoryCompleted:
+                    ObjectiveManager.Instance.SetObjective("Return to the Guide");
+                    break;
+                case Week2State.Finished:
+                    ObjectiveManager.Instance.SetObjective("Week 2 Completed");
+                    break;
+            }
+        }
+
+        if (CurrentState == Week2State.Introduction)
+            StartIntroduction();
+        else
+            ResumeGameplay();
     }
 }

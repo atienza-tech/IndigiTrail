@@ -2,7 +2,8 @@ using System.Collections;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class KalingaExitPlatformReveal : MonoBehaviour
+public class KalingaExitPlatformReveal : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
     [Header("Platform")]
     [SerializeField] private GameObject travelPlatform;
@@ -60,7 +61,11 @@ public class KalingaExitPlatformReveal : MonoBehaviour
 
     private Vector3 platformFinalLocalPosition;
     private bool revealStarted;
+    private bool revealCompleted;
     private Coroutine revealRoutine;
+
+    public string SaveKey => "week7-9.kalinga.exit-reveal";
+    public int SavePriority => 200;
 
     private void Awake()
     {
@@ -104,6 +109,9 @@ public class KalingaExitPlatformReveal : MonoBehaviour
 #endif
     private void Update()
     {
+        if (!CentralSaveSystem.IsCurrentSceneReady)
+            return;
+
         if (revealStarted)
             return;
 
@@ -201,6 +209,7 @@ public class KalingaExitPlatformReveal : MonoBehaviour
         if (KalingaQuestManager.Instance != null)
             KalingaQuestManager.Instance.ResumeGameplay();
 
+        MarkRevealCompleted();
         revealRoutine = null;
     }
 
@@ -310,6 +319,46 @@ public class KalingaExitPlatformReveal : MonoBehaviour
 
         if (KalingaQuestManager.Instance != null)
             KalingaQuestManager.Instance.ResumeGameplay();
+
+        MarkRevealCompleted();
+    }
+
+    private void MarkRevealCompleted()
+    {
+        if (revealCompleted)
+            return;
+
+        revealCompleted = true;
+        CentralSaveSystem.RequestAutosave("kalinga-exit-revealed");
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailInteractionStateData
+        {
+            completed = revealCompleted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailInteractionStateData data =
+            JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
+
+        revealCompleted = data != null && data.completed;
+
+        if (!revealCompleted)
+            return;
+
+        revealStarted = true;
+
+        if (travelPlatform != null)
+            travelPlatform.SetActive(true);
+
+        if (platformVisual != null)
+            platformVisual.localPosition = platformFinalLocalPosition;
+
+        UnlockPlatform();
     }
 
     private void UnlockPlatform()

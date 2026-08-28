@@ -11,7 +11,8 @@ public class KalingaStateConversation
 }
 
 [DisallowMultipleComponent]
-public class KalingaQuestInteractable : MonoBehaviour, IInteractable
+public class KalingaQuestInteractable : MonoBehaviour, IInteractable,
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -55,6 +56,10 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
 
     private bool interactionCompleted;
     private bool interactionInProgress;
+
+    public string SaveKey =>
+        StableSaveId.ForComponent(this, "week7-9.kalinga.interaction");
+    public int SavePriority => 100;
 
     public string GetInteractionText()
     {
@@ -303,5 +308,28 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable
         ExecuteInteraction();
 
         KalingaQuestManager.Instance.ResumeGameplay();
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailInteractionStateData
+        {
+            completed = interactionCompleted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailInteractionStateData data =
+            JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
+
+        interactionCompleted = data != null && data.completed;
+        interactionInProgress = false;
+
+        if (interactionCompleted &&
+            interactionType == KalingaInteractionType.CommunityItemProgress)
+        {
+            HideCollectibleVisual();
+        }
     }
 }

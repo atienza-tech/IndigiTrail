@@ -25,6 +25,7 @@ public class ExitPlatformInteraction : MonoBehaviour, IInteractable
 
         Debug.Log("Returning to Home Hub...");
 
+        CentralSaveSystem.SaveBeforeSceneChange(homeHubSceneName);
         SceneManager.LoadScene(homeHubSceneName);
     }
 }

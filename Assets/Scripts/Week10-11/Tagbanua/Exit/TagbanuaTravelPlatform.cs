@@ -40,6 +40,7 @@ public class TagbanuaTravelPlatform : MonoBehaviour, IInteractable
         if (TagbanuaQuestManager.Instance != null)
             TagbanuaQuestManager.Instance.PauseGameplay();
 
+        CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
         SceneManager.LoadScene(destinationScene);
     }
 

@@ -40,6 +40,7 @@ public class TboliTravelPlatform : MonoBehaviour, IInteractable
         if (TboliQuestManager.Instance != null)
             TboliQuestManager.Instance.PauseGameplay();
 
+        CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
         SceneManager.LoadScene(destinationScene);
     }
 

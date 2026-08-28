@@ -11,7 +11,8 @@ public class TagbanuaStateConversation
 }
 
 [DisallowMultipleComponent]
-public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable
+public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -53,6 +54,10 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable
 
     private bool interactionCompleted;
     private bool interactionInProgress;
+
+    public string SaveKey =>
+        StableSaveId.ForComponent(this, "week10-11.tagbanua.interaction");
+    public int SavePriority => 100;
 
     public string GetInteractionText()
     {
@@ -293,6 +298,29 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable
         yield return null;
 
         if (TagbanuaQuestManager.Instance != null)
-            TagbanuaQuestManager.Instance.ResumeGameplay();
+        TagbanuaQuestManager.Instance.ResumeGameplay();
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailInteractionStateData
+        {
+            completed = interactionCompleted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailInteractionStateData data =
+            JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
+
+        interactionCompleted = data != null && data.completed;
+        interactionInProgress = false;
+
+        if (interactionCompleted &&
+            interactionType == TagbanuaInteractionType.FarmingToolProgress)
+        {
+            HideCollectibleVisual();
+        }
     }
 }

@@ -18,6 +18,8 @@ public class MemoryCardInteraction : MonoBehaviour, IInteractable
 
     private bool activityCompleted = false;
 
+    public bool ActivityCompleted => activityCompleted;
+
     private void Awake()
     {
         if (Instance == null)
@@ -71,6 +73,15 @@ public class MemoryCardInteraction : MonoBehaviour, IInteractable
         DisableInteraction();
 
         Debug.Log("Memory Card Activity Completed.");
+        CentralSaveSystem.RequestAutosave("week2-memory-completed");
+    }
+
+    public void RestoreCompletion(bool completed)
+    {
+        activityCompleted = completed;
+
+        if (completed)
+            DisableInteraction();
     }
 
     public string GetInteractionText()

@@ -20,6 +20,8 @@ public class MemoryCardManager : MonoBehaviour
     private bool isChecking;
     private int pairsMatched;
 
+    private readonly HashSet<int> matchedPairIds = new();
+
     private readonly List<CardData> cards = new();
 
     private class CardData
@@ -38,7 +40,7 @@ public class MemoryCardManager : MonoBehaviour
     {
         Debug.Log("Starting Memory Card Activity");
 
-        pairsMatched = 0;
+        pairsMatched = matchedPairIds.Count;
         isChecking = false;
 
         firstCard = null;
@@ -107,6 +109,9 @@ public class MemoryCardManager : MonoBehaviour
 
     private void AddPair(int id, string a, string b)
     {
+        if (matchedPairIds.Contains(id))
+            return;
+
         cards.Add(new CardData(id, a));
         cards.Add(new CardData(id, b));
     }
@@ -142,8 +147,11 @@ public class MemoryCardManager : MonoBehaviour
             secondCard.Match();
 
             pairsMatched++;
+            matchedPairIds.Add(firstCard.PairID);
+            pairsMatched = matchedPairIds.Count;
 
             UpdateCounter();
+            CentralSaveSystem.RequestAutosave("week2-memory-pair-matched");
 
             if (pairsMatched >= totalPairs)
             {
@@ -203,5 +211,32 @@ public class MemoryCardManager : MonoBehaviour
 
             (list[i], list[random]) = (list[random], list[i]);
         }
+    }
+
+    public int[] GetMatchedPairIds()
+    {
+        int[] result = new int[matchedPairIds.Count];
+        matchedPairIds.CopyTo(result);
+        System.Array.Sort(result);
+        return result;
+    }
+
+    public void RestoreMatchedPairIds(int[] pairIds)
+    {
+        matchedPairIds.Clear();
+
+        if (pairIds != null)
+        {
+            for (int i = 0; i < pairIds.Length; i++)
+            {
+                int pairId = pairIds[i];
+
+                if (pairId >= 0 && pairId < totalPairs)
+                    matchedPairIds.Add(pairId);
+            }
+        }
+
+        pairsMatched = matchedPairIds.Count;
+        UpdateCounter();
     }
 }

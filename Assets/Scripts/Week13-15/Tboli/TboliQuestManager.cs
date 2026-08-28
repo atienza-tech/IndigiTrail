@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using DialogueEditor;
 using TMPro;
@@ -6,7 +7,8 @@ using UnityEngine.Events;
 using StarterAssets;
 
 [DisallowMultipleComponent]
-public class TboliQuestManager : MonoBehaviour
+public class TboliQuestManager : MonoBehaviour,
+    IIndigiTrailSaveParticipant
 {
     public static TboliQuestManager Instance { get; private set; }
 
@@ -53,12 +55,15 @@ public class TboliQuestManager : MonoBehaviour
     private int culturalObjectsObserved;
 
     private Coroutine standaloneDialogueRoutine;
+    private bool restoredFromSave;
 
     public TboliState CurrentState { get; private set; }
 
     public int ImportantLocationsDiscovered => importantLocationsDiscovered;
     public int MaterialsGathered => materialsGathered;
     public int CulturalObjectsObserved => culturalObjectsObserved;
+    public string SaveKey => "week13-15.tboli.quest";
+    public int SavePriority => 0;
 
     private void Awake()
     {
@@ -86,6 +91,14 @@ public class TboliQuestManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+        if (restoredFromSave)
+        {
+            ApplyRestoredPresentation();
+            yield break;
+        }
+
         // Allow shared UI and dialogue singletons to initialize first.
         yield return new WaitForSeconds(0.2f);
         StartGameplay();
@@ -103,17 +116,26 @@ public class TboliQuestManager : MonoBehaviour
         materialsGathered = 0;
         culturalObjectsObserved = 0;
 
-        SetState(TboliState.ExploreArea);
+        ApplyState(TboliState.ExploreArea, requestSave: false);
         ShowObjective();
         ResumeGameplay();
     }
 
     public void SetState(TboliState newState)
     {
+        ApplyState(newState, requestSave: true);
+    }
+
+    private void ApplyState(TboliState newState, bool requestSave)
+    {
         if (CurrentState == newState)
         {
             UpdateObjective();
             ConfigureProgressPanel();
+
+            if (requestSave)
+                CentralSaveSystem.RequestAutosave("tboli-state:" + CurrentState);
+
             return;
         }
 
@@ -122,6 +144,9 @@ public class TboliQuestManager : MonoBehaviour
 
         ConfigureProgressPanel();
         UpdateObjective();
+
+        if (requestSave)
+            CentralSaveSystem.RequestAutosave("tboli-state:" + CurrentState);
     }
 
     public void AdvanceQuest()
@@ -172,6 +197,8 @@ public class TboliQuestManager : MonoBehaviour
 
         if (importantLocationsDiscovered >= totalImportantLocations)
             SetState(TboliState.TalkToCommunityWorker);
+        else
+            CentralSaveSystem.RequestAutosave("tboli-location-discovered");
     }
 
     public void RegisterMaterialGathered()
@@ -191,6 +218,8 @@ public class TboliQuestManager : MonoBehaviour
 
         if (materialsGathered >= totalMaterials)
             SetState(TboliState.ReturnToCommunityWorker);
+        else
+            CentralSaveSystem.RequestAutosave("tboli-material-gathered");
     }
 
     public void RegisterCulturalObjectObserved()
@@ -218,6 +247,11 @@ public class TboliQuestManager : MonoBehaviour
                 standaloneDialogueRoutine = StartCoroutine(
                     BeginCulturalObjectsReflectionNextFrame());
             }
+        }
+        else
+        {
+            CentralSaveSystem.RequestAutosave(
+                "tboli-cultural-object-observed");
         }
     }
 
@@ -557,5 +591,52 @@ public class TboliQuestManager : MonoBehaviour
     {
         if (objectivePanel != null)
             objectivePanel.SetActive(false);
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailQuestStateData
+        {
+            state = CurrentState.ToString(),
+            primaryCount = importantLocationsDiscovered,
+            secondaryCount = materialsGathered,
+            tertiaryCount = culturalObjectsObserved
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailQuestStateData data =
+            JsonUtility.FromJson<IndigiTrailQuestStateData>(stateJson);
+
+        if (data == null)
+            return;
+
+        if (!Enum.TryParse(data.state, out TboliState restoredState))
+            restoredState = TboliState.ExploreArea;
+
+        importantLocationsDiscovered = Mathf.Clamp(
+            data.primaryCount,
+            0,
+            totalImportantLocations);
+        materialsGathered = Mathf.Clamp(
+            data.secondaryCount,
+            0,
+            totalMaterials);
+        culturalObjectsObserved = Mathf.Clamp(
+            data.tertiaryCount,
+            0,
+            totalCulturalObjects);
+
+        ApplyState(restoredState, requestSave: false);
+        restoredFromSave = true;
+    }
+
+    private void ApplyRestoredPresentation()
+    {
+        ShowObjective();
+        ConfigureProgressPanel();
+        UpdateObjective();
+        ResumeGameplay();
     }
 }

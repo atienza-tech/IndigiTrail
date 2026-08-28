@@ -19,7 +19,8 @@ public class QuestStateConversation
 }
 
 
-public class QuestInteractable : MonoBehaviour, IInteractable
+public class QuestInteractable : MonoBehaviour, IInteractable,
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -66,6 +67,10 @@ public class QuestInteractable : MonoBehaviour, IInteractable
 
     // Prevents dialogue completion from being processed more than once.
     private bool dialogueInProgress;
+
+    public string SaveKey =>
+        StableSaveId.ForComponent(this, "week3-4.interaction");
+    public int SavePriority => 100;
 
 
     private void Awake()
@@ -407,5 +412,22 @@ public class QuestInteractable : MonoBehaviour, IInteractable
         ExecuteInteraction();
 
         Week3Manager.Instance.ResumeGameplay();
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailInteractionStateData
+        {
+            completed = interactionCompleted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailInteractionStateData data =
+            JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
+
+        interactionCompleted = data != null && data.completed;
+        dialogueInProgress = false;
     }
 }

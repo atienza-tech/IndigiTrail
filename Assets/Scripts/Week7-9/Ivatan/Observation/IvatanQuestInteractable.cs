@@ -11,7 +11,8 @@ public class IvatanStateConversation
 }
 
 [DisallowMultipleComponent]
-public class IvatanQuestInteractable : MonoBehaviour, IInteractable
+public class IvatanQuestInteractable : MonoBehaviour, IInteractable,
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -55,6 +56,10 @@ public class IvatanQuestInteractable : MonoBehaviour, IInteractable
 
     private bool interactionCompleted;
     private bool interactionInProgress;
+
+    public string SaveKey =>
+        StableSaveId.ForComponent(this, "week7-9.ivatan.interaction");
+    public int SavePriority => 100;
 
     public string GetInteractionText()
     {
@@ -282,5 +287,28 @@ public class IvatanQuestInteractable : MonoBehaviour, IInteractable
         interactionInProgress = false;
         ExecuteInteraction();
         IvatanQuestManager.Instance.ResumeGameplay();
+    }
+
+    public string CaptureSaveState()
+    {
+        return JsonUtility.ToJson(new IndigiTrailInteractionStateData
+        {
+            completed = interactionCompleted
+        });
+    }
+
+    public void RestoreSaveState(string stateJson)
+    {
+        IndigiTrailInteractionStateData data =
+            JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
+
+        interactionCompleted = data != null && data.completed;
+        interactionInProgress = false;
+
+        if (interactionCompleted &&
+            interactionType == IvatanInteractionType.LivelihoodItemProgress)
+        {
+            HideCollectibleVisual();
+        }
     }
 }

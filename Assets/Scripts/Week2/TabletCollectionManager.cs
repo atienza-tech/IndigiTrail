@@ -19,6 +19,9 @@ public class TabletCollectionManager : MonoBehaviour
 
     public void CollectTablet(string tabletName)
     {
+        if (collectedTablets >= totalTablets)
+            return;
+
         collectedTablets++;
 
         Debug.Log("========== TABLET COLLECTED ==========");
@@ -47,6 +50,8 @@ public class TabletCollectionManager : MonoBehaviour
                 week2Manager.OnAllTabletsCollected();
             }
         }
+
+        CentralSaveSystem.RequestAutosave("week2-tablet-collected");
     }
 
     public int GetCollectedCount()
@@ -62,5 +67,17 @@ public class TabletCollectionManager : MonoBehaviour
     public bool AllCollected()
     {
         return collectedTablets >= totalTablets;
+    }
+
+    public void RestoreCollectedCount(int count)
+    {
+        collectedTablets = Mathf.Clamp(count, 0, totalTablets);
+
+        if (TabletProgressUI.Instance != null)
+        {
+            TabletProgressUI.Instance.UpdateProgress(
+                collectedTablets,
+                totalTablets);
+        }
     }
 }
