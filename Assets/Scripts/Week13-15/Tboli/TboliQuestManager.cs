@@ -132,10 +132,6 @@ public class TboliQuestManager : MonoBehaviour,
         {
             UpdateObjective();
             ConfigureProgressPanel();
-
-            if (requestSave)
-                CentralSaveSystem.RequestAutosave("tboli-state:" + CurrentState);
-
             return;
         }
 

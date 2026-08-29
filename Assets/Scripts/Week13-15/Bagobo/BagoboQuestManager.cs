@@ -121,10 +121,6 @@ public class BagoboQuestManager : MonoBehaviour,
         {
             UpdateObjective();
             ConfigureProgressPanel();
-
-            if (requestSave)
-                CentralSaveSystem.RequestAutosave("bagobo-state:" + CurrentState);
-
             return;
         }
 

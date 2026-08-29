@@ -182,17 +182,6 @@ public sealed class CentralSaveSystem : MonoBehaviour
         Instance = null;
     }
 
-    private void OnApplicationPause(bool paused)
-    {
-        if (paused)
-            SaveCurrentSceneImmediately("application-pause");
-    }
-
-    private void OnApplicationQuit()
-    {
-        SaveCurrentSceneImmediately("application-quit");
-    }
-
     private void OnSceneLoaded(Scene scene, LoadSceneMode loadMode)
     {
         if (!scene.IsValid() || !scene.isLoaded)
@@ -231,7 +220,7 @@ public sealed class CentralSaveSystem : MonoBehaviour
             yield break;
 
         // Covers players created during Awake instead of serialized in-scene.
-        if (!playerRestoreGateActive)
+        if (ShouldPersistScene(scene) && !playerRestoreGateActive)
             BeginPlayerRestoreGate(scene);
 
         DiscoverParticipants(scene);
