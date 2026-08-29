@@ -18,8 +18,14 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (collected)
+        if (!CanInteract())
             return;
+
+        if (TabletUIManager.Instance == null)
+        {
+            Debug.LogError($"{name}: TabletUIManager is missing.", this);
+            return;
+        }
 
         TabletUIManager.Instance.OpenTablet(
             this,
@@ -50,7 +56,16 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
     }
     
     public string GetInteractionText()
-{
-    return "Collect Knowledge Tablet";
-}
+    {
+        return CanInteract()
+            ? "Collect Knowledge Tablet"
+            : string.Empty;
+    }
+
+    private bool CanInteract()
+    {
+        return !collected &&
+               Week2Manager.Instance != null &&
+               Week2Manager.Instance.CanCollectKnowledgeTablet();
+    }
 }

@@ -11,20 +11,8 @@ public class InformationBoardInteraction : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        // Hide interaction prompt
-        if (promptUI != null)
-            promptUI.HidePrompt();
-
-        // Pause gameplay
-        if (week2Manager != null)
-        {
-            week2Manager.PauseGameplay();
-            week2Manager.HideObjective();
-        }
-
-        // Show information panel
-        if (informationPanel != null)
-            informationPanel.SetActive(true);
+        // This board is presented by the Week 2 flow and is intentionally not
+        // a player-triggered E interaction.
     }
 
     // Assign this to the Close Button
@@ -41,17 +29,11 @@ public class InformationBoardInteraction : MonoBehaviour, IInteractable
             week2Manager.ResumeGameplay();
         }
 
-        // Update objective
-        if (ObjectiveManager.Instance != null)
-        {
-            ObjectiveManager.Instance.SetObjective("Talk to the Village Guide");
-        }
-
         Debug.Log("Information Board Closed");
     }
 
     public string GetInteractionText()
-{
-    return "Read Information Board";
-}
+    {
+        return string.Empty;
+    }
 }

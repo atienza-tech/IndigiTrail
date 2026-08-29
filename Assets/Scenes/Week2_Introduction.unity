@@ -551,7 +551,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1948614238}
+    m_TransformParent: {fileID: 1354806224}
     m_Modifications:
     - target: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
       propertyPath: m_Name
@@ -583,15 +583,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1187.05
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.28
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 512.73
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2261,6 +2261,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413402152}
   m_CullTransparentMesh: 1
+--- !u!114 &474748481 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5236203820669209697, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
+  m_PrefabInstance: {fileID: 139509388}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!20 &474748483 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 5293138731952779390, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
+  m_PrefabInstance: {fileID: 139509388}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &497866571
 GameObject:
   m_ObjectHideFlags: 0
@@ -2310,6 +2326,10 @@ MonoBehaviour:
   pairCounterText: {fileID: 1448906474}
   memoryCardPanel: {fileID: 1429423289}
   totalPairs: 5
+  revealedPairHoldDuration: 0.65
+  beginningPreviewDuration: 2
+  panelAnimationDuration: 0.38
+  completionPopupHoldDuration: 1.5
 --- !u!4 &508097155 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 490409131878906724, guid: 72159916c75bac346a19b8b99fe437b6, type: 3}
@@ -3117,6 +3137,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b660a5e6c2c4d944580542e928c3504c, type: 3}
+--- !u!1 &631223695
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 631223696}
+  m_Layer: 0
+  m_Name: PlatformCameraPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &631223696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631223695}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.25666794, y: -0, z: -0, w: 0.9664997}
+  m_LocalPosition: {x: 1.3762207, y: 3.306395, z: -3.487915}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1354806224}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &638892801
 GameObject:
   m_ObjectHideFlags: 0
@@ -6028,6 +6079,96 @@ MonoBehaviour:
   titleText: {fileID: 117270715}
   descriptionText: {fileID: 1469910276}
   week2Manager: {fileID: 34332703}
+--- !u!1 &1354806222
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1354806224}
+  - component: {fileID: 1354806223}
+  m_Layer: 0
+  m_Name: Week2ExitSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1354806223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354806222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38eb97c8516d4bd6a7416b6f2894583d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Week2ExitPlatformReveal
+  travelPlatform: {fileID: 1930905311}
+  platformVisual: {fileID: 1535900745}
+  platformCollider: {fileID: 1930905313}
+  travelInteraction: {fileID: 1930905312}
+  gameplayCamera: {fileID: 474748483}
+  cameraDriver: {fileID: 474748481}
+  platformCameraPoint: {fileID: 631223696}
+  showCompletionBoard: 1
+  informationTitle: Week 2 Completed
+  informationContent: 'You have completed the Introduction to Indigenous Studies
+    trail.
+
+
+    The return platform is now available. Use it to return to the Home
+    Hub.'
+  cameraTransitionDuration: 1.5
+  riseDepth: 3
+  riseDuration: 3
+  riseCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shakeStrength: 0.12
+  shakeSpeed: 20
+--- !u!4 &1354806224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354806222}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1188.05, y: 5.28, z: 513.73}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1535900745}
+  - {fileID: 631223696}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1429423289
 GameObject:
   m_ObjectHideFlags: 0
@@ -8157,7 +8298,6 @@ Transform:
   - {fileID: 1751969566}
   - {fileID: 1902794655}
   - {fileID: 767081956}
-  - {fileID: 1535900745}
   - {fileID: 371040115}
   - {fileID: 647927993}
   - {fileID: 1273615504}
@@ -8888,3 +9028,4 @@ SceneRoots:
   - {fileID: 1086411811}
   - {fileID: 1154425505}
   - {fileID: 139509388}
+  - {fileID: 1354806224}

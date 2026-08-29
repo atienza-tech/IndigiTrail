@@ -37,12 +37,7 @@ public class MemoryCardInteraction : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        // Kapag tapos na ang activity, huwag nang buksan ulit
-        if (activityCompleted)
-            return;
-
-        // Available lang kapag nasa tamang state na
-        if (week2Manager == null || week2Manager.CurrentState != Week2State.MemoryCards)
+        if (!CanInteract())
             return;
 
         week2Manager.PauseGameplay();
@@ -85,7 +80,16 @@ public class MemoryCardInteraction : MonoBehaviour, IInteractable
     }
 
     public string GetInteractionText()
-{
-    return "Play Memory Game";
-}
+    {
+        return CanInteract() ? "Play Memory Game" : string.Empty;
+    }
+
+    private bool CanInteract()
+    {
+        return !activityCompleted &&
+               week2Manager != null &&
+               week2Manager.CanPlayMemoryCards() &&
+               interactionCollider != null &&
+               interactionCollider.enabled;
+    }
 }
