@@ -10,6 +10,7 @@ public class PlayerInteractor : MonoBehaviour
     public bool InteractionEnabled = true;
 
     private IInteractable nearestInteractable;
+    private string nearestInteractionText;
 
 
     private void Update()
@@ -17,6 +18,7 @@ public class PlayerInteractor : MonoBehaviour
         if (!CentralSaveSystem.IsCurrentSceneReady || !InteractionEnabled)
         {
             nearestInteractable = null;
+            nearestInteractionText = string.Empty;
 
             if (promptUI != null)
                 promptUI.HidePrompt();
@@ -36,6 +38,7 @@ public class PlayerInteractor : MonoBehaviour
     private void FindNearestInteractable()
     {
         nearestInteractable = null;
+        nearestInteractionText = string.Empty;
 
         Collider[] hits = Physics.OverlapSphere(
             transform.position,
@@ -52,6 +55,14 @@ public class PlayerInteractor : MonoBehaviour
             if (interactable == null)
                 continue;
 
+            // A collider can remain active for visuals or physics even while
+            // its interaction is quest-locked. Ignore it completely so it
+            // cannot display a false prompt or block another valid target.
+            string interactionText = interactable.GetInteractionText();
+
+            if (string.IsNullOrWhiteSpace(interactionText))
+                continue;
+
             float distance = Vector3.Distance(
                 transform.position,
                 hit.transform.position
@@ -61,6 +72,7 @@ public class PlayerInteractor : MonoBehaviour
             {
                 nearestDistance = distance;
                 nearestInteractable = interactable;
+                nearestInteractionText = interactionText;
             }
         }
 
@@ -76,18 +88,13 @@ public class PlayerInteractor : MonoBehaviour
         }
 
 
-        string interactionText =
-            nearestInteractable.GetInteractionText();
-
-
-        if (string.IsNullOrWhiteSpace(interactionText))
+        if (string.IsNullOrWhiteSpace(nearestInteractionText))
         {
             promptUI.HidePrompt();
             return;
         }
 
-
-        promptUI.ShowPrompt(interactionText);
+        promptUI.ShowPrompt(nearestInteractionText);
     }
 
 
@@ -104,6 +111,7 @@ public class PlayerInteractor : MonoBehaviour
         InteractionEnabled = false;
 
         nearestInteractable = null;
+        nearestInteractionText = string.Empty;
 
         if (promptUI != null)
             promptUI.HidePrompt();

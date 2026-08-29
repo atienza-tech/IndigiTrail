@@ -17,6 +17,9 @@ public class GuideNPCInteraction : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (!CanInteract())
+            return;
+
         if (promptUI != null)
             promptUI.HidePrompt();
 
@@ -61,7 +64,13 @@ public class GuideNPCInteraction : MonoBehaviour, IInteractable
     }
 
     public string GetInteractionText()
-{
-    return "Talk to Guide";
-}
+    {
+        return CanInteract() ? "Talk to Guide" : string.Empty;
+    }
+
+    private bool CanInteract()
+    {
+        return week2Manager != null &&
+               week2Manager.CanInteractWithGuide();
+    }
 }

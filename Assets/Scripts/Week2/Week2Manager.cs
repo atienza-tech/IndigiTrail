@@ -48,6 +48,7 @@ public class Week2Manager : MonoBehaviour,
     public string SaveKey => "week2.quest";
     public int SavePriority => 0;
     public bool RestoredFromSave => restoredFromSave;
+    public bool TabletQuestAccepted => tabletQuestAccepted;
 
     private void Awake()
     {
@@ -251,6 +252,28 @@ if (MemoryCardInteraction.Instance != null)
     ResumeGameplay();
 }
 
+    public bool CanInteractWithGuide()
+    {
+        if (CurrentState == Week2State.TabletQuest)
+        {
+            return !tabletQuestAccepted;
+        }
+
+        return CurrentState == Week2State.TabletsCompleted ||
+               CurrentState == Week2State.MemoryCompleted;
+    }
+
+    public bool CanCollectKnowledgeTablet()
+    {
+        return CurrentState == Week2State.TabletQuest &&
+               tabletQuestAccepted;
+    }
+
+    public bool CanPlayMemoryCards()
+    {
+        return CurrentState == Week2State.MemoryCards;
+    }
+
     // Called after collecting all tablets
     public void OnAllTabletsCollected()
     {
@@ -428,12 +451,16 @@ if (MemoryCardInteraction.Instance != null)
                 case Week2State.Introduction:
                     break;
                 case Week2State.TabletQuest:
-                    ObjectiveManager.Instance.SetObjective(
-                        collected > 0
-                            ? "Collect the 5 Knowledge Tablets"
-                            : tabletQuestAccepted
-                                ? "Collect the 5 Knowledge Tablets"
-                                : "Talk to the Guide");
+                    if (!tabletQuestAccepted)
+                    {
+                        ObjectiveManager.Instance.SetObjective(
+                            "Talk to the Guide");
+                    }
+                    else
+                    {
+                        ObjectiveManager.Instance.SetObjective(
+                            "Collect the 5 Knowledge Tablets");
+                    }
                     break;
                 case Week2State.TabletsCompleted:
                     ObjectiveManager.Instance.SetObjective("Return to the Guide");
