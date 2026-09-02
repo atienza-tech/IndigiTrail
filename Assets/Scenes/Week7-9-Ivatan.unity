@@ -10550,6 +10550,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   interactionRadius: 1.2
   promptUI: {fileID: 203263448}
+  discoveryRadius: 18
+  markerSizePixelsEditable: 8
+  markerHeightOffsetEditable: 0.08
+  markerAnimationSpeedEditable: 0.45
+  markerPulseAmountEditable: 0.18
+  markerShowDurationEditable: 0.18
+  markerFillTransitionDurationEditable: 0.14
+  discoveryScanInterval: 0.08
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  lineOfSightLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactionCamera: {fileID: 0}
+  runtimeMarkerStyle: 1
   InteractionEnabled: 1
 --- !u!114 &1976765052 stripped
 MonoBehaviour:

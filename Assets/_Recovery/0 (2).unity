@@ -1715,6 +1715,11 @@ MonoBehaviour:
   requiredStates: 0d000000
   interactionType: 2
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &298549641
 GameObject:
   m_ObjectHideFlags: 0
@@ -2020,6 +2025,11 @@ MonoBehaviour:
   requiredStates: 
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!4 &407369887 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4467138112451190354, guid: a700148f0c499b046a609f2d087b8515, type: 3}
@@ -3048,6 +3058,11 @@ MonoBehaviour:
   requiredStates: 0d000000
   interactionType: 2
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1001 &615272967
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3381,6 +3396,11 @@ MonoBehaviour:
   requiredStates: 0a0000000c0000000e000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &675518744
 GameObject:
   m_ObjectHideFlags: 0
@@ -3787,6 +3807,11 @@ MonoBehaviour:
   requiredStates: 0400000006000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &812377743 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9202605092671148497, guid: 7f8b23003f9da8c42a02baa8a0e77601, type: 3}
@@ -4050,6 +4075,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   interactionRadius: 1.2
   promptUI: {fileID: 961280259}
+  discoveryRadius: 18
+  markerSizePixelsEditable: 8
+  markerHeightOffsetEditable: 0.08
+  markerAnimationSpeedEditable: 0.45
+  markerPulseAmountEditable: 0.18
+  markerShowDurationEditable: 0.18
+  markerFillTransitionDurationEditable: 0.14
+  discoveryScanInterval: 0.08
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  lineOfSightLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactionCamera: {fileID: 0}
+  runtimeMarkerStyle: 1
   InteractionEnabled: 1
 --- !u!114 &879716031 stripped
 MonoBehaviour:
@@ -4327,6 +4368,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   interactionRadius: 3
   promptUI: {fileID: 961280259}
+  discoveryRadius: 18
+  markerSizePixelsEditable: 8
+  markerHeightOffsetEditable: 0.08
+  markerAnimationSpeedEditable: 0.45
+  markerPulseAmountEditable: 0.18
+  markerShowDurationEditable: 0.18
+  markerFillTransitionDurationEditable: 0.14
+  discoveryScanInterval: 0.08
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  lineOfSightLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactionCamera: {fileID: 0}
+  runtimeMarkerStyle: 1
   InteractionEnabled: 1
 --- !u!1 &961355668
 GameObject:
@@ -4512,12 +4569,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Week3Manager
   objectivePanel: {fileID: 1610949464}
   promptUI: {fileID: 961280259}
-  progressPanel: {fileID: 1210982258}
-  progressTitleText: {fileID: 1859784726}
-  progressValueText: {fileID: 1825459101}
+  mapProgressPanel: {fileID: 0}
+  mapProgressTitleText: {fileID: 0}
+  mapProgressValueText: {fileID: 0}
+  communityProgressPanel: {fileID: 0}
+  communityProgressTitleText: {fileID: 0}
+  communityProgressValueText: {fileID: 0}
   thirdPersonController: {fileID: 879716032}
   starterAssetsInputs: {fileID: 879716031}
   playerInteractor: {fileID: 879716026}
+  playerAnimator: {fileID: 0}
   totalMaps: 3
   totalCommunityMembers: 3
 --- !u!1 &998281450
@@ -4793,6 +4854,11 @@ MonoBehaviour:
   requiredStates: 0700000009000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &1049435249
 GameObject:
   m_ObjectHideFlags: 0
@@ -5299,6 +5365,11 @@ MonoBehaviour:
   requiredStates: 0d000000
   interactionType: 2
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &1210587082 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1839786891944690, guid: c96016c34e7be62488e588470988ef5b, type: 3}
@@ -5963,6 +6034,11 @@ MonoBehaviour:
   requiredStates: 0100000003000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &1315157952
 GameObject:
   m_ObjectHideFlags: 0
@@ -6760,6 +6836,11 @@ MonoBehaviour:
   requiredStates: 0b000000
   interactionType: 1
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1001 &1540471714
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7823,6 +7904,11 @@ MonoBehaviour:
   requiredStates: 05000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &1718814377
 GameObject:
   m_ObjectHideFlags: 0
@@ -8048,6 +8134,11 @@ MonoBehaviour:
   requiredStates: 08000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!65 &1719040752
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9336,6 +9427,11 @@ MonoBehaviour:
   requiredStates: 000000000f000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1 &1923381091
 GameObject:
   m_ObjectHideFlags: 0
@@ -9773,6 +9869,11 @@ MonoBehaviour:
   requiredStates: 0b000000
   interactionType: 1
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1001 &1985573413
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10189,6 +10290,11 @@ MonoBehaviour:
   requiredStates: 02000000
   interactionType: 0
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!65 &2030245982
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10391,6 +10497,11 @@ MonoBehaviour:
   requiredStates: 0b000000
   interactionType: 1
   conversation: {fileID: 0}
+  stateConversations: []
+  observationTarget: {fileID: 0}
+  showInformationBoardAfterObservation: 0
+  informationTitle: 
+  informationBody: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

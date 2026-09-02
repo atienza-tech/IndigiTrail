@@ -3174,7 +3174,13 @@ PrefabInstance:
       propertyPath: m_textInfo.characterCount
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1783207597458895565, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+    - {fileID: 163922385951318938, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+    - {fileID: 4669212142155615162, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+    - {fileID: 3878803287234863680, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+    - {fileID: 5185303440256632473, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+    - {fileID: 2224906568406161218, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

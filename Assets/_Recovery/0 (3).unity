@@ -2937,6 +2937,8 @@ MonoBehaviour:
   interactionText: Interact
   requiredStates: 00000000
   interactionType: 0
+  collectibleVisual: {fileID: 0}
+  hideVisualAfterCollection: 1
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -2977,6 +2979,8 @@ MonoBehaviour:
   interactionText: Observe
   requiredStates: 01000000
   interactionType: 1
+  collectibleVisual: {fileID: 0}
+  hideVisualAfterCollection: 1
   observationTarget: {fileID: 1007328566}
   informationPanelManager: {fileID: 296920566}
   informationTitle: 
@@ -3820,6 +3824,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   interactionRadius: 1.2
   promptUI: {fileID: 296920560}
+  discoveryRadius: 18
+  markerSizePixelsEditable: 8
+  markerHeightOffsetEditable: 0.08
+  markerAnimationSpeedEditable: 0.45
+  markerPulseAmountEditable: 0.18
+  markerShowDurationEditable: 0.18
+  markerFillTransitionDurationEditable: 0.14
+  discoveryScanInterval: 0.08
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  lineOfSightLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactionCamera: {fileID: 0}
+  runtimeMarkerStyle: 1
   InteractionEnabled: 1
 --- !u!1001 &1390808362
 PrefabInstance:
@@ -3985,6 +4005,8 @@ MonoBehaviour:
   interactionText: Observe
   requiredStates: 01000000
   interactionType: 1
+  collectibleVisual: {fileID: 0}
+  hideVisualAfterCollection: 1
   observationTarget: {fileID: 1489979813}
   informationPanelManager: {fileID: 296920566}
   informationTitle: 
@@ -5621,6 +5643,8 @@ MonoBehaviour:
   interactionText: Observe
   requiredStates: 01000000
   interactionType: 1
+  collectibleVisual: {fileID: 0}
+  hideVisualAfterCollection: 1
   observationTarget: {fileID: 2049988343}
   informationPanelManager: {fileID: 296920566}
   informationTitle: 

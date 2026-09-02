@@ -432,6 +432,7 @@ MonoBehaviour:
   thirdPersonController: {fileID: 0}
   starterAssetsInputs: {fileID: 0}
   playerInteractor: {fileID: 0}
+  playerAnimator: {fileID: 0}
   conversationStarter: {fileID: 840140479}
 --- !u!114 &34332704
 MonoBehaviour:
@@ -2246,6 +2247,13 @@ MonoBehaviour:
   pairCounterText: {fileID: 1448906474}
   memoryCardPanel: {fileID: 1429423289}
   totalPairs: 5
+  revealedPairHoldDuration: 0.65
+  beginningPreviewDuration: 2
+  panelAnimationDuration: 0.38
+  completionPopupHoldDuration: 1.5
+  timeLimitSeconds: 60
+  warningThresholdSeconds: 10
+  warningSoundVolume: 0.55
 --- !u!4 &508097155 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 490409131878906724, guid: 72159916c75bac346a19b8b99fe437b6, type: 3}
@@ -5877,6 +5885,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionPromptUI
   promptPanel: {fileID: 1470499718}
+  promptText: {fileID: 0}
 --- !u!1001 &1306006174
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6130,6 +6139,7 @@ MonoBehaviour:
   tabletPanel: {fileID: 1089169}
   titleText: {fileID: 117270715}
   descriptionText: {fileID: 1469910276}
+  closeButton: {fileID: 0}
   week2Manager: {fileID: 34332703}
 --- !u!1 &1429423289
 GameObject:
@@ -7593,6 +7603,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   interactionRadius: 1.2
   promptUI: {fileID: 1303582892}
+  discoveryRadius: 18
+  markerSizePixelsEditable: 8
+  markerHeightOffsetEditable: 0.08
+  markerAnimationSpeedEditable: 0.45
+  markerPulseAmountEditable: 0.18
+  markerShowDurationEditable: 0.18
+  markerFillTransitionDurationEditable: 0.14
+  discoveryScanInterval: 0.08
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  lineOfSightLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactionCamera: {fileID: 0}
+  runtimeMarkerStyle: 1
   InteractionEnabled: 1
 --- !u!1 &1742792149
 GameObject:

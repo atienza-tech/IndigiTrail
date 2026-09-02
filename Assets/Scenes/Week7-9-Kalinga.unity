@@ -2027,7 +2027,10 @@ PrefabInstance:
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4669212142155615162, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+    - {fileID: 163922385951318938, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+    - {fileID: 1783207597458895565, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6876,6 +6879,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   interactionRadius: 1.2
   promptUI: {fileID: 296920560}
+  discoveryRadius: 18
+  markerSizePixelsEditable: 8
+  markerHeightOffsetEditable: 0.08
+  markerAnimationSpeedEditable: 0.45
+  markerPulseAmountEditable: 0.18
+  markerShowDurationEditable: 0.18
+  markerFillTransitionDurationEditable: 0.14
+  discoveryScanInterval: 0.08
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  lineOfSightLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactionCamera: {fileID: 0}
+  runtimeMarkerStyle: 1
   InteractionEnabled: 1
 --- !u!1001 &1390808362
 PrefabInstance:

@@ -78,9 +78,43 @@ namespace StarterAssets
         [Tooltip("For locking the camera position on all axis")]
         public bool LockCameraPosition = false;
 
+        [Header("Mouse Wheel Zoom")]
+        [Tooltip("Allow the mouse wheel to zoom the third-person camera in and out.")]
+        public bool EnableMouseWheelZoom = true;
+
+        [Tooltip("Optional camera assignment. Leave empty and the controller will automatically find the Cinemachine camera following CinemachineCameraTarget.")]
+        public Component ZoomVirtualCamera;
+
+        [Tooltip("Nearest camera distance. The player cannot zoom closer than this.")]
+        [Min(0.1f)]
+        public float MinZoomDistance = 2.0f;
+
+        [Tooltip("Farthest camera distance. The player cannot zoom farther than this.")]
+        [Min(0.1f)]
+        public float MaxZoomDistance = 7.0f;
+
+        [Tooltip("Distance changed per mouse-wheel notch.")]
+        [Min(0.01f)]
+        public float ZoomStep = 0.55f;
+
+        [Tooltip("How quickly the camera reaches the requested zoom distance. Smaller = snappier.")]
+        [Range(0.01f, 0.5f)]
+        public float ZoomSmoothTime = 0.08f;
+
+        [Tooltip("Ignores tiny scroll values below this threshold.")]
+        [Range(0f, 1f)]
+        public float ZoomInputThreshold = 0.05f;
+
         // cinemachine
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
+
+        // zoom
+        private Component _thirdPersonFollow;
+        private System.Reflection.PropertyInfo _cameraDistanceProperty;
+        private System.Reflection.FieldInfo _cameraDistanceField;
+        private float _targetCameraDistance;
+        private float _zoomVelocity;
 
         // player
         private float _speed;
@@ -153,6 +187,8 @@ namespace StarterAssets
             // reset our timeouts on start
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
+
+            InitializeCameraZoom();
         }
 
         private void Update()
@@ -167,6 +203,7 @@ namespace StarterAssets
         private void LateUpdate()
         {
             CameraRotation();
+            CameraZoom();
         }
 
         private void AssignAnimationIDs()
@@ -212,6 +249,282 @@ namespace StarterAssets
             // Cinemachine will follow this target
             CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch + CameraAngleOverride,
                 _cinemachineTargetYaw, 0.0f);
+        }
+
+        private void InitializeCameraZoom()
+        {
+            if (!EnableMouseWheelZoom)
+                return;
+
+            // No compile-time Cinemachine dependency:
+            // find a component whose type name matches the third-person follow module.
+            if (ZoomVirtualCamera != null)
+            {
+                _thirdPersonFollow = FindThirdPersonFollowComponent(
+                    ZoomVirtualCamera.gameObject);
+            }
+
+            if (_thirdPersonFollow == null)
+            {
+                MonoBehaviour[] behaviours =
+                    FindObjectsOfType<MonoBehaviour>(true);
+
+                for (int i = 0; i < behaviours.Length; i++)
+                {
+                    MonoBehaviour behaviour = behaviours[i];
+
+                    if (behaviour == null)
+                        continue;
+
+                    string typeName = behaviour.GetType().Name;
+
+                    if (typeName.IndexOf(
+                            "Cinemachine",
+                            System.StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        continue;
+                    }
+
+                    Component follow =
+                        FindThirdPersonFollowComponent(behaviour.gameObject);
+
+                    if (follow != null)
+                    {
+                        ZoomVirtualCamera = behaviour;
+                        _thirdPersonFollow = follow;
+                        break;
+                    }
+                }
+            }
+
+            if (_thirdPersonFollow == null)
+            {
+                Debug.LogWarning(
+                    "[IndigiTrail] Mouse-wheel zoom could not find a Cinemachine " +
+                    "third-person-follow component. Existing camera look remains unchanged.",
+                    this);
+                return;
+            }
+
+            CacheCameraDistanceMember();
+
+            if (_cameraDistanceProperty == null &&
+                _cameraDistanceField == null)
+            {
+                Debug.LogWarning(
+                    "[IndigiTrail] Third-person camera follow component was found, " +
+                    "but CameraDistance was not accessible.",
+                    this);
+                _thirdPersonFollow = null;
+                return;
+            }
+
+            NormalizeZoomThresholds();
+
+            float currentDistance = GetCameraDistance();
+
+            _targetCameraDistance =
+                Mathf.Clamp(
+                    currentDistance,
+                    MinZoomDistance,
+                    MaxZoomDistance);
+
+            SetCameraDistance(_targetCameraDistance);
+        }
+
+        private Component FindThirdPersonFollowComponent(GameObject root)
+        {
+            if (root == null)
+                return null;
+
+            Component[] components =
+                root.GetComponentsInChildren<Component>(true);
+
+            for (int i = 0; i < components.Length; i++)
+            {
+                Component component = components[i];
+
+                if (component == null)
+                    continue;
+
+                string typeName = component.GetType().Name;
+
+                if (typeName.Equals(
+                        "Cinemachine3rdPersonFollow",
+                        System.StringComparison.OrdinalIgnoreCase) ||
+                    typeName.Equals(
+                        "CinemachineThirdPersonFollow",
+                        System.StringComparison.OrdinalIgnoreCase) ||
+                    typeName.IndexOf(
+                        "ThirdPersonFollow",
+                        System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return component;
+                }
+            }
+
+            return null;
+        }
+
+        private void CacheCameraDistanceMember()
+        {
+            if (_thirdPersonFollow == null)
+                return;
+
+            System.Type type = _thirdPersonFollow.GetType();
+
+            _cameraDistanceProperty =
+                type.GetProperty(
+                    "CameraDistance",
+                    System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.Public |
+                    System.Reflection.BindingFlags.NonPublic);
+
+            _cameraDistanceField =
+                type.GetField(
+                    "CameraDistance",
+                    System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.Public |
+                    System.Reflection.BindingFlags.NonPublic);
+
+            if (_cameraDistanceField == null)
+            {
+                _cameraDistanceField =
+                    type.GetField(
+                        "m_CameraDistance",
+                        System.Reflection.BindingFlags.Instance |
+                        System.Reflection.BindingFlags.Public |
+                        System.Reflection.BindingFlags.NonPublic);
+            }
+        }
+
+        private float GetCameraDistance()
+        {
+            if (_thirdPersonFollow == null)
+                return MaxZoomDistance;
+
+            try
+            {
+                if (_cameraDistanceProperty != null)
+                    return System.Convert.ToSingle(
+                        _cameraDistanceProperty.GetValue(
+                            _thirdPersonFollow,
+                            null));
+
+                if (_cameraDistanceField != null)
+                    return System.Convert.ToSingle(
+                        _cameraDistanceField.GetValue(
+                            _thirdPersonFollow));
+            }
+            catch
+            {
+                // Keep gameplay running even if the installed camera package changes API.
+            }
+
+            return MaxZoomDistance;
+        }
+
+        private void SetCameraDistance(float distance)
+        {
+            if (_thirdPersonFollow == null)
+                return;
+
+            try
+            {
+                if (_cameraDistanceProperty != null &&
+                    _cameraDistanceProperty.CanWrite)
+                {
+                    _cameraDistanceProperty.SetValue(
+                        _thirdPersonFollow,
+                        distance,
+                        null);
+                    return;
+                }
+
+                if (_cameraDistanceField != null)
+                {
+                    _cameraDistanceField.SetValue(
+                        _thirdPersonFollow,
+                        distance);
+                }
+            }
+            catch
+            {
+                // Ignore camera-package API differences rather than breaking camera look.
+            }
+        }
+
+        private void CameraZoom()
+        {
+            if (!EnableMouseWheelZoom)
+                return;
+
+            if (_thirdPersonFollow == null)
+            {
+                InitializeCameraZoom();
+
+                if (_thirdPersonFollow == null)
+                    return;
+            }
+
+            // Do not zoom while dialogue/panels have suspended gameplay mouse input.
+            if (_input == null || !_input.cursorInputForLook)
+                return;
+
+            NormalizeZoomThresholds();
+
+            float scroll = GetMouseWheelInput();
+
+            if (Mathf.Abs(scroll) >= ZoomInputThreshold)
+            {
+                // Positive wheel = zoom in, negative wheel = zoom out.
+                _targetCameraDistance -= scroll * ZoomStep;
+
+                _targetCameraDistance =
+                    Mathf.Clamp(
+                        _targetCameraDistance,
+                        MinZoomDistance,
+                        MaxZoomDistance);
+            }
+
+            float currentDistance = GetCameraDistance();
+
+            float nextDistance =
+                Mathf.SmoothDamp(
+                    currentDistance,
+                    _targetCameraDistance,
+                    ref _zoomVelocity,
+                    ZoomSmoothTime,
+                    Mathf.Infinity,
+                    Time.unscaledDeltaTime);
+
+            SetCameraDistance(nextDistance);
+        }
+
+        private float GetMouseWheelInput()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (Mouse.current == null)
+                return 0f;
+
+            float rawScroll = Mouse.current.scroll.ReadValue().y;
+
+            // New Input System commonly reports about +/-120 per wheel notch.
+            if (Mathf.Abs(rawScroll) > 1f)
+                rawScroll /= 120f;
+
+            return Mathf.Clamp(rawScroll, -1f, 1f);
+#else
+            return Mathf.Clamp(Input.mouseScrollDelta.y, -1f, 1f);
+#endif
+        }
+
+        private void NormalizeZoomThresholds()
+        {
+            MinZoomDistance = Mathf.Max(0.1f, MinZoomDistance);
+            MaxZoomDistance = Mathf.Max(MinZoomDistance, MaxZoomDistance);
+            ZoomStep = Mathf.Max(0.01f, ZoomStep);
+            ZoomSmoothTime = Mathf.Max(0.01f, ZoomSmoothTime);
         }
 
         private void Move()

@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e857806816626164ebd7b6ae0aad6d1d, type: 3}
   m_Name: IndigiTrailUITheme
   m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailUIThemeProfile
-  headerFont: {fileID: 0}
-  contentFont: {fileID: 0}
+  headerFont: {fileID: 11400000, guid: ee9e84187e0e8c3449a2af07af2d95d5, type: 2}
+  contentFont: {fileID: 11400000, guid: 6f80626a4fcfa1b4b806ec18b1be3256, type: 2}
   panelOpenDuration: 0.8
-  buttonHoverDuration: 0.22
+  buttonHoverDuration: 0.5
   pauseBlurStrength: 0
   pauseBackdropOpacity: 0.25
   hoverSound: {fileID: 0}
