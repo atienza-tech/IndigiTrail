@@ -4,20 +4,19 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Adds a subtle dark fade/backdrop behind the top-right pause button so it remains
-/// readable over bright environments.
-///
-/// Additive only:
-/// - does not change pause logic
-/// - does not change quest logic
-/// - does not change the Knowledge Tablets counter logic
+/// Adds only a visual fade behind the existing pause button.
+/// It deliberately NEVER changes the pause button's anchors, position, size,
+/// tracker panel, or Knowledge Tablets text layout.
 /// </summary>
 [DefaultExecutionOrder(16020)]
 public sealed class IndigiTrailPauseButtonFadeFix : MonoBehaviour
 {
-    [SerializeField] private Vector2 fadeSize = new Vector2(56f, 56f);
-    [SerializeField] private Vector2 fadePadding = new Vector2(10f, 10f);
-    [SerializeField] private Color fadeColor = new Color(0f, 0f, 0f, 0.42f);
+    [Header("Pause Fade")]
+    [Tooltip("Extra size around the existing pause button.")]
+    [SerializeField] private Vector2 extraSize = new Vector2(6f, 6f);
+
+    [Tooltip("Dark fade color behind the pause button.")]
+    [SerializeField] private Color fadeColor = new Color(0f, 0f, 0f, 0.30f);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
@@ -37,16 +36,18 @@ public sealed class IndigiTrailPauseButtonFadeFix : MonoBehaviour
 
     private IEnumerator ApplyWhenReady()
     {
+        // Let the known-working Compact Measured Tracker finish first.
         yield return null;
         yield return null;
         yield return new WaitForEndOfFrame();
 
-        const int maxAttempts = 180;
-
-        for (int attempt = 0; attempt < maxAttempts; attempt++)
+        for (int i = 0; i < 180; i++)
         {
-            if (TryApplyFade())
+            RectTransform pauseRect = FindPauseButton();
+
+            if (pauseRect != null && pauseRect.parent != null)
             {
+                ApplyVisualOnlyFade(pauseRect);
                 enabled = false;
                 yield break;
             }
@@ -54,22 +55,15 @@ public sealed class IndigiTrailPauseButtonFadeFix : MonoBehaviour
             yield return null;
         }
 
-        Debug.LogWarning(
-            "[IndigiTrail] Pause button was not found. No pause-button fade was added.",
-            this);
-
         enabled = false;
     }
 
-    private bool TryApplyFade()
+    private void ApplyVisualOnlyFade(RectTransform pauseRect)
     {
-        RectTransform pauseRect = FindPauseButton();
-        if (pauseRect == null || pauseRect.parent == null)
-            return false;
-
         Transform parent = pauseRect.parent;
-        Transform existing = parent.Find("__IndigiTrailPauseButtonFade");
+        const string fadeName = "__IndigiTrailPauseButtonFade";
 
+        Transform existing = parent.Find(fadeName);
         RectTransform fadeRect;
         Image fadeImage;
 
@@ -81,7 +75,7 @@ public sealed class IndigiTrailPauseButtonFadeFix : MonoBehaviour
         else
         {
             GameObject fadeObject = new GameObject(
-                "__IndigiTrailPauseButtonFade",
+                fadeName,
                 typeof(RectTransform),
                 typeof(CanvasRenderer),
                 typeof(Image));
@@ -90,36 +84,37 @@ public sealed class IndigiTrailPauseButtonFadeFix : MonoBehaviour
             fadeImage = fadeObject.GetComponent<Image>();
 
             fadeRect.SetParent(parent, false);
-
-            // Put it directly behind the pause button.
-            int pauseIndex = pauseRect.GetSiblingIndex();
-            fadeRect.SetSiblingIndex(Mathf.Max(0, pauseIndex));
-
             fadeImage.raycastTarget = false;
         }
 
-        // Match the pause button placement, just slightly larger.
+        // Mirror the CURRENT final pause-button transform exactly.
+        // Do not modify the pause button itself.
         fadeRect.anchorMin = pauseRect.anchorMin;
         fadeRect.anchorMax = pauseRect.anchorMax;
         fadeRect.pivot = pauseRect.pivot;
         fadeRect.anchoredPosition = pauseRect.anchoredPosition;
         fadeRect.localRotation = pauseRect.localRotation;
-        fadeRect.localScale = Vector3.one;
+        fadeRect.localScale = pauseRect.localScale;
 
-        Vector2 targetSize = pauseRect.rect.size;
+        Vector2 currentPauseSize = pauseRect.sizeDelta;
 
-        if (targetSize.x <= 0.1f || targetSize.y <= 0.1f)
-            targetSize = fadeSize;
+        // If the button uses stretch anchors, rect.size is more reliable.
+        if (Mathf.Abs(currentPauseSize.x) < 0.1f ||
+            Mathf.Abs(currentPauseSize.y) < 0.1f)
+        {
+            currentPauseSize = pauseRect.rect.size;
+        }
 
-        targetSize += fadePadding;
+        fadeRect.sizeDelta = currentPauseSize + extraSize;
 
-        fadeRect.sizeDelta = targetSize;
+        // Keep fade directly behind the pause button, without moving anything.
+        fadeRect.SetSiblingIndex(
+            Mathf.Max(0, pauseRect.GetSiblingIndex()));
 
         fadeImage.color = fadeColor;
-        fadeImage.maskable = true;
         fadeImage.type = Image.Type.Simple;
-
-        return true;
+        fadeImage.maskable = true;
+        fadeImage.raycastTarget = false;
     }
 
     private static RectTransform FindPauseButton()
@@ -141,8 +136,7 @@ public sealed class IndigiTrailPauseButtonFadeFix : MonoBehaviour
             if (lowerName.Contains("pause"))
                 return button.GetComponent<RectTransform>();
 
-            TMP_Text text =
-                button.GetComponentInChildren<TMP_Text>(true);
+            TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
 
             if (text == null)
                 continue;

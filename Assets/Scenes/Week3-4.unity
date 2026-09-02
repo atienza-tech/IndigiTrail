@@ -6533,7 +6533,7 @@ Transform:
   m_GameObject: {fileID: 1286511526}
   serializedVersion: 2
   m_LocalRotation: {x: 0.01326766, y: 0.7153467, z: 0.013587448, w: -0.69851166}
-  m_LocalPosition: {x: 1152.7148, y: 5.194651, z: 524.64124}
+  m_LocalPosition: {x: 1151.716, y: 5.2326264, z: 524.6175}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7699,15 +7699,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2070925441746177912, guid: a1a802ecaf6775746bb2a929fb554ad8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -105.26152
+      value: -105.25774
       objectReference: {fileID: 0}
     - target: {fileID: 2070925441746177912, guid: a1a802ecaf6775746bb2a929fb554ad8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 162.79944
+      value: 162.87532
       objectReference: {fileID: 0}
     - target: {fileID: 2070925441746177912, guid: a1a802ecaf6775746bb2a929fb554ad8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -394.66296
+      value: -395.65997
       objectReference: {fileID: 0}
     - target: {fileID: 2070925441746177912, guid: a1a802ecaf6775746bb2a929fb554ad8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7808,7 +7808,7 @@ MonoBehaviour:
   ShoulderOffset: {x: 0, y: 0, z: 0}
   VerticalArmLength: 0.1
   CameraSide: 0.5
-  CameraDistance: 3
+  CameraDistance: 2.000001
   CameraCollisionFilter:
     serializedVersion: 2
     m_Bits: 0

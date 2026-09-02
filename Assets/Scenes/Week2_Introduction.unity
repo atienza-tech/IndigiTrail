@@ -1266,23 +1266,27 @@ PrefabInstance:
       objectReference: {fileID: 1303582892}
     - target: {fileID: 4162272245853242953, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.000004212062
+      value: -0.0000128696365
+      objectReference: {fileID: 0}
+    - target: {fileID: 4162272245853242953, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.3616669
       objectReference: {fileID: 0}
     - target: {fileID: 4162272245853242953, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.333306
+      value: -2.0000172
       objectReference: {fileID: 0}
     - target: {fileID: 4162272246468212617, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
       propertyPath: CameraDistance
-      value: 6.999999
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5293138731952779385, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.000004212062
+      value: -0.0000128696365
       objectReference: {fileID: 0}
     - target: {fileID: 5293138731952779385, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.333306
+      value: -2.0000172
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
