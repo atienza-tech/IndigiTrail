@@ -10,22 +10,24 @@ public class MemoryCard : MonoBehaviour
     [SerializeField] private Button button;
     [SerializeField] private Image cardBackground;
     [SerializeField] private TMP_Text cardText;
+    [SerializeField] private Image cardFaceImage;
 
     [Header("Natural Card Motion")]
     [SerializeField, Min(0.16f)] private float realisticFlipDuration = 0.48f;
     [SerializeField, Min(0.12f)] private float realisticMatchPulseDuration = 0.38f;
     [SerializeField, Range(1f, 1.15f)] private float realisticMatchPulseScale = 1.055f;
 
-    [Header("Woven Earth-Tone Theme")]
-    [SerializeField] private Color wovenBackColor = new Color32(91, 45, 34, 255);
-    [SerializeField] private Color wovenFrontColor = new Color32(248, 231, 195, 255);
-    [SerializeField] private Color wovenMatchedColor = new Color32(198, 210, 159, 255);
-    [SerializeField] private Color wovenGoldColor = new Color32(239, 187, 91, 255);
-    [SerializeField] private Color wovenInkColor = new Color32(58, 35, 27, 255);
-    [SerializeField] private Color wovenMatchedInkColor = new Color32(43, 70, 44, 255);
+    [Header("Minimal Heritage Theme")]
+    [SerializeField] private Color wovenBackColor = new Color32(14, 27, 31, 255);
+    [SerializeField] private Color wovenFrontColor = new Color32(32, 45, 48, 255);
+    [SerializeField] private Color wovenMatchedColor = new Color32(46, 64, 55, 255);
+    [SerializeField] private Color wovenGoldColor = new Color32(201, 163, 90, 255);
+    [SerializeField] private Color wovenInkColor = new Color32(239, 233, 219, 255);
+    [SerializeField] private Color wovenMatchedInkColor = new Color32(225, 211, 174, 255);
 
     public int PairID { get; private set; }
     public string CardValue { get; private set; }
+    public Sprite CardSprite { get; private set; }
     public bool IsMatched { get; private set; }
     public bool IsRevealed { get; private set; }
     public bool IsAnimating { get; private set; }
@@ -71,13 +73,14 @@ public class MemoryCard : MonoBehaviour
             cardCanvasGroup.alpha = 1f;
     }
 
-    public void Initialize(int pairID, string value, MemoryCardManager memoryManager)
+    public void Initialize(int pairID, string value, Sprite sprite, MemoryCardManager memoryManager)
     {
         ResolveReferences();
         ConfigurePresentation();
 
         PairID = pairID;
         CardValue = value;
+        CardSprite = sprite;
         manager = memoryManager;
         IsMatched = false;
         inputEnabled = false;
@@ -296,8 +299,15 @@ public class MemoryCard : MonoBehaviour
 
         SetOrnamentColor(wovenGoldColor);
 
+        if (cardFaceImage != null)
+        {
+            cardFaceImage.gameObject.SetActive(false);
+            cardFaceImage.sprite = CardSprite;
+        }
+
         if (cardText != null)
         {
+            cardText.gameObject.SetActive(true);
             cardText.text = "?";
             cardText.color = wovenGoldColor;
             cardText.fontStyle = FontStyles.Bold;
@@ -314,13 +324,13 @@ public class MemoryCard : MonoBehaviour
         SetOrnamentColor(new Color(wovenBackColor.r, wovenBackColor.g, wovenBackColor.b, 0.42f));
 
         if (cardText != null)
+            cardText.gameObject.SetActive(false);
+
+        if (cardFaceImage != null)
         {
-            cardText.text = CardValue;
-            cardText.color = wovenInkColor;
-            cardText.fontStyle = FontStyles.Bold;
-            cardText.enableAutoSizing = true;
-            cardText.fontSizeMin = 11f;
-            cardText.fontSizeMax = 24f;
+            cardFaceImage.sprite = CardSprite;
+            cardFaceImage.color = Color.white;
+            cardFaceImage.gameObject.SetActive(true);
         }
     }
 
@@ -332,13 +342,13 @@ public class MemoryCard : MonoBehaviour
         SetOrnamentColor(new Color(wovenMatchedInkColor.r, wovenMatchedInkColor.g, wovenMatchedInkColor.b, 0.5f));
 
         if (cardText != null)
+            cardText.gameObject.SetActive(false);
+
+        if (cardFaceImage != null)
         {
-            cardText.text = CardValue;
-            cardText.color = wovenMatchedInkColor;
-            cardText.fontStyle = FontStyles.Bold;
-            cardText.enableAutoSizing = true;
-            cardText.fontSizeMin = 11f;
-            cardText.fontSizeMax = 24f;
+            cardFaceImage.sprite = CardSprite;
+            cardFaceImage.color = Color.white;
+            cardFaceImage.gameObject.SetActive(true);
         }
     }
 
@@ -355,6 +365,8 @@ public class MemoryCard : MonoBehaviour
 
         if (cardRect == null)
             cardRect = transform as RectTransform;
+
+        EnsureFaceImage();
 
         if (cardCanvasGroup == null)
             cardCanvasGroup = GetComponent<CanvasGroup>();
@@ -374,8 +386,50 @@ public class MemoryCard : MonoBehaviour
         }
     }
 
+    private void EnsureFaceImage()
+    {
+        if (cardRect == null || cardFaceImage != null)
+            return;
+
+        Transform existing = transform.Find("CardFaceImage");
+        if (existing != null)
+        {
+            cardFaceImage = existing.GetComponent<Image>();
+        }
+        else
+        {
+            GameObject faceObject = new GameObject("CardFaceImage", typeof(RectTransform), typeof(Image));
+            RectTransform faceRect = faceObject.GetComponent<RectTransform>();
+            faceRect.SetParent(cardRect, false);
+            faceRect.anchorMin = Vector2.zero;
+            faceRect.anchorMax = Vector2.one;
+            faceRect.pivot = new Vector2(0.5f, 0.5f);
+            faceRect.offsetMin = new Vector2(12f, 12f);
+            faceRect.offsetMax = new Vector2(-12f, -12f);
+
+            cardFaceImage = faceObject.GetComponent<Image>();
+        }
+
+        if (cardFaceImage != null)
+        {
+            cardFaceImage.preserveAspect = true;
+            cardFaceImage.raycastTarget = false;
+            cardFaceImage.color = Color.white;
+            cardFaceImage.gameObject.SetActive(false);
+            cardFaceImage.transform.SetAsFirstSibling();
+        }
+    }
+
     private void ConfigurePresentation()
     {
+        // Enforce the shared palette even when an older prefab serialized the previous colors.
+        wovenBackColor = IndigiTrailUITheme.Panel;
+        wovenFrontColor = new Color32(32, 45, 48, 255);
+        wovenMatchedColor = new Color32(46, 64, 55, 255);
+        wovenGoldColor = IndigiTrailUITheme.Gold;
+        wovenInkColor = IndigiTrailUITheme.Ivory;
+        wovenMatchedInkColor = new Color32(225, 211, 174, 255);
+
         if (button != null)
         {
             button.transition = Selectable.Transition.None;
@@ -390,7 +444,7 @@ public class MemoryCard : MonoBehaviour
             if (cardOutline == null)
                 cardOutline = cardBackground.gameObject.AddComponent<Outline>();
 
-            cardOutline.effectColor = new Color32(50, 25, 19, 180);
+            cardOutline.effectColor = new Color(IndigiTrailUITheme.Gold.r, IndigiTrailUITheme.Gold.g, IndigiTrailUITheme.Gold.b, 0.62f);
             cardOutline.effectDistance = new Vector2(1.5f, -1.5f);
             cardOutline.useGraphicAlpha = true;
 
@@ -407,13 +461,16 @@ public class MemoryCard : MonoBehaviour
             if (cardShadow == null)
                 cardShadow = cardBackground.gameObject.AddComponent<Shadow>();
 
-            cardShadow.effectColor = new Color32(35, 18, 14, 115);
+            cardShadow.effectColor = new Color32(0, 0, 0, 120);
             cardShadow.effectDistance = new Vector2(4f, -5f);
             cardShadow.useGraphicAlpha = true;
         }
 
         if (cardText != null)
         {
+            if (IndigiTrailUITheme.ContentFont != null)
+                cardText.font = IndigiTrailUITheme.ContentFont;
+
             RectTransform textRect = cardText.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;

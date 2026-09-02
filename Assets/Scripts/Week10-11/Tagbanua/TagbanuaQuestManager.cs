@@ -412,7 +412,7 @@ public class TagbanuaQuestManager : MonoBehaviour,
 
             case TagbanuaState.Completed:
                 ObjectiveManager.Instance.SetObjective(
-                    "Week 10-11 Completed - Return to Home Hub");
+                    "Return to Home Hub");
                 break;
         }
     }
@@ -476,9 +476,22 @@ public class TagbanuaQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)
@@ -487,10 +500,10 @@ public class TagbanuaQuestManager : MonoBehaviour,
         if (promptUI != null)
             promptUI.HidePrompt();
 
+        Cursor.visible = showCursor;
         Cursor.lockState = showCursor
             ? CursorLockMode.None
             : CursorLockMode.Locked;
-        Cursor.visible = showCursor;
     }
 
     public void ResumeGameplay()
@@ -500,31 +513,34 @@ public class TagbanuaQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = true;
-            starterAssetsInputs.cursorLocked = true;
+            // The input component stays enabled across dialogue/panel pauses. If an older
+            // scene/prefab left it disabled, recover it here once and immediately restore
+            // the exact persistent lock used by Left Shift.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
             starterAssetsInputs.cursorInputForLook = true;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
+            starterAssetsInputs.SetMouseLookLock(true);
+            starterAssetsInputs.cursorLocked = true;
         }
 
         if (playerInteractor != null)
             playerInteractor.EnableInteraction();
 
         if (mouseLookController != null)
-        {
-            if (starterAssetsInputs != null)
-            {
-                starterAssetsInputs.cursorLocked = false;
-                starterAssetsInputs.cursorInputForLook = false;
-            }
-
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
             mouseLookController.enabled = true;
-        }
-        else
-        {
-            Cursor.visible = false;
-            Cursor.lockState = CursorLockMode.Locked;
-        }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
     }
 
     private void DisableGameplay()
@@ -539,9 +555,22 @@ public class TagbanuaQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)

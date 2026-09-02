@@ -32,7 +32,7 @@ public sealed class Week2ExitPlatformReveal : MonoBehaviour,
     [Tooltip(
         "Uses QuestInformationBoardUI when one exists in the scene. " +
         "When none exists, the reveal continues without a board.")]
-    [SerializeField] private bool showCompletionBoard;
+    [SerializeField] private bool showCompletionBoard = true;
 
     [SerializeField] private string informationTitle =
         "Week 2 Completed";
@@ -69,6 +69,10 @@ public sealed class Week2ExitPlatformReveal : MonoBehaviour,
 
     private void Awake()
     {
+        // Week 2 completion is always presented as a modal popup instead of
+        // leaving "Week 2 Completed" in the quest/objective HUD.
+        showCompletionBoard = true;
+
         ResolveReferences();
 
         if (platformVisual != null)
@@ -188,18 +192,35 @@ public sealed class Week2ExitPlatformReveal : MonoBehaviour,
 
     private IEnumerator ShowCompletionBoardIfAvailable()
     {
-        if (!showCompletionBoard || QuestInformationBoardUI.Instance == null)
+        if (!showCompletionBoard)
             yield break;
 
         informationBoardClosed = false;
 
-        bool opened = QuestInformationBoardUI.Instance.Show(
+        // Prefer the scene's information board when one is configured.
+        if (QuestInformationBoardUI.Instance != null)
+        {
+            bool opened = QuestInformationBoardUI.Instance.Show(
+                informationTitle,
+                informationContent,
+                () => informationBoardClosed = true);
+
+            if (opened)
+            {
+                while (!informationBoardClosed)
+                    yield return null;
+
+                yield return null;
+                yield break;
+            }
+        }
+
+        // Week 2 currently has no guaranteed QuestInformationBoardUI instance,
+        // so use the runtime completion popup as a zero-setup fallback.
+        ModuleCompletionPopupUI.Show(
             informationTitle,
             informationContent,
             () => informationBoardClosed = true);
-
-        if (!opened)
-            yield break;
 
         while (!informationBoardClosed)
             yield return null;

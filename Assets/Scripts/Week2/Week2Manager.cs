@@ -40,6 +40,7 @@ public class Week2Manager : MonoBehaviour,
     [SerializeField] private ThirdPersonController thirdPersonController;
     [SerializeField] private StarterAssetsInputs starterAssetsInputs;
     [SerializeField] private PlayerInteractor playerInteractor;
+    [SerializeField] private Animator playerAnimator;
     [SerializeField] private Week2ConversationStarter conversationStarter;
 
     private bool restoredFromSave;
@@ -63,6 +64,9 @@ public class Week2Manager : MonoBehaviour,
 
         if (playerInteractor == null)
             playerInteractor = FindFirstObjectByType<PlayerInteractor>();
+
+        if (playerAnimator == null && thirdPersonController != null)
+            playerAnimator = thirdPersonController.GetComponentInChildren<Animator>(true);
 
         DisableGameplay();
 
@@ -110,14 +114,29 @@ public class Week2Manager : MonoBehaviour,
 
     public void PauseGameplay()
     {
+        ResetPlayerLocomotionAnimation();
+
         if (thirdPersonController != null)
             thirdPersonController.enabled = false;
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)
@@ -137,28 +156,101 @@ public class Week2Manager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = true;
-            starterAssetsInputs.cursorLocked = true;
+            // The input component stays enabled across dialogue/panel pauses. If an older
+            // scene/prefab left it disabled, recover it here once and immediately restore
+            // the exact persistent lock used by Left Shift.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
             starterAssetsInputs.cursorInputForLook = true;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
+            starterAssetsInputs.SetMouseLookLock(true);
+            starterAssetsInputs.cursorLocked = true;
         }
 
         if (playerInteractor != null)
             playerInteractor.EnableInteraction();
 
-        Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        // Keep the existing delayed coordinator restore as protection against a
+        // dialogue/panel callback that writes cursor state later in this frame.
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
+    }
+
+    private void ResetPlayerLocomotionAnimation()
+    {
+        if (playerAnimator == null && thirdPersonController != null)
+            playerAnimator = thirdPersonController.GetComponentInChildren<Animator>(true);
+
+        if (playerAnimator == null)
+            return;
+
+        SetAnimatorFloatIfPresent("Speed", 0f);
+        SetAnimatorFloatIfPresent("MotionSpeed", 0f);
+        SetAnimatorBoolIfPresent("Jump", false);
+        SetAnimatorBoolIfPresent("FreeFall", false);
+        SetAnimatorBoolIfPresent("Grounded", true);
+    }
+
+    private void SetAnimatorFloatIfPresent(string parameterName, float value)
+    {
+        foreach (AnimatorControllerParameter parameter in playerAnimator.parameters)
+        {
+            if (parameter.name == parameterName &&
+                parameter.type == AnimatorControllerParameterType.Float)
+            {
+                playerAnimator.SetFloat(parameterName, value);
+                return;
+            }
+        }
+    }
+
+    private void SetAnimatorBoolIfPresent(string parameterName, bool value)
+    {
+        foreach (AnimatorControllerParameter parameter in playerAnimator.parameters)
+        {
+            if (parameter.name == parameterName &&
+                parameter.type == AnimatorControllerParameterType.Bool)
+            {
+                playerAnimator.SetBool(parameterName, value);
+                return;
+            }
+        }
     }
 
     private void DisableGameplay()
     {
+        ResetPlayerLocomotionAnimation();
+
         if (thirdPersonController != null)
             thirdPersonController.enabled = false;
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)
@@ -246,7 +338,7 @@ if (MemoryCardInteraction.Instance != null)
         SetState(Week2State.Finished);
 
         if (ObjectiveManager.Instance != null)
-            ObjectiveManager.Instance.SetObjective("Week 2 Completed");
+            ObjectiveManager.Instance.SetObjective("Return to Home Hub");
     }
 
     ResumeGameplay();
@@ -473,7 +565,7 @@ if (MemoryCardInteraction.Instance != null)
                     ObjectiveManager.Instance.SetObjective("Return to the Guide");
                     break;
                 case Week2State.Finished:
-                    ObjectiveManager.Instance.SetObjective("Week 2 Completed");
+                    ObjectiveManager.Instance.SetObjective("Return to Home Hub");
                     break;
             }
         }

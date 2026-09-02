@@ -41,9 +41,10 @@ public class BagoboInformationPanelManager : MonoBehaviour
         if (informationPanel != null)
             informationPanel.SetActive(false);
 
-        // The active quest sequence decides when gameplay resumes.
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        // Panel ownership has ended. Restore the same persistent gameplay lock used
+        // by Left Shift instead of explicitly freeing the hardware cursor.
+        IndigiTrailCursorCoordinator.RestoreGameplayCursorNow();
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
     }
 
     private void ShowPanel()
@@ -55,6 +56,7 @@ public class BagoboInformationPanelManager : MonoBehaviour
         }
 
         informationPanel.SetActive(true);
+        IndigiTrailCursorCoordinator.SuspendGameplayCursorNow();
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
     }

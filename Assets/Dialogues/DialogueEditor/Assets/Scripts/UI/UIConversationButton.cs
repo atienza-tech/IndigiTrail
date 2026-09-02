@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace DialogueEditor
@@ -27,6 +27,7 @@ namespace DialogueEditor
         [SerializeField] private TMPro.TextMeshProUGUI TextMesh = null;
         [SerializeField] private Image OptionBackgroundImage = null;
         private RectTransform m_rect;
+        private Button m_button;
 
         // Node data
         private eButtonType m_buttonType;
@@ -36,7 +37,7 @@ namespace DialogueEditor
         private float m_hoverT = 0.0f;
         private eHoverState m_hoverState;
         private bool Hovering { get { return (m_hoverState == eHoverState.animatingOn || m_hoverState == eHoverState.animatingOff); } }
-        private Vector3 BigSize { get { return Vector3.one * 1.2f; } }
+        private Vector3 BigSize { get { return Vector3.one * 1.015f; } }
 
 
         //--------------------------------------
@@ -46,14 +47,16 @@ namespace DialogueEditor
         private void Awake()
         {
             m_rect = GetComponent<RectTransform>();
+            m_button = GetComponent<Button>();
+            IndigiTrailUIRuntime.StyleDialogueButton(this);
         }
 
         private void Update()
         {
             if (Hovering)
             {
-                m_hoverT += Time.deltaTime;
-                float normalised = m_hoverT / 0.2f;
+                m_hoverT += Time.unscaledDeltaTime;
+                float normalised = m_hoverT / 0.28f;
                 bool done = false;
                 if (normalised >= 1)
                 {
@@ -123,15 +126,28 @@ namespace DialogueEditor
         // Public calls
         //--------------------------------------
 
+        public void SetInputEnabled(bool enabled)
+        {
+            if (m_button == null)
+                m_button = GetComponent<Button>();
+
+            if (m_button != null)
+                m_button.interactable = enabled;
+        }
+
         public void SetHovering(bool selected)
         {
             if (selected && (m_hoverState == eHoverState.animatingOn || m_hoverState == eHoverState.idleOn)) { return; }
             if (!selected && (m_hoverState == eHoverState.animatingOff || m_hoverState == eHoverState.idleOff)) { return; }
 
             if (selected)
+            {
                 m_hoverState = eHoverState.animatingOn;
+                IndigiTrailUIAudio.Play(IndigiTrailUISound.Hover);
+            }
             else
                 m_hoverState = eHoverState.animatingOff;
+            IndigiTrailUIRuntime.SetDialogueButtonSelected(this, selected);
             m_hoverT = 0f;
         }
 
@@ -146,18 +162,23 @@ namespace DialogueEditor
                 else
                     OptionBackgroundImage.type = Image.Type.Simple;
             }
+
+            // SetImage is called after SetupButton whenever Dialogue Editor creates a new
+            // response. Reapply the shared presentation here so the prefab's serialized
+            // legacy sprite can never replace the frameless response style.
+            IndigiTrailUIRuntime.StyleDialogueButton(this);
         }
 
         public void InitButton(OptionNode option)
         {
             // Set font
-            if (option.TMPFont != null)
+            if (IndigiTrailUITheme.ContentFont != null)
+            {
+                TextMesh.font = IndigiTrailUITheme.ContentFont;
+            }
+            else if (option.TMPFont != null)
             {
                 TextMesh.font = option.TMPFont;
-            }
-            else
-            {
-                TextMesh.font = null;
             }
         }
 
@@ -181,24 +202,32 @@ namespace DialogueEditor
                 case eButtonType.Option:
                     {
                         TextMesh.text = node.Text;
-                        TextMesh.font = node.TMPFont;
+                        ApplyFont(node.TMPFont);
                     }
                     break;
 
                 case eButtonType.Speech:
                     {
                         TextMesh.text = "Continue.";
-                        TextMesh.font = continueFont;
+                        ApplyFont(continueFont);
                     }
                     break;
 
                 case eButtonType.End:
                     {
                         TextMesh.text = "End.";
-                        TextMesh.font = endFont;
+                        ApplyFont(endFont);
                     }
                     break;
             }
+        }
+
+        private void ApplyFont(TMPro.TMP_FontAsset preferred)
+        {
+            TMPro.TMP_FontAsset selected = IndigiTrailUITheme.ContentFont != null
+                ? IndigiTrailUITheme.ContentFont
+                : preferred;
+            if (selected != null) TextMesh.font = selected;
         }
 
 
@@ -210,20 +239,30 @@ namespace DialogueEditor
 
         private void DoClickBehaviour()
         {
+            ConversationManager manager = ConversationManager.Instance;
+            if (manager == null)
+                return;
+
+            bool accepted = false;
+
             switch (m_buttonType)
             {
                 case eButtonType.Speech:
-                    ConversationManager.Instance.SpeechSelected(m_node as SpeechNode);
+                    accepted = manager.TrySpeechSelected(m_node as SpeechNode);
                     break;
 
                 case eButtonType.Option:
-                    ConversationManager.Instance.OptionSelected(m_node as OptionNode);
+                    accepted = manager.TryOptionSelected(m_node as OptionNode);
                     break;
 
                 case eButtonType.End:
-                    ConversationManager.Instance.EndButtonSelected();
+                    accepted = manager.TryEndButtonSelected();
                     break;
             }
+
+            // Rejected spam clicks are completely silent and have no side effects.
+            if (accepted)
+                IndigiTrailUIAudio.Play(IndigiTrailUISound.DialogueSelect);
         }
 
 

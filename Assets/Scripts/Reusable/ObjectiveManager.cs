@@ -8,6 +8,7 @@ public class ObjectiveManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject objectivePanel;
     [SerializeField] private TMP_Text objectiveText;
+    private string lastObjective;
 
     private void Awake()
     {
@@ -31,17 +32,30 @@ public class ObjectiveManager : MonoBehaviour
 
         if (objectiveText != null)
             objectiveText.text = newObjective;
+
+        NotifyIfChanged(newObjective);
     }
 
     public void SetObjective(string newObjective)
     {
         if (objectiveText != null)
             objectiveText.text = newObjective;
+
+        NotifyIfChanged(newObjective);
     }
 
     public void HideObjective()
     {
         if (objectivePanel != null)
             objectivePanel.SetActive(false);
+    }
+
+    private void NotifyIfChanged(string objective)
+    {
+        if (string.IsNullOrWhiteSpace(objective) || objective == lastObjective)
+            return;
+
+        lastObjective = objective;
+        IndigiTrailUIAudio.Play(IndigiTrailUISound.Objective);
     }
 }

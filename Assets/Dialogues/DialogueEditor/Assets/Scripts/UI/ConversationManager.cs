@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using StarterAssets;
 
 namespace DialogueEditor
 {
@@ -19,7 +20,7 @@ namespace DialogueEditor
             NONE,
         }
 
-        private const float TRANSITION_TIME = 0.2f; // Transition time for fades
+        private const float TRANSITION_TIME = 0.38f; // Deliberate cinematic fade
 
         public static ConversationManager Instance { get; private set; }
 
@@ -81,6 +82,12 @@ namespace DialogueEditor
         private List<UIConversationButton> m_uiOptions;
         private int m_currentSelectedIndex;
 
+        // Dialogue response clicks must be atomic. Unity can deliver several Button
+        // onClick events in the same frame when the player spam-clicks, so relying only
+        // on the state transition is not enough. The first valid response claims the
+        // current option set immediately; every later click is ignored.
+        private bool m_optionInputClaimed;
+
 
         //--------------------------------------
         // Awake, Start, Destroy, Update
@@ -94,6 +101,9 @@ namespace DialogueEditor
                 GameObject.Destroy(this.gameObject);
             }
             Instance = this;
+
+            IndigiTrailUIRuntime.EnsureInitialized();
+            IndigiTrailUIRuntime.StyleDialogue(this);
 
             m_uiOptions = new List<UIConversationButton>();
 
@@ -145,17 +155,36 @@ namespace DialogueEditor
 
         public void StartConversation(NPCConversation conversation)
         {
+            m_optionInputClaimed = false;
+
+            // Freeze the Adventurer before any dialogue UI appears. This clears stale
+            // run/jump/free-fall Animator state even when the interaction happened mid-air.
+            IndigiTrailPlayerModalGuard.NotifyConversationStarted();
+
+            // Conversations always need a free visible pointer. Explicitly suspend
+            // gameplay mouse-look as well; some Week 1/legacy conversations do not
+            // go through a quest manager PauseGameplay method.
+            SuspendMouseLookForConversation();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            IndigiTrailUIAudio.Play(IndigiTrailUISound.Open);
             m_conversation = conversation.Deserialize();
             if (OnConversationStarted != null)
                 OnConversationStarted.Invoke();
 
             TurnOnUI();
+            IndigiTrailDialogueMotion motion = GetComponent<IndigiTrailDialogueMotion>();
+            if (motion != null) motion.PlayIn();
             m_currentSpeech = m_conversation.Root;
             SetState(eState.TransitioningDialogueBoxOn);
         }
 
         public void EndConversation()
         {
+            IndigiTrailUIAudio.Play(IndigiTrailUISound.Back);
+            IndigiTrailDialogueMotion motion = GetComponent<IndigiTrailDialogueMotion>();
+            if (motion != null) motion.PlayOut();
             SetState(eState.TransitioningDialogueOff);
 
             if (OnConversationEnded != null)
@@ -291,6 +320,7 @@ namespace DialogueEditor
                         DialogueText.text = "";
                         NameText.text = m_currentSpeech.Name;
                         NpcIcon.sprite = m_currentSpeech.Icon != null ? m_currentSpeech.Icon : BlankSprite;
+                        IndigiTrailUIRuntime.RefreshDialogueSpeaker(this);
                     }
                     break;
 
@@ -306,10 +336,21 @@ namespace DialogueEditor
 
                         CreateUIOptions();
 
+                        // Visible during the fade, but not clickable until Idle.
+                        // This prevents a click landing during the transition frame.
                         for (int i = 0; i < m_uiOptions.Count; i++)
                         {
+                            m_uiOptions[i].SetInputEnabled(false);
                             m_uiOptions[i].gameObject.SetActive(true);
                         }
+                    }
+                    break;
+
+                case eState.Idle:
+                    {
+                        // A fresh option set can accept exactly one response.
+                        m_optionInputClaimed = false;
+                        SetAllOptionInputEnabled(true);
                     }
                     break;
             }
@@ -324,8 +365,8 @@ namespace DialogueEditor
 
         private void TransitioningDialogueBoxOn_Update()
         {
-            m_stateTime += Time.deltaTime;
-            float t = m_stateTime / TRANSITION_TIME;
+            m_stateTime += Time.unscaledDeltaTime;
+            float t = SmoothTransition(m_stateTime / TRANSITION_TIME);
 
             if (t > 1)
             {
@@ -343,14 +384,19 @@ namespace DialogueEditor
             const float charactersPerSecond = 1500;
             float timePerChar = (60.0f / charactersPerSecond);
             timePerChar *= ScrollSpeed;
+            timePerChar /= Mathf.Max(0.1f, IndigiTrailUISettings.TextSpeed);
 
-            m_elapsedScrollTime += Time.deltaTime;
+            m_elapsedScrollTime += Time.unscaledDeltaTime;
 
             if (m_elapsedScrollTime > timePerChar)
             {
                 m_elapsedScrollTime = 0f;
 
                 DialogueText.maxVisibleCharacters = m_scrollIndex;
+                int revealedIndex = m_scrollIndex - 1;
+                if (revealedIndex >= 0 && revealedIndex < DialogueText.textInfo.characterCount)
+                    IndigiTrailUIAudio.PlayDialogueCharacter(
+                        DialogueText.textInfo.characterInfo[revealedIndex].character);
                 m_scrollIndex++;
 
                 // Finished?
@@ -363,8 +409,8 @@ namespace DialogueEditor
 
         private void TransitionOptionsOn_Update()
         {
-            m_stateTime += Time.deltaTime;
-            float t = m_stateTime / TRANSITION_TIME;
+            m_stateTime += Time.unscaledDeltaTime;
+            float t = SmoothTransition(m_stateTime / TRANSITION_TIME);
 
             if (t > 1)
             {
@@ -378,7 +424,7 @@ namespace DialogueEditor
 
         private void Idle_Update()
         {
-            m_stateTime += Time.deltaTime;
+            m_stateTime += Time.unscaledDeltaTime;
 
             if (m_currentSpeech.AutomaticallyAdvance)
             {
@@ -394,8 +440,8 @@ namespace DialogueEditor
 
         private void TransitionOptionsOff_Update()
         {
-            m_stateTime += Time.deltaTime;
-            float t = m_stateTime / TRANSITION_TIME;
+            m_stateTime += Time.unscaledDeltaTime;
+            float t = SmoothTransition(m_stateTime / TRANSITION_TIME);
 
             if (t > 1)
             {
@@ -434,8 +480,8 @@ namespace DialogueEditor
 
         private void TransitioningDialogueBoxOff_Update()
         {
-            m_stateTime += Time.deltaTime;
-            float t = m_stateTime / TRANSITION_TIME;
+            m_stateTime += Time.unscaledDeltaTime;
+            float t = SmoothTransition(m_stateTime / TRANSITION_TIME);
 
             if (t > 1)
             {
@@ -478,21 +524,26 @@ namespace DialogueEditor
             {
                 NpcIcon.sprite = speech.Icon;
             }
+            IndigiTrailUIRuntime.RefreshDialogueSpeaker(this);
 
             // Set font
-            if (speech.TMPFont != null)
+            if (IndigiTrailUITheme.ContentFont != null)
+            {
+                DialogueText.font = IndigiTrailUITheme.ContentFont;
+            }
+            else if (speech.TMPFont != null)
             {
                 DialogueText.font = speech.TMPFont;
             }
-            else
-            {
-                DialogueText.font = null;
-            }
+
+            if (IndigiTrailUITheme.HeaderFont != null)
+                NameText.font = IndigiTrailUITheme.HeaderFont;
 
             // Set name
             NameText.text = speech.Name;
 
             // Set text
+            IndigiTrailUIAudio.BeginDialogueLine();
             if (string.IsNullOrEmpty(speech.Text))
             {
                 if (ScrollText)
@@ -514,7 +565,8 @@ namespace DialogueEditor
                 if (ScrollText)
                 {
                     DialogueText.text = speech.Text;
-                    m_targetScrollTextCount = speech.Text.Length + 1;
+                    DialogueText.ForceMeshUpdate();
+                    m_targetScrollTextCount = DialogueText.textInfo.characterCount + 1;
                     DialogueText.maxVisibleCharacters = 0;
                     m_elapsedScrollTime = 0f;
                     m_scrollIndex = 0;
@@ -536,7 +588,7 @@ namespace DialogueEditor
             if (speech.Audio != null)
             {
                 AudioPlayer.clip = speech.Audio;
-                AudioPlayer.volume = speech.Volume;
+                AudioPlayer.volume = speech.Volume * IndigiTrailUISettings.DialogueVolume;
                 AudioPlayer.Play();
             }
 
@@ -557,24 +609,90 @@ namespace DialogueEditor
         // Option Selected
         //--------------------------------------
 
+        /// <summary>
+        /// Attempts to consume a Continue response. Returns false when another response
+        /// has already been accepted or the dialogue is not currently waiting for input.
+        /// </summary>
+        public bool TrySpeechSelected(SpeechNode speech)
+        {
+            if (speech == null || !TryClaimOptionInput())
+                return false;
+
+            // Continue buttons used to leave their old UI option alive while the next
+            // speech was being prepared. Removing the current option set immediately
+            // prevents stale buttons from receiving another click in the same frame.
+            ClearOptions();
+            SetupSpeech(speech);
+            return true;
+        }
+
+        /// <summary>
+        /// Attempts to consume an option response exactly once.
+        /// </summary>
+        public bool TryOptionSelected(OptionNode option)
+        {
+            if (option == null || !TryClaimOptionInput())
+                return false;
+
+            m_selectedOption = option;
+            DoParamAction(option);
+
+            if (option.Event != null)
+                option.Event.Invoke();
+
+            SetState(eState.TransitioningOptionsOff);
+            return true;
+        }
+
+        /// <summary>
+        /// Attempts to consume the End response exactly once.
+        /// </summary>
+        public bool TryEndButtonSelected()
+        {
+            if (!TryClaimOptionInput())
+                return false;
+
+            m_selectedOption = null;
+            SetState(eState.TransitioningOptionsOff);
+            return true;
+        }
+
+        // Compatibility entry points for any existing inspector events or scripts.
         public void SpeechSelected(SpeechNode speech)
         {
-            SetupSpeech(speech);
+            TrySpeechSelected(speech);
         }
 
         public void OptionSelected(OptionNode option)
         {
-            m_selectedOption = option;
-            DoParamAction(option);
-            if (option.Event != null)
-                option.Event.Invoke();
-            SetState(eState.TransitioningOptionsOff);
+            TryOptionSelected(option);
         }
 
         public void EndButtonSelected()
         {
-            m_selectedOption = null;
-            SetState(eState.TransitioningOptionsOff);
+            TryEndButtonSelected();
+        }
+
+        private bool TryClaimOptionInput()
+        {
+            if (m_state != eState.Idle || m_optionInputClaimed)
+                return false;
+
+            // Claim FIRST, before parameter actions / UnityEvents. Those callbacks may
+            // start quests, close UI, or alter conversation state synchronously.
+            m_optionInputClaimed = true;
+            SetAllOptionInputEnabled(false);
+            return true;
+        }
+
+        private void SetAllOptionInputEnabled(bool enabled)
+        {
+            for (int i = 0; i < m_uiOptions.Count; i++)
+            {
+                UIConversationButton option = m_uiOptions[i];
+                if (option != null)
+                    option.SetInputEnabled(enabled);
+            }
         }
 
 
@@ -624,6 +742,14 @@ namespace DialogueEditor
             return null;
         }
 
+        private static void SuspendMouseLookForConversation()
+        {
+            // Central suspension clears both StarterAssetsInputs and the custom RMB owner.
+            // This is important in old scenes where MouseLookController lives on a
+            // separate object and would otherwise write Cursor.lockState back next frame.
+            IndigiTrailCursorCoordinator.SuspendGameplayCursorNow();
+        }
+
         private void TurnOnUI()
         {
             DialoguePanel.gameObject.SetActive(true);
@@ -640,13 +766,27 @@ namespace DialogueEditor
             }
 
             NpcIcon.sprite = BlankSprite;
+            // Dialogue Editor restores its serialized sprite above. Reapply the shared
+            // presentation after that legacy setup so the cinematic backdrop wins.
+            IndigiTrailUIRuntime.StyleDialogue(this);
         }
 
         private void TurnOffUI()
         {
+            m_optionInputClaimed = false;
+            bool completedConversation = m_state == eState.TransitioningDialogueOff;
             DialoguePanel.gameObject.SetActive(false);
             OptionsPanel.gameObject.SetActive(false);
             SetState(eState.Off);
+
+            if (completedConversation)
+            {
+                // Release the central player hold only after Dialogue Editor is actually
+                // Off, then rebuild the neutral cursor state. EndConversation callbacks can
+                // fire earlier while the fade-out is still running.
+                IndigiTrailPlayerModalGuard.NotifyConversationClosed();
+                IndigiTrailCursorCoordinator.RequestGameplayLock(0.02f);
+            }
 #if UNITY_EDITOR
             // Debug.Log("[ConversationManager]: Conversation UI off.");
 #endif
@@ -706,9 +846,12 @@ namespace DialogueEditor
             for (int i = 0; i < m_uiOptions.Count; i++)
             {
                 m_uiOptions[i].SetImage(OptionImage, OptionImageSliced);
+                IndigiTrailUIRuntime.StyleDialogueButton(m_uiOptions[i]);
+                IndigiTrailUIRuntime.SetDialogueButtonSelected(m_uiOptions[i], i == m_currentSelectedIndex);
                 m_uiOptions[i].SetAlpha(0);
                 m_uiOptions[i].gameObject.SetActive(false);
             }
+            IndigiTrailUIRuntime.RefreshDialogueOptions(this);
         }
 
         private void ClearOptions()
@@ -846,6 +989,13 @@ namespace DialogueEditor
 #if UNITY_EDITOR
             Debug.LogWarning("[Dialogue Editor]: " + warning);
 #endif
+        }
+
+        private static float SmoothTransition(float value)
+        {
+            if (value <= 0f) return 0f;
+            if (value >= 1f) return value;
+            return value * value * value * (value * (value * 6f - 15f) + 10f);
         }
     }
 }

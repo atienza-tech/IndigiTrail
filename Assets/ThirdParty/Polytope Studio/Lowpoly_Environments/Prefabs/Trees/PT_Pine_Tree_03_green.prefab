@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 2812287724108380338}
   - component: {fileID: 1394057832663195253}
   - component: {fileID: 6472625417977827949}
-  m_Layer: 0
+  - component: {fileID: 8772029951313312179}
+  m_Layer: 3
   m_Name: PT_Pine_Tree_03_green_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109,11 +110,32 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.27
   m_Height: 9.165267
   m_Direction: 1
+  m_Center: {x: -0.030776441, y: 4.058229, z: 0.0074507594}
+--- !u!65 &8772029951313312179
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649165938051307759}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5770564, y: 9.165267, z: 0.5534044}
   m_Center: {x: -0.030776441, y: 4.058229, z: 0.0074507594}
 --- !u!1 &1720328307436147672
 GameObject:
@@ -126,7 +148,7 @@ GameObject:
   - component: {fileID: 6236222268586821143}
   - component: {fileID: 8379061657498843178}
   - component: {fileID: 7013654394060798706}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PT_Pine_Tree_03_green_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -216,7 +238,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6894979521318456901}
   - component: {fileID: 1870679391148259636}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PT_Pine_Tree_03_green
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -279,7 +301,7 @@ GameObject:
   - component: {fileID: 8538897729451581637}
   - component: {fileID: 6203392517139920881}
   - component: {fileID: 8000319770140492376}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PT_Pine_Tree_03_green_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

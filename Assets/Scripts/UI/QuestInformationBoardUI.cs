@@ -91,5 +91,9 @@ public class QuestInformationBoardUI : MonoBehaviour
         onBoardClosed = null;
 
         completedCallback?.Invoke();
+
+        // Restore the normal exploration cursor after the board has fully closed.
+        // The coordinator waits briefly and will not interfere if another modal opens.
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
     }
 }

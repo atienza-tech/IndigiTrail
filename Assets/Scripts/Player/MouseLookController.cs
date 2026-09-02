@@ -1,70 +1,38 @@
-using UnityEngine;
 using StarterAssets;
+using UnityEngine;
 
-// This component now configures StarterAssetsInputs.
-// StarterAssetsInputs owns the actual RMB / Shift cursor state so there is
-// only one script controlling the cursor during normal gameplay.
-[DefaultExecutionOrder(20000)]
-public class MouseLookController : MonoBehaviour
+/// <summary>
+/// Compatibility shim only.
+/// Mouse/cursor ownership has been returned to StarterAssetsInputs, which is the
+/// original IndigiTrail locking/look system. This component intentionally does not
+/// read mouse input and never changes Cursor.lockState or Cursor.visible.
+/// </summary>
+[DisallowMultipleComponent]
+public sealed class MouseLookController : MonoBehaviour
 {
-    [Header("References")]
     [SerializeField] private StarterAssetsInputs starterInputs;
 
-    [Header("Mouse Look Controls")]
-    [Tooltip("Hold RMB for temporary camera look. A visible cursor stays frozen at the press position while the real pointer is captured.")]
-    [SerializeField] private bool allowRightMouseLook = true;
-
-    [Tooltip("Press Left Shift to toggle persistent mouse-look lock.")]
-    [SerializeField] private bool allowShiftLookLock = true;
-
-    public bool IsMouseLookLocked =>
-        starterInputs != null && starterInputs.MouseLookLocked;
-
-    private void Awake()
+    public bool IsMouseLookLocked => false;
+    public StarterAssetsInputs BoundInputs
     {
-        ResolveReferences();
+        get
+        {
+            if (starterInputs == null)
+                starterInputs = GetComponent<StarterAssetsInputs>();
+            return starterInputs;
+        }
     }
 
-    private void OnEnable()
+    /// <summary>
+    /// Kept so previously edited scripts still compile. It deliberately does not add
+    /// a new mouse-look owner; StarterAssetsInputs remains the only owner.
+    /// </summary>
+    public static MouseLookController EnsureFor(StarterAssetsInputs input)
     {
-        ResolveReferences();
-
-        if (starterInputs == null)
-            return;
-
-        starterInputs.requireRightMouseButtonForLook = allowRightMouseLook;
-        starterInputs.allowShiftMouseLookLock = allowShiftLookLock;
-        starterInputs.cursorInputForLook = true;
-        starterInputs.ReleaseMouseLookLock();
+        return input != null ? input.GetComponent<MouseLookController>() : null;
     }
 
-    private void Start()
-    {
-        ApplySettings();
-    }
-
-    private void ApplySettings()
-    {
-        if (starterInputs == null)
-            return;
-
-        starterInputs.requireRightMouseButtonForLook = allowRightMouseLook;
-        starterInputs.allowShiftMouseLookLock = allowShiftLookLock;
-        starterInputs.cursorInputForLook = true;
-    }
-
-    private void ResolveReferences()
-    {
-        if (starterInputs == null)
-            starterInputs = GetComponent<StarterAssetsInputs>();
-
-        if (starterInputs == null)
-            starterInputs = FindFirstObjectByType<StarterAssetsInputs>();
-    }
-
-    private void OnDisable()
-    {
-        if (starterInputs != null)
-            starterInputs.ReleaseMouseLookLock();
-    }
+    public void SuspendForUI() { }
+    public void RearmAfterUI() { }
+    public void EnforceCursorStateLate() { }
 }

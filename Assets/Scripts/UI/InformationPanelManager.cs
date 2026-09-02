@@ -13,12 +13,21 @@ public class InformationPanelManager : MonoBehaviour
     public void OpenPanel()
     {
         informationPanel.SetActive(true);
+        IndigiTrailCursorCoordinator.SuspendGameplayCursorNow();
 
         if (thirdPersonController != null)
             thirdPersonController.enabled = false;
 
         if (starterAssetsInputs != null)
         {
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
         }
@@ -29,18 +38,29 @@ public class InformationPanelManager : MonoBehaviour
 
     public void ClosePanel()
     {
-        informationPanel.SetActive(false);
+        if (informationPanel != null)
+            informationPanel.SetActive(false);
 
         if (thirdPersonController != null)
             thirdPersonController.enabled = true;
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.cursorLocked = true;
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
             starterAssetsInputs.cursorInputForLook = true;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.SetMouseLookLock(true);
+            starterAssetsInputs.cursorLocked = true;
         }
 
-        Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        IndigiTrailCursorCoordinator.RestoreGameplayCursorNow();
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
     }
 }
