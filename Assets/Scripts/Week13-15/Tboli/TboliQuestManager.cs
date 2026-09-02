@@ -421,9 +421,22 @@ public class TboliQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)
@@ -445,33 +458,34 @@ public class TboliQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = true;
-            starterAssetsInputs.cursorLocked = true;
+            // The input component stays enabled across dialogue/panel pauses. If an older
+            // scene/prefab left it disabled, recover it here once and immediately restore
+            // the exact persistent lock used by Left Shift.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
             starterAssetsInputs.cursorInputForLook = true;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
+            starterAssetsInputs.SetMouseLookLock(true);
+            starterAssetsInputs.cursorLocked = true;
         }
 
         if (playerInteractor != null)
             playerInteractor.EnableInteraction();
 
         if (mouseLookController != null)
-        {
-            // The project's MouseLookController locks only while RMB is held.
-            // Begin in its normal free-cursor state and let it handle Update.
-            if (starterAssetsInputs != null)
-            {
-                starterAssetsInputs.cursorLocked = false;
-                starterAssetsInputs.cursorInputForLook = false;
-            }
-
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
             mouseLookController.enabled = true;
-        }
-        else
-        {
-            Cursor.visible = false;
-            Cursor.lockState = CursorLockMode.Locked;
-        }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
     }
 
     private void DisableGameplay()
@@ -486,9 +500,22 @@ public class TboliQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)

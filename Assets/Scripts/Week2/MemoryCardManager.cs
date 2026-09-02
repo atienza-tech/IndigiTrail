@@ -20,6 +20,13 @@ public class MemoryCardManager : MonoBehaviour
     [SerializeField, Min(0.08f)] private float panelAnimationDuration = 0.38f;
     [SerializeField, Min(0.2f)] private float completionPopupHoldDuration = 1.5f;
 
+    [Header("Timed Challenge")]
+    [SerializeField, Min(10f), Tooltip("How many seconds the player has to match all pairs. The countdown starts after the preview.")]
+    private float timeLimitSeconds = 60f;
+    [SerializeField, Min(1f), Tooltip("Timer becomes urgent and starts beeping when this many seconds remain.")]
+    private float warningThresholdSeconds = 10f;
+    [SerializeField, Range(0f, 1f)] private float warningSoundVolume = 0.55f;
+
     private enum ActivityState
     {
         Closed,
@@ -32,6 +39,8 @@ public class MemoryCardManager : MonoBehaviour
         CheckingPair,
         FlippingBack,
         Matching,
+        ShowingInformation,
+        TimeExpired,
         Completed
     }
 
@@ -47,6 +56,33 @@ public class MemoryCardManager : MonoBehaviour
     private CanvasGroup completionPopupCanvasGroup;
     private bool testerMode;
 
+    private TMP_Text timerText;
+    private RectTransform timerRect;
+    private Vector3 timerRestingScale = Vector3.one;
+    private Quaternion timerRestingRotation = Quaternion.identity;
+    private float elapsedTimeSeconds;
+    private float remainingTimeSeconds;
+    private bool timerRunning;
+    private bool timerPaused;
+    private int lastWarningSecond = int.MinValue;
+    private AudioSource warningAudioSource;
+    private AudioClip warningTickClip;
+
+    private RectTransform timeUpPopup;
+    private CanvasGroup timeUpPopupCanvasGroup;
+    private TMP_Text timeUpTitleText;
+    private TMP_Text timeUpBodyText;
+    private Button retryButton;
+
+    private RectTransform informationPopup;
+    private CanvasGroup informationPopupCanvasGroup;
+    private TMP_Text informationProgressText;
+    private TMP_Text informationTitleText;
+    private TMP_Text informationBodyText;
+    private Image informationImage;
+    private Button informationContinueButton;
+    private bool waitingForInformationClose;
+
     private readonly HashSet<int> matchedPairIds = new();
     private readonly HashSet<int> testerMatchedPairIds = new();
     private readonly List<CardData> cards = new();
@@ -56,12 +92,88 @@ public class MemoryCardManager : MonoBehaviour
     {
         public int pairID;
         public string value;
+        public Sprite sprite;
 
-        public CardData(int id, string value)
+        public CardData(int id, string value, Sprite sprite)
         {
             pairID = id;
             this.value = value;
+            this.sprite = sprite;
         }
+    }
+
+    private class MemoryPairInfo
+    {
+        public int id;
+        public string name;
+        public string resourcePath;
+        public string informationTitle;
+        public string informationDescription;
+
+        public MemoryPairInfo(int id, string name, string resourcePath, string title, string description)
+        {
+            this.id = id;
+            this.name = name;
+            this.resourcePath = resourcePath;
+            informationTitle = title;
+            informationDescription = description;
+        }
+    }
+
+    private static readonly MemoryPairInfo[] MemoryPairs =
+    {
+        new MemoryPairInfo(
+            0,
+            "Traditional Woven Basket",
+            "MemoryCards/TraditionalWovenBasket",
+            "Cultural Heritage",
+            "Indigenous communities preserve traditions, languages, and customs that form an important part of human history."),
+        new MemoryPairInfo(
+            1,
+            "Rice Terraces",
+            "MemoryCards/RiceTerraces",
+            "Traditional Knowledge",
+            "Indigenous knowledge contributes to sustainable practices and environmental stewardship."),
+        new MemoryPairInfo(
+            2,
+            "Indigenous Community Gathering",
+            "MemoryCards/IndigenousCommunityGathering",
+            "Cultural Diversity",
+            "Learning about Indigenous Peoples promotes appreciation of diverse cultures and perspectives."),
+        new MemoryPairInfo(
+            3,
+            "Community Members Helping One Another",
+            "MemoryCards/CommunityHelping",
+            "Respect and Inclusion",
+            "Understanding Indigenous communities encourages respect for their rights, identities, and way of life."),
+        new MemoryPairInfo(
+            4,
+            "Open Learning Book",
+            "MemoryCards/OpenLearningBook",
+            "Education and Awareness",
+            "Studying Indigenous Peoples helps eliminate misconceptions and promotes informed citizenship.")
+    };
+
+    private void Update()
+    {
+        if (!timerRunning || state == ActivityState.Closed || state == ActivityState.Completed || state == ActivityState.TimeExpired)
+            return;
+
+        if (timerPaused)
+        {
+            ResetTimerAnimation(false);
+            return;
+        }
+
+        float delta = Time.unscaledDeltaTime;
+        elapsedTimeSeconds += delta;
+        remainingTimeSeconds = Mathf.Max(0f, remainingTimeSeconds - delta);
+
+        UpdateTimerText();
+        UpdateTimerWarningFeedback();
+
+        if (remainingTimeSeconds <= 0f)
+            OnTimeExpired();
     }
 
     public void StartActivity()
@@ -98,6 +210,8 @@ public class MemoryCardManager : MonoBehaviour
         testerMatchedPairIds.Clear();
         testerMode = false;
         state = ActivityState.Closed;
+        timerRunning = false;
+        timerPaused = false;
 
         if (Week2Manager.Instance != null)
             Week2Manager.Instance.ResumeGameplay();
@@ -110,18 +224,32 @@ public class MemoryCardManager : MonoBehaviour
         StopAllCoroutines();
 
         if (!asTester)
+        {
             testerMatchedPairIds.Clear();
+            // A timed challenge must always begin as a fresh attempt.
+            // Partial matches from an older/failed attempt cannot reduce the next retry.
+            matchedPairIds.Clear();
+        }
 
         testerMode = asTester;
         pairsMatched = ActiveMatchedPairIds.Count;
         firstCard = null;
         secondCard = null;
         state = ActivityState.Opening;
+        elapsedTimeSeconds = 0f;
+        remainingTimeSeconds = Mathf.Max(1f, timeLimitSeconds);
+        timerRunning = false;
+        timerPaused = false;
+        lastWarningSecond = int.MinValue;
+        waitingForInformationClose = false;
+        ResetTimerAnimation(true);
 
         ResolveAndStyleInterface();
         GenerateCards();
         SetAllCardInput(false);
         UpdateCounter();
+        UpdateTimerText();
+        UpdateObjectiveProgress();
 
         StartCoroutine(OpenActivityRoutine());
     }
@@ -213,7 +341,11 @@ public class MemoryCardManager : MonoBehaviour
             yield return BeginningPreviewRoutine();
 
         state = ActivityState.AwaitingFirstCard;
-        SetTextContent("Instructions", "Flip two cards and match each concept with its meaning.");
+        timerRunning = true;
+        timerPaused = false;
+        lastWarningSecond = int.MinValue;
+        UpdateTimerText();
+        SetTextContent("Instructions", $"Match all {totalPairs} picture pairs before time runs out!");
         SetAllCardInput(true);
     }
 
@@ -221,7 +353,7 @@ public class MemoryCardManager : MonoBehaviour
     {
         state = ActivityState.PreviewingCards;
         SetAllCardInput(false);
-        SetTextContent("Instructions", "Watch closely and remember where each card is placed.");
+        SetTextContent("Instructions", "Memorize the pictures before the timer begins.");
 
         for (int i = 0; i < spawnedCards.Count; i++)
             spawnedCards[i].BeginReveal();
@@ -280,12 +412,17 @@ public class MemoryCardManager : MonoBehaviour
         ActiveMatchedPairIds.Add(resolvedFirstCard.PairID);
         pairsMatched = ActiveMatchedPairIds.Count;
         UpdateCounter();
+        UpdateObjectiveProgress();
+        IndigiTrailUIAudio.Play(IndigiTrailUISound.Confirm);
 
-        if (!testerMode)
-            CentralSaveSystem.RequestAutosave("week2-memory-pair-matched");
+        // Do not save partial matches in a timed attempt.
+        // Progress is committed only when all pairs are completed successfully.
 
+        int matchedPairId = resolvedFirstCard.PairID;
         firstCard = null;
         secondCard = null;
+
+        yield return ShowInformationRoutine(matchedPairId);
 
         if (pairsMatched >= totalPairs)
         {
@@ -336,29 +473,30 @@ public class MemoryCardManager : MonoBehaviour
         cards.Clear();
         spawnedCards.Clear();
 
-        AddPair(0, "Culture", "Shared beliefs and practices");
-        AddPair(1, "Tradition", "Customs passed through generations");
-        AddPair(2, "Heritage", "Cultural inheritance");
-        AddPair(3, "Indigenous Peoples", "Native communities");
-        AddPair(4, "Identity", "Sense of belonging");
+        for (int i = 0; i < MemoryPairs.Length && i < totalPairs; i++)
+            AddPair(MemoryPairs[i]);
 
         Shuffle(cards);
 
         foreach (CardData data in cards)
         {
             MemoryCard card = Instantiate(cardPrefab, cardGrid);
-            card.Initialize(data.pairID, data.value, this);
+            card.Initialize(data.pairID, data.value, data.sprite, this);
             spawnedCards.Add(card);
         }
     }
 
-    private void AddPair(int id, string firstValue, string secondValue)
+    private void AddPair(MemoryPairInfo pair)
     {
-        if (ActiveMatchedPairIds.Contains(id))
+        if (pair == null || ActiveMatchedPairIds.Contains(pair.id))
             return;
 
-        cards.Add(new CardData(id, firstValue));
-        cards.Add(new CardData(id, secondValue));
+        Sprite sprite = Resources.Load<Sprite>(pair.resourcePath);
+        if (sprite == null)
+            Debug.LogError($"MemoryCardManager: Could not load sprite at Resources/{pair.resourcePath}.png");
+
+        cards.Add(new CardData(pair.id, pair.name, sprite));
+        cards.Add(new CardData(pair.id, pair.name, sprite));
     }
 
     private void SetAllCardInput(bool enabled)
@@ -419,12 +557,16 @@ public class MemoryCardManager : MonoBehaviour
     private void UpdateCounter()
     {
         if (pairCounterText != null)
-            pairCounterText.text = $"Pairs matched: {pairsMatched} / {totalPairs}";
+            pairCounterText.text = $"{pairsMatched} / {totalPairs} Matched";
     }
 
     private void OnActivityCompleted()
     {
         SetAllCardInput(false);
+        timerRunning = false;
+        timerPaused = false;
+        ResetTimerAnimation(true);
+        IndigiTrailUIAudio.Play(IndigiTrailUISound.Complete);
 
         if (!testerMode && MemoryCardInteraction.Instance != null)
             MemoryCardInteraction.Instance.MarkCompleted();
@@ -434,6 +576,11 @@ public class MemoryCardManager : MonoBehaviour
 
     private IEnumerator FinishRoutine()
     {
+        Transform completionTextTransform = completionPopup != null ? completionPopup.Find("CompletionText") : null;
+        TMP_Text completionText = completionTextTransform != null ? completionTextTransform.GetComponent<TMP_Text>() : null;
+        if (completionText != null)
+            completionText.text = $"MEMORY MATCH COMPLETE\n5 / 5 Matched  •  {FormatTime(remainingTimeSeconds)} Remaining";
+
         yield return ShowCompletionPopupRoutine();
 
         float duration = Mathf.Max(0.08f, panelAnimationDuration);
@@ -502,7 +649,7 @@ public class MemoryCardManager : MonoBehaviour
 
         Image overlay = memoryCardPanel.GetComponent<Image>();
         if (overlay != null)
-            overlay.color = new Color32(33, 19, 15, 242);
+            overlay.color = new Color32(4, 9, 11, 238);
 
         Transform windowTransform = FindNamedChild(memoryCardPanel.transform, "MemoryCardWindow");
         memoryCardWindow = windowTransform as RectTransform;
@@ -520,28 +667,32 @@ public class MemoryCardManager : MonoBehaviour
             Image windowBackground = memoryCardWindow.GetComponent<Image>();
             if (windowBackground != null)
             {
-                windowBackground.color = new Color32(242, 224, 191, 255);
+                windowBackground.color = IndigiTrailUITheme.Charcoal;
 
                 Outline windowOutline = windowBackground.GetComponent<Outline>();
                 if (windowOutline == null)
                     windowOutline = windowBackground.gameObject.AddComponent<Outline>();
 
-                windowOutline.effectColor = new Color32(62, 31, 23, 210);
-                windowOutline.effectDistance = new Vector2(3f, -3f);
+                windowOutline.effectColor = IndigiTrailUITheme.Gold;
+                windowOutline.effectDistance = new Vector2(1f, -1f);
                 windowOutline.useGraphicAlpha = true;
             }
 
             EnsureTitleBand(memoryCardWindow);
-            EnsureWovenBorder(memoryCardWindow, "WovenBorderTop", true);
-            EnsureWovenBorder(memoryCardWindow, "WovenBorderBottom", false);
+            SetLegacyBorderVisible(memoryCardWindow, "WovenBorderTop", false);
+            SetLegacyBorderVisible(memoryCardWindow, "WovenBorderBottom", false);
             EnsureCompletionPopup(memoryCardWindow);
+            EnsureTimerText(memoryCardWindow);
+            EnsureInformationPopup(memoryCardWindow);
+            EnsureTimeUpPopup(memoryCardWindow);
+            EnsureWarningAudio();
         }
 
         SetTextContent("Title", "Cultural Memory Match");
-        SetTextContent("Instructions", "Flip two cards and match each concept with its meaning.");
-        StyleText("Title", 42f, new Color32(246, 202, 111, 255), FontStyles.Bold);
-        StyleText("Instructions", 21f, new Color32(86, 57, 43, 255), FontStyles.Normal);
-        StyleText("PairCounter", 24f, new Color32(157, 69, 43, 255), FontStyles.Bold);
+        SetTextContent("Instructions", "Match all 5 picture pairs. Each match reveals an information board.");
+        StyleText("Title", 38f, IndigiTrailUITheme.Gold, FontStyles.SmallCaps);
+        StyleText("Instructions", 21f, IndigiTrailUITheme.Ivory, FontStyles.Normal);
+        StyleText("PairCounter", 22f, IndigiTrailUITheme.Muted, FontStyles.Bold);
         ArrangeInterface();
     }
 
@@ -575,6 +726,525 @@ public class MemoryCardManager : MonoBehaviour
                 layout.constraintCount = 5;
             }
         }
+    }
+
+    private void EnsureTimerText(RectTransform parent)
+    {
+        if (parent == null)
+            return;
+
+        Transform existing = parent.Find("MemoryTimerText");
+        if (existing != null)
+        {
+            timerText = existing.GetComponent<TMP_Text>();
+        }
+        else
+        {
+            GameObject timerObject = new GameObject("MemoryTimerText", typeof(RectTransform), typeof(TextMeshProUGUI));
+            RectTransform timerRect = timerObject.GetComponent<RectTransform>();
+            timerRect.SetParent(parent, false);
+            timerRect.anchorMin = new Vector2(1f, 1f);
+            timerRect.anchorMax = new Vector2(1f, 1f);
+            timerRect.pivot = new Vector2(1f, 0.5f);
+            timerRect.anchoredPosition = new Vector2(-48f, -158f);
+            timerRect.sizeDelta = new Vector2(250f, 44f);
+
+            timerText = timerObject.GetComponent<TextMeshProUGUI>();
+        }
+
+        if (timerText != null)
+        {
+            IndigiTrailUITheme.StyleText(timerText, 22f, false);
+            timerText.color = IndigiTrailUITheme.Gold;
+            timerText.fontStyle = FontStyles.Bold;
+            timerText.alignment = TextAlignmentOptions.Right;
+            timerText.raycastTarget = false;
+
+            timerRect = timerText.rectTransform;
+            timerRestingScale = Vector3.one;
+            timerRestingRotation = Quaternion.identity;
+            ResetTimerAnimation(true);
+        }
+    }
+
+    private void EnsureInformationPopup(RectTransform parent)
+    {
+        if (parent == null)
+            return;
+
+        Transform existing = parent.Find("MemoryInformationPopup");
+        if (existing != null)
+        {
+            informationPopup = existing as RectTransform;
+            informationPopupCanvasGroup = existing.GetComponent<CanvasGroup>();
+            informationProgressText = FindNamedChild(existing, "ProgressText")?.GetComponent<TMP_Text>();
+            informationTitleText = FindNamedChild(existing, "InformationTitle")?.GetComponent<TMP_Text>();
+            informationBodyText = FindNamedChild(existing, "InformationBody")?.GetComponent<TMP_Text>();
+            informationImage = FindNamedChild(existing, "InformationImage")?.GetComponent<Image>();
+            informationContinueButton = FindNamedChild(existing, "ContinueButton")?.GetComponent<Button>();
+        }
+        else
+        {
+            GameObject popupObject = new GameObject("MemoryInformationPopup", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+            informationPopup = popupObject.GetComponent<RectTransform>();
+            informationPopup.SetParent(parent, false);
+            informationPopup.anchorMin = informationPopup.anchorMax = new Vector2(0.5f, 0.5f);
+            informationPopup.pivot = new Vector2(0.5f, 0.5f);
+            informationPopup.anchoredPosition = new Vector2(0f, -10f);
+            informationPopup.sizeDelta = new Vector2(720f, 560f);
+
+            Image background = popupObject.GetComponent<Image>();
+            background.color = new Color32(14, 27, 31, 252);
+            background.raycastTarget = true;
+
+            Outline outline = popupObject.AddComponent<Outline>();
+            outline.effectColor = IndigiTrailUITheme.Gold;
+            outline.effectDistance = new Vector2(2f, -2f);
+            outline.useGraphicAlpha = true;
+
+            informationPopupCanvasGroup = popupObject.GetComponent<CanvasGroup>();
+
+            informationProgressText = CreatePopupText(
+                informationPopup, "ProgressText", new Vector2(0f, -42f), new Vector2(620f, 34f),
+                18f, IndigiTrailUITheme.Muted, FontStyles.Bold);
+
+            informationTitleText = CreatePopupText(
+                informationPopup, "InformationTitle", new Vector2(0f, -84f), new Vector2(620f, 48f),
+                30f, IndigiTrailUITheme.Gold, FontStyles.SmallCaps);
+
+            GameObject imageObject = new GameObject("InformationImage", typeof(RectTransform), typeof(Image));
+            RectTransform imageRect = imageObject.GetComponent<RectTransform>();
+            imageRect.SetParent(informationPopup, false);
+            imageRect.anchorMin = imageRect.anchorMax = new Vector2(0.5f, 1f);
+            imageRect.pivot = new Vector2(0.5f, 1f);
+            imageRect.anchoredPosition = new Vector2(0f, -124f);
+            imageRect.sizeDelta = new Vector2(290f, 220f);
+            informationImage = imageObject.GetComponent<Image>();
+            informationImage.preserveAspect = true;
+            informationImage.raycastTarget = false;
+
+            informationBodyText = CreatePopupText(
+                informationPopup, "InformationBody", new Vector2(0f, -370f), new Vector2(620f, 116f),
+                19f, IndigiTrailUITheme.Ivory, FontStyles.Normal);
+
+            GameObject buttonObject = new GameObject("ContinueButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            RectTransform buttonRect = buttonObject.GetComponent<RectTransform>();
+            buttonRect.SetParent(informationPopup, false);
+            buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(0.5f, 0f);
+            buttonRect.pivot = new Vector2(0.5f, 0f);
+            buttonRect.anchoredPosition = new Vector2(0f, 28f);
+            buttonRect.sizeDelta = new Vector2(220f, 52f);
+
+            informationContinueButton = buttonObject.GetComponent<Button>();
+            TMP_Text buttonText = CreatePopupText(buttonRect, "Label", Vector2.zero, buttonRect.sizeDelta, 20f, IndigiTrailUITheme.Ivory, FontStyles.Bold);
+            if (buttonText != null)
+            {
+                RectTransform labelRect = buttonText.rectTransform;
+                labelRect.anchorMin = Vector2.zero;
+                labelRect.anchorMax = Vector2.one;
+                labelRect.pivot = new Vector2(0.5f, 0.5f);
+                labelRect.anchoredPosition = Vector2.zero;
+                labelRect.sizeDelta = Vector2.zero;
+                buttonText.text = "CONTINUE";
+            }
+            IndigiTrailUITheme.StyleButton(informationContinueButton);
+        }
+
+        if (informationContinueButton != null)
+        {
+            informationContinueButton.onClick.RemoveAllListeners();
+            informationContinueButton.onClick.AddListener(CloseInformationPopup);
+        }
+
+        if (informationPopupCanvasGroup == null && informationPopup != null)
+            informationPopupCanvasGroup = informationPopup.gameObject.AddComponent<CanvasGroup>();
+
+        if (informationPopupCanvasGroup != null)
+        {
+            informationPopupCanvasGroup.alpha = 0f;
+            informationPopupCanvasGroup.interactable = false;
+            informationPopupCanvasGroup.blocksRaycasts = false;
+        }
+
+        if (informationPopup != null)
+            informationPopup.gameObject.SetActive(false);
+    }
+
+    private TMP_Text CreatePopupText(Transform parent, string objectName, Vector2 anchoredPosition, Vector2 size, float fontSize, Color color, FontStyles style)
+    {
+        GameObject textObject = new GameObject(objectName, typeof(RectTransform), typeof(TextMeshProUGUI));
+        RectTransform rect = textObject.GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = anchoredPosition;
+        rect.sizeDelta = size;
+
+        TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
+        IndigiTrailUITheme.StyleText(text, fontSize, false);
+        text.color = color;
+        text.fontStyle = style;
+        text.alignment = TextAlignmentOptions.Center;
+        text.enableAutoSizing = false;
+        text.raycastTarget = false;
+        return text;
+    }
+
+    private IEnumerator ShowInformationRoutine(int pairId)
+    {
+        if (pairId < 0 || pairId >= MemoryPairs.Length || informationPopup == null || informationPopupCanvasGroup == null)
+            yield break;
+
+        MemoryPairInfo info = MemoryPairs[pairId];
+        state = ActivityState.ShowingInformation;
+        timerPaused = true;
+        SetAllCardInput(false);
+        waitingForInformationClose = true;
+
+        if (informationProgressText != null)
+            informationProgressText.text = $"MATCH #{pairsMatched}   •   {pairsMatched} / {totalPairs} MATCHED";
+        if (informationTitleText != null)
+            informationTitleText.text = info.informationTitle;
+        if (informationBodyText != null)
+            informationBodyText.text = info.informationDescription;
+        if (informationImage != null)
+        {
+            informationImage.sprite = Resources.Load<Sprite>(info.resourcePath);
+            informationImage.color = informationImage.sprite != null ? Color.white : Color.clear;
+        }
+
+        informationPopup.gameObject.SetActive(true);
+        informationPopup.SetAsLastSibling();
+        informationPopupCanvasGroup.alpha = 0f;
+        informationPopupCanvasGroup.interactable = true;
+        informationPopupCanvasGroup.blocksRaycasts = true;
+        informationPopup.localScale = Vector3.one * 0.90f;
+
+        float elapsed = 0f;
+        const float revealDuration = 0.22f;
+        while (elapsed < revealDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = SmoothStep01(elapsed / revealDuration);
+            informationPopupCanvasGroup.alpha = t;
+            informationPopup.localScale = Vector3.one * Mathf.Lerp(0.90f, 1f, t);
+            yield return null;
+        }
+
+        informationPopupCanvasGroup.alpha = 1f;
+        informationPopup.localScale = Vector3.one;
+
+        while (waitingForInformationClose)
+            yield return null;
+
+        elapsed = 0f;
+        const float hideDuration = 0.18f;
+        while (elapsed < hideDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = SmoothStep01(elapsed / hideDuration);
+            informationPopupCanvasGroup.alpha = 1f - t;
+            informationPopup.localScale = Vector3.one * Mathf.Lerp(1f, 0.95f, t);
+            yield return null;
+        }
+
+        informationPopupCanvasGroup.alpha = 0f;
+        informationPopupCanvasGroup.interactable = false;
+        informationPopupCanvasGroup.blocksRaycasts = false;
+        informationPopup.gameObject.SetActive(false);
+        timerPaused = false;
+    }
+
+    public void CloseInformationPopup()
+    {
+        waitingForInformationClose = false;
+    }
+
+    private void OnTimeExpired()
+    {
+        if (state == ActivityState.TimeExpired || state == ActivityState.Completed || state == ActivityState.Closed)
+            return;
+
+        state = ActivityState.TimeExpired;
+        timerRunning = false;
+        timerPaused = false;
+        remainingTimeSeconds = 0f;
+        waitingForInformationClose = false;
+        SetAllCardInput(false);
+        StopAllCoroutines();
+        UpdateTimerText();
+        ResetTimerAnimation(false);
+
+        if (timerText != null)
+            timerText.color = IndigiTrailUITheme.Error;
+
+        if (informationPopup != null)
+            informationPopup.gameObject.SetActive(false);
+
+        // A failed timed attempt cannot keep any pair progress.
+        ActiveMatchedPairIds.Clear();
+        pairsMatched = 0;
+        UpdateCounter();
+
+        if (!testerMode)
+        {
+            matchedPairIds.Clear();
+            CentralSaveSystem.RequestAutosave("week2-memory-time-expired");
+
+            if (ObjectiveManager.Instance != null)
+                ObjectiveManager.Instance.SetObjective("Time's up! Retry the Memory Card Activity");
+        }
+
+        IndigiTrailUIAudio.Play(IndigiTrailUISound.Error);
+        StartCoroutine(ShowTimeUpPopupRoutine());
+    }
+
+    private void EnsureTimeUpPopup(RectTransform parent)
+    {
+        if (parent == null)
+            return;
+
+        Transform existing = parent.Find("MemoryTimeUpPopup");
+        if (existing != null)
+        {
+            timeUpPopup = existing as RectTransform;
+            timeUpPopupCanvasGroup = existing.GetComponent<CanvasGroup>();
+            timeUpTitleText = FindNamedChild(existing, "TimeUpTitle")?.GetComponent<TMP_Text>();
+            timeUpBodyText = FindNamedChild(existing, "TimeUpBody")?.GetComponent<TMP_Text>();
+            retryButton = FindNamedChild(existing, "RetryButton")?.GetComponent<Button>();
+        }
+        else
+        {
+            GameObject popupObject = new GameObject("MemoryTimeUpPopup", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+            timeUpPopup = popupObject.GetComponent<RectTransform>();
+            timeUpPopup.SetParent(parent, false);
+            timeUpPopup.anchorMin = timeUpPopup.anchorMax = new Vector2(0.5f, 0.5f);
+            timeUpPopup.pivot = new Vector2(0.5f, 0.5f);
+            timeUpPopup.anchoredPosition = new Vector2(0f, -10f);
+            timeUpPopup.sizeDelta = new Vector2(600f, 330f);
+
+            Image background = popupObject.GetComponent<Image>();
+            background.color = new Color32(14, 27, 31, 252);
+            background.raycastTarget = true;
+
+            Outline outline = popupObject.AddComponent<Outline>();
+            outline.effectColor = IndigiTrailUITheme.Error;
+            outline.effectDistance = new Vector2(2f, -2f);
+            outline.useGraphicAlpha = true;
+
+            timeUpPopupCanvasGroup = popupObject.GetComponent<CanvasGroup>();
+
+            timeUpTitleText = CreatePopupText(
+                timeUpPopup, "TimeUpTitle", new Vector2(0f, -58f), new Vector2(520f, 58f),
+                34f, IndigiTrailUITheme.Error, FontStyles.Bold);
+            timeUpTitleText.text = "TIME'S UP";
+
+            timeUpBodyText = CreatePopupText(
+                timeUpPopup, "TimeUpBody", new Vector2(0f, -132f), new Vector2(520f, 84f),
+                20f, IndigiTrailUITheme.Ivory, FontStyles.Normal);
+            timeUpBodyText.text = "You did not match all 5 pairs in time.\nRetry and complete the challenge before the timer reaches 00:00.";
+
+            GameObject buttonObject = new GameObject("RetryButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            RectTransform buttonRect = buttonObject.GetComponent<RectTransform>();
+            buttonRect.SetParent(timeUpPopup, false);
+            buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(0.5f, 0f);
+            buttonRect.pivot = new Vector2(0.5f, 0f);
+            buttonRect.anchoredPosition = new Vector2(0f, 42f);
+            buttonRect.sizeDelta = new Vector2(240f, 58f);
+
+            retryButton = buttonObject.GetComponent<Button>();
+            TMP_Text label = CreatePopupText(buttonRect, "Label", Vector2.zero, buttonRect.sizeDelta, 21f, IndigiTrailUITheme.Ivory, FontStyles.Bold);
+            if (label != null)
+            {
+                RectTransform labelRect = label.rectTransform;
+                labelRect.anchorMin = Vector2.zero;
+                labelRect.anchorMax = Vector2.one;
+                labelRect.pivot = new Vector2(0.5f, 0.5f);
+                labelRect.anchoredPosition = Vector2.zero;
+                labelRect.sizeDelta = Vector2.zero;
+                label.text = "RETRY";
+            }
+
+            IndigiTrailUITheme.StyleButton(retryButton);
+        }
+
+        if (retryButton != null)
+        {
+            retryButton.onClick.RemoveAllListeners();
+            retryButton.onClick.AddListener(RetryTimedChallenge);
+        }
+
+        if (timeUpPopupCanvasGroup == null && timeUpPopup != null)
+            timeUpPopupCanvasGroup = timeUpPopup.gameObject.AddComponent<CanvasGroup>();
+
+        if (timeUpPopupCanvasGroup != null)
+        {
+            timeUpPopupCanvasGroup.alpha = 0f;
+            timeUpPopupCanvasGroup.interactable = false;
+            timeUpPopupCanvasGroup.blocksRaycasts = false;
+        }
+
+        if (timeUpPopup != null)
+            timeUpPopup.gameObject.SetActive(false);
+    }
+
+    private IEnumerator ShowTimeUpPopupRoutine()
+    {
+        if (timeUpPopup == null || timeUpPopupCanvasGroup == null)
+            yield break;
+
+        timeUpPopup.gameObject.SetActive(true);
+        timeUpPopup.SetAsLastSibling();
+        timeUpPopupCanvasGroup.alpha = 0f;
+        timeUpPopupCanvasGroup.interactable = true;
+        timeUpPopupCanvasGroup.blocksRaycasts = true;
+        timeUpPopup.localScale = Vector3.one * 0.82f;
+        timeUpPopup.localRotation = Quaternion.Euler(0f, 0f, -2f);
+
+        float elapsed = 0f;
+        const float duration = 0.30f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float fade = SmoothStep01(t);
+            float scale = EaseOutBack(t);
+            timeUpPopupCanvasGroup.alpha = fade;
+            timeUpPopup.localScale = Vector3.one * Mathf.LerpUnclamped(0.82f, 1f, scale);
+            timeUpPopup.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-2f, 0f, fade));
+            yield return null;
+        }
+
+        timeUpPopupCanvasGroup.alpha = 1f;
+        timeUpPopup.localScale = Vector3.one;
+        timeUpPopup.localRotation = Quaternion.identity;
+    }
+
+    public void RetryTimedChallenge()
+    {
+        if (state != ActivityState.TimeExpired)
+            return;
+
+        StopAllCoroutines();
+
+        if (timeUpPopup != null)
+            timeUpPopup.gameObject.SetActive(false);
+
+        if (timeUpPopupCanvasGroup != null)
+        {
+            timeUpPopupCanvasGroup.alpha = 0f;
+            timeUpPopupCanvasGroup.interactable = false;
+            timeUpPopupCanvasGroup.blocksRaycasts = false;
+        }
+
+        bool retryAsTester = testerMode;
+        ActiveMatchedPairIds.Clear();
+        pairsMatched = 0;
+        firstCard = null;
+        secondCard = null;
+        StartActivityInternal(retryAsTester);
+    }
+
+    private void UpdateTimerText()
+    {
+        if (timerText != null)
+            timerText.text = $"TIME LEFT  {FormatTime(remainingTimeSeconds)}";
+    }
+
+    private void UpdateTimerWarningFeedback()
+    {
+        if (timerText == null || timerRect == null)
+            return;
+
+        bool urgent = remainingTimeSeconds > 0f && remainingTimeSeconds <= warningThresholdSeconds;
+        if (!urgent)
+        {
+            ResetTimerAnimation(true);
+            return;
+        }
+
+        timerText.color = IndigiTrailUITheme.Error;
+
+        // Fast pulse + tiny shake makes the countdown readable without obscuring the cards.
+        float pulse = (Mathf.Sin(Time.unscaledTime * 9f) + 1f) * 0.5f;
+        float scale = Mathf.Lerp(1f, 1.13f, pulse);
+        float shake = Mathf.Sin(Time.unscaledTime * 18f) * 1.4f * pulse;
+        timerRect.localScale = timerRestingScale * scale;
+        timerRect.localRotation = timerRestingRotation * Quaternion.Euler(0f, 0f, shake);
+
+        int warningSecond = Mathf.CeilToInt(remainingTimeSeconds);
+        if (warningSecond > 0 && warningSecond != lastWarningSecond)
+        {
+            lastWarningSecond = warningSecond;
+            PlayWarningTick(warningSecond);
+        }
+    }
+
+    private void ResetTimerAnimation(bool restoreColor)
+    {
+        if (timerRect != null)
+        {
+            timerRect.localScale = timerRestingScale;
+            timerRect.localRotation = timerRestingRotation;
+        }
+
+        if (restoreColor && timerText != null)
+            timerText.color = IndigiTrailUITheme.Gold;
+    }
+
+    private void EnsureWarningAudio()
+    {
+        if (warningAudioSource == null)
+        {
+            warningAudioSource = gameObject.AddComponent<AudioSource>();
+
+            warningAudioSource.playOnAwake = false;
+            warningAudioSource.loop = false;
+            warningAudioSource.spatialBlend = 0f;
+        }
+
+        if (warningTickClip != null)
+            return;
+
+        const int sampleRate = 44100;
+        const float duration = 0.075f;
+        int sampleCount = Mathf.CeilToInt(sampleRate * duration);
+        float[] samples = new float[sampleCount];
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = i / (float)sampleRate;
+            float normalized = i / (float)Mathf.Max(1, sampleCount - 1);
+            float envelope = Mathf.Sin(normalized * Mathf.PI);
+            samples[i] = Mathf.Sin(2f * Mathf.PI * 920f * t) * envelope * 0.32f;
+        }
+
+        warningTickClip = AudioClip.Create("MemoryTimerWarningTick", sampleCount, 1, sampleRate, false);
+        warningTickClip.SetData(samples, 0);
+    }
+
+    private void PlayWarningTick(int secondsRemaining)
+    {
+        EnsureWarningAudio();
+        if (warningAudioSource == null || warningTickClip == null)
+            return;
+
+        warningAudioSource.pitch = secondsRemaining <= 3 ? 1.25f : 1f;
+        warningAudioSource.PlayOneShot(warningTickClip, warningSoundVolume);
+    }
+
+    private void UpdateObjectiveProgress()
+    {
+        if (testerMode || ObjectiveManager.Instance == null)
+            return;
+
+        ObjectiveManager.Instance.SetObjective($"Match all 5 Memory Card Pairs before time runs out   {pairsMatched} / {totalPairs} Matched");
+    }
+
+    private static string FormatTime(float seconds)
+    {
+        int totalSeconds = Mathf.Max(0, Mathf.CeilToInt(seconds));
+        return $"{totalSeconds / 60:00}:{totalSeconds % 60:00}";
     }
 
     private void EnsureCompletionPopup(RectTransform parent)
@@ -615,11 +1285,13 @@ public class MemoryCardManager : MonoBehaviour
             Transform titleTransform = FindNamedChild(memoryCardPanel.transform, "Title");
             TMP_Text titleText = titleTransform != null ? titleTransform.GetComponent<TMP_Text>() : null;
 
-            if (titleText != null)
+            if (IndigiTrailUITheme.HeaderFont != null)
+                popupText.font = IndigiTrailUITheme.HeaderFont;
+            else if (titleText != null)
                 popupText.font = titleText.font;
 
             popupText.text = "MEMORY MATCH COMPLETE\nAll pairs have been discovered!";
-            popupText.color = new Color32(250, 220, 145, 255);
+            popupText.color = IndigiTrailUITheme.Ivory;
             popupText.fontStyle = FontStyles.Bold;
             popupText.alignment = TextAlignmentOptions.Center;
             popupText.enableWordWrapping = true;
@@ -638,15 +1310,15 @@ public class MemoryCardManager : MonoBehaviour
 
         if (popupBackground != null)
         {
-            popupBackground.color = new Color32(103, 50, 37, 250);
+            popupBackground.color = IndigiTrailUITheme.Panel;
             popupBackground.raycastTarget = true;
 
             Outline popupOutline = popupBackground.GetComponent<Outline>();
             if (popupOutline == null)
                 popupOutline = popupBackground.gameObject.AddComponent<Outline>();
 
-            popupOutline.effectColor = new Color32(239, 187, 91, 230);
-            popupOutline.effectDistance = new Vector2(3f, -3f);
+            popupOutline.effectColor = IndigiTrailUITheme.Gold;
+            popupOutline.effectDistance = new Vector2(1f, -1f);
             popupOutline.useGraphicAlpha = true;
         }
 
@@ -743,7 +1415,7 @@ public class MemoryCardManager : MonoBehaviour
 
         if (bandImage != null)
         {
-            bandImage.color = new Color32(103, 50, 37, 255);
+            bandImage.color = IndigiTrailUITheme.PanelSoft;
             bandImage.raycastTarget = false;
         }
     }
@@ -801,6 +1473,13 @@ public class MemoryCardManager : MonoBehaviour
         }
     }
 
+    private static void SetLegacyBorderVisible(RectTransform parent, string objectName, bool visible)
+    {
+        Transform existing = parent != null ? parent.Find(objectName) : null;
+        if (existing != null)
+            existing.gameObject.SetActive(visible);
+    }
+
     private void StyleText(string objectName, float fontSize, Color color, FontStyles style)
     {
         Transform target = FindNamedChild(memoryCardPanel.transform, objectName);
@@ -811,8 +1490,9 @@ public class MemoryCardManager : MonoBehaviour
         if (text == null)
             return;
 
+        bool heading = objectName == "Title";
+        IndigiTrailUITheme.StyleText(text, fontSize, heading);
         text.color = color;
-        text.fontSize = fontSize;
         text.fontStyle = style;
         text.alignment = TextAlignmentOptions.Center;
         text.enableAutoSizing = false;

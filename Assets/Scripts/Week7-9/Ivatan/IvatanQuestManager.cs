@@ -362,7 +362,7 @@ public class IvatanQuestManager : MonoBehaviour,
 
             case IvatanState.Completed:
                 ObjectiveManager.Instance.SetObjective(
-                    "Week 7-9 Ivatan Journey Completed");
+                    "Use the Travel Platform to continue");
                 break;
         }
     }
@@ -458,9 +458,22 @@ public class IvatanQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)
@@ -482,16 +495,31 @@ public class IvatanQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = true;
-            starterAssetsInputs.cursorLocked = true;
+            // The input component stays enabled across dialogue/panel pauses. If an older
+            // scene/prefab left it disabled, recover it here once and immediately restore
+            // the exact persistent lock used by Left Shift.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
             starterAssetsInputs.cursorInputForLook = true;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
+            starterAssetsInputs.SetMouseLookLock(true);
+            starterAssetsInputs.cursorLocked = true;
         }
 
         if (playerInteractor != null)
             playerInteractor.EnableInteraction();
 
-        Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
     }
 
     private void DisableGameplay()
@@ -503,9 +531,22 @@ public class IvatanQuestManager : MonoBehaviour,
 
         if (starterAssetsInputs != null)
         {
-            starterAssetsInputs.enabled = false;
+            // Keep StarterAssetsInputs ENABLED. Disabling it runs OnDisable/OnEnable,
+            // which clears the private Shift mouse-look lock and was the source of the
+            // cross-scene cursor failures.
+            if (!starterAssetsInputs.enabled)
+                starterAssetsInputs.enabled = true;
+
+            starterAssetsInputs.MoveInput(Vector2.zero);
+            starterAssetsInputs.LookInput(Vector2.zero);
+            starterAssetsInputs.JumpInput(false);
+            starterAssetsInputs.SprintInput(false);
+
+            starterAssetsInputs.ReleaseMouseLookLock();
             starterAssetsInputs.cursorLocked = false;
             starterAssetsInputs.cursorInputForLook = false;
+            starterAssetsInputs.requireRightMouseButtonForLook = true;
+            starterAssetsInputs.allowShiftMouseLookLock = true;
         }
 
         if (playerInteractor != null)

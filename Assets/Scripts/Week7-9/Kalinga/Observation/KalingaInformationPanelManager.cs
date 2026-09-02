@@ -41,9 +41,10 @@ public class KalingaInformationPanelManager : MonoBehaviour
         if (informationPanel != null)
             informationPanel.SetActive(false);
 
-        // Player remains paused until the camera returns.
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        // Panel ownership has ended. Restore the same persistent gameplay lock used
+        // by Left Shift instead of explicitly freeing the hardware cursor.
+        IndigiTrailCursorCoordinator.RestoreGameplayCursorNow();
+        IndigiTrailCursorCoordinator.RequestGameplayLock();
     }
 
     private void ShowPanel()
@@ -57,6 +58,7 @@ public class KalingaInformationPanelManager : MonoBehaviour
         }
 
         informationPanel.SetActive(true);
+        IndigiTrailCursorCoordinator.SuspendGameplayCursorNow();
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;

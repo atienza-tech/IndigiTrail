@@ -212,9 +212,9 @@ public class QuestInteractable : MonoBehaviour, IInteractable,
 
         Week3Manager.Instance.PauseGameplay();
 
-        // Hide and lock the cursor during the cinematic.
+        // Hide the cursor during the cinematic without OS-locking it to screen centre.
         Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.None;
 
         if (ObservationManager.Instance == null)
         {
@@ -271,9 +271,9 @@ public class QuestInteractable : MonoBehaviour, IInteractable,
     /// </summary>
     private void OnInformationBoardClosed()
     {
-        // Hide the cursor during the return transition.
+        // Hide the cursor during the return transition without centring it.
         Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.None;
 
         if (ObservationManager.Instance == null)
         {
