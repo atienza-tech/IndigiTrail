@@ -774,7 +774,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 258156139}
-  - component: {fileID: 258156138}
   m_Layer: 0
   m_Name: OrientationManager
   m_TagString: Untagged
@@ -782,18 +781,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &258156138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 258156137}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a195c4cf1d1eb2c44a3bb250567a86df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrientationManager
 --- !u!4 &258156139
 Transform:
   m_ObjectHideFlags: 0
@@ -7366,7 +7353,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1759466795}
-  - component: {fileID: 1759466794}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -7374,31 +7360,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1759466794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1759466793}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc9d99661e671c04b9ef1fde523e8453, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentPage: 0
-  imageReponseOk: {fileID: 21300000, guid: 59e1f38d0e52d984589efec2d5418d6e, type: 3}
-  imageReponseKo1: {fileID: 21300000, guid: b913a41882ddd4c4f987a002cb8dc54b, type: 3}
-  imageReponseKo2: {fileID: 21300000, guid: fdc483fbdede46f4c876421bb75bbd2f, type: 3}
-  quizzInfos: {fileID: 11400000, guid: 2e770d692c52a86408a6faac4850c10c, type: 2}
-  page: {fileID: 0}
-  result: {fileID: 0}
-  etat: 0
-  nbBonneReponse: 0
-  nbQuestions: 4
-  sourceAudio: {fileID: 0}
-  canvasGao: {fileID: 0}
-  warningPanel: {fileID: 0}
 --- !u!4 &1759466795
 Transform:
   m_ObjectHideFlags: 0

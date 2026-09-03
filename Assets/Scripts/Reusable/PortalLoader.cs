@@ -64,9 +64,6 @@ public sealed class PortalLoader : MonoBehaviour
 
         CentralSaveSystem.SaveBeforeSceneChange(sceneToLoad);
 
-        SceneManager.LoadScene(
-            sceneToLoad,
-            LoadSceneMode.Single
-        );
+        IndigiTrailSceneTransition.LoadScene(sceneToLoad);
     }
 }
