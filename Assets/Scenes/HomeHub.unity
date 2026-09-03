@@ -8123,7 +8123,7 @@ MonoBehaviour:
   canvasReferenceHeight: 900
   minimumAspect: 1.25
   maximumAspect: 2.4
-  cameraPanDuration: 2.4
+  cameraPanDuration: 5
   cameraPanCurve:
     serializedVersion: 2
     m_Curve:
@@ -8136,6 +8136,15 @@ MonoBehaviour:
       weightedMode: 0
       inWeight: 0
       outWeight: 0
+    - serializedVersion: 3
+      time: 0.5019142
+      value: 0.50287133
+      inSlope: 2.9679961
+      outSlope: 2.9679961
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.25286037
+      outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
       value: 1
