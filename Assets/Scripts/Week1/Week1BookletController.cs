@@ -164,7 +164,7 @@ public class Week1BookletController : MonoBehaviour,
 
         CentralSaveSystem.RequestAutosave("week1-completed");
         CentralSaveSystem.SaveBeforeSceneChange("HomeHub");
-        SceneManager.LoadScene("HomeHub");
+        IndigiTrailSceneTransition.LoadScene("HomeHub");
     }
 
     public string CaptureSaveState()

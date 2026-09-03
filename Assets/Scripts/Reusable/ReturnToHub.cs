@@ -6,6 +6,6 @@ public class ReturnToHub : MonoBehaviour
     public void ReturnHome()
     {
         CentralSaveSystem.SaveBeforeSceneChange("HomeHub");
-        SceneManager.LoadScene("HomeHub");
+        IndigiTrailSceneTransition.LoadScene("HomeHub");
     }
 }

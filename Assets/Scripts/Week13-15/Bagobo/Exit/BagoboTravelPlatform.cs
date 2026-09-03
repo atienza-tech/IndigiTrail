@@ -41,7 +41,7 @@ public class BagoboTravelPlatform : MonoBehaviour, IInteractable
             BagoboQuestManager.Instance.PauseGameplay();
 
         CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
-        SceneManager.LoadScene(destinationScene);
+        IndigiTrailSceneTransition.LoadScene(destinationScene);
     }
 
     public void Unlock()

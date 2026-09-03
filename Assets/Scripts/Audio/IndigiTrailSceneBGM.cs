@@ -5,16 +5,8 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Automatic scene BGM for IndigiTrail.
-///
-/// - Creates itself at runtime; no scene setup required.
-/// - Selects a culturally-inspired ORIGINAL theme from the active scene name
-///   and/or the quest-manager component present in that scene.
-/// - Uses a quiet 2D mix intended to sit under dialogue and gameplay.
-/// - Smoothly crossfades between scenes.
-/// - Any unknown scene still receives the General Exploration track.
-///
-/// Cultural tracks are original game music and are not presented as authentic,
-/// archival, ceremonial, or reconstructed traditional performances.
+/// Also exposes a temporary HomeHub menu-orbit theme that can be restored to
+/// the scene's normal BGM after the main-menu camera pan.
 /// </summary>
 [DefaultExecutionOrder(-32000)]
 public sealed class IndigiTrailSceneBGM : MonoBehaviour
@@ -33,112 +25,208 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
+        EnsureInstance();
+    }
+
+    public static void PlayMenuOrbitTheme()
+    {
+        EnsureInstance();
+
+        if (instance == null)
+            return;
+
+        instance.PlayResourcePath(
+            "IndigiTrail/BGM/IndigiTrail_MainTheme",
+            immediate: false);
+    }
+
+    public static void RestoreActiveSceneTheme()
+    {
+        EnsureInstance();
+
+        if (instance == null)
+            return;
+
+        instance.PlayForScene(
+            SceneManager.GetActiveScene(),
+            immediate: false);
+    }
+
+    private static void EnsureInstance()
+    {
         if (instance != null)
             return;
 
-        GameObject go = new GameObject("__IndigiTrailSceneBGM");
+        GameObject go =
+            new GameObject(
+                "__IndigiTrailSceneBGM");
+
         DontDestroyOnLoad(go);
-        instance = go.AddComponent<IndigiTrailSceneBGM>();
+
+        instance =
+            go.AddComponent<IndigiTrailSceneBGM>();
     }
 
     private void Awake()
     {
-        if (instance != null && instance != this)
+        if (instance != null &&
+            instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
         instance = this;
-        DontDestroyOnLoad(gameObject);
 
-        sourceA = CreateSource("BGM_A");
-        sourceB = CreateSource("BGM_B");
+        DontDestroyOnLoad(
+            gameObject);
 
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        if (sourceA == null)
+            sourceA = CreateSource("BGM_A");
+
+        if (sourceB == null)
+            sourceB = CreateSource("BGM_B");
+
+        SceneManager.sceneLoaded +=
+            OnSceneLoaded;
     }
 
     private void Start()
     {
-        PlayForScene(SceneManager.GetActiveScene(), immediate: true);
+        PlayForScene(
+            SceneManager.GetActiveScene(),
+            immediate: true);
     }
 
     private void OnDestroy()
     {
         if (instance == this)
-            SceneManager.sceneLoaded -= OnSceneLoaded;
+        {
+            SceneManager.sceneLoaded -=
+                OnSceneLoaded;
+
+            instance = null;
+        }
     }
 
-    private AudioSource CreateSource(string sourceName)
+    private AudioSource CreateSource(
+        string sourceName)
     {
-        GameObject child = new GameObject(sourceName);
-        child.transform.SetParent(transform, false);
+        GameObject child =
+            new GameObject(sourceName);
 
-        AudioSource source = child.AddComponent<AudioSource>();
+        child.transform.SetParent(
+            transform,
+            false);
+
+        AudioSource source =
+            child.AddComponent<AudioSource>();
+
         source.playOnAwake = false;
         source.loop = true;
         source.spatialBlend = 0f;
         source.dopplerLevel = 0f;
         source.priority = 32;
         source.volume = 0f;
-
-        // Keep BGM playing while gameplay is paused unless the project explicitly
-        // pauses the whole AudioListener.
         source.ignoreListenerPause = true;
 
         return source;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(
+        Scene scene,
+        LoadSceneMode mode)
     {
-        PlayForScene(scene, immediate: false);
+        PlayForScene(
+            scene,
+            immediate: false);
     }
 
-    private void PlayForScene(Scene scene, bool immediate)
+    private void PlayForScene(
+        Scene scene,
+        bool immediate)
     {
-        string path = ResolveResourcePath(scene);
+        PlayResourcePath(
+            ResolveResourcePath(scene),
+            immediate);
+    }
 
-        if (string.IsNullOrEmpty(path) || path == currentResourcePath)
+    private void PlayResourcePath(
+        string path,
+        bool immediate)
+    {
+        if (string.IsNullOrEmpty(path) ||
+            path == currentResourcePath)
+        {
             return;
+        }
 
-        AudioClip clip = Resources.Load<AudioClip>(path);
+        AudioClip clip =
+            Resources.Load<AudioClip>(
+                path);
 
         if (clip == null)
         {
             Debug.LogWarning(
-                "[IndigiTrail BGM] Could not load music at Resources/" +
-                path + ". Falling back to General Exploration.");
+                "[IndigiTrail BGM] Could not load Resources/" +
+                path +
+                ". Falling back to General Exploration.");
 
-            path = "IndigiTrail/BGM/IndigiTrail_GeneralExploration";
-            clip = Resources.Load<AudioClip>(path);
+            path =
+                "IndigiTrail/BGM/IndigiTrail_GeneralExploration";
+
+            clip =
+                Resources.Load<AudioClip>(
+                    path);
         }
 
         if (clip == null)
             return;
 
-        currentResourcePath = path;
+        currentResourcePath =
+            path;
 
         if (fadeRoutine != null)
-            StopCoroutine(fadeRoutine);
+        {
+            StopCoroutine(
+                fadeRoutine);
+        }
 
-        AudioSource incoming = useA ? sourceA : sourceB;
-        AudioSource outgoing = useA ? sourceB : sourceA;
+        AudioSource incoming =
+            useA ? sourceA : sourceB;
+
+        AudioSource outgoing =
+            useA ? sourceB : sourceA;
+
         useA = !useA;
 
         incoming.clip = clip;
         incoming.time = 0f;
-        incoming.volume = immediate ? TargetVolume : 0f;
+        incoming.volume =
+            immediate ? TargetVolume : 0f;
+
         incoming.Play();
 
-        if (immediate || !outgoing.isPlaying)
+        if (immediate ||
+            outgoing == null ||
+            !outgoing.isPlaying)
         {
-            outgoing.Stop();
-            outgoing.clip = null;
+            if (outgoing != null)
+            {
+                outgoing.Stop();
+                outgoing.clip = null;
+                outgoing.volume = 0f;
+            }
+
             return;
         }
 
-        fadeRoutine = StartCoroutine(
-            Crossfade(outgoing, incoming, CrossfadeSeconds));
+        fadeRoutine =
+            StartCoroutine(
+                Crossfade(
+                    outgoing,
+                    incoming,
+                    CrossfadeSeconds));
     }
 
     private IEnumerator Crossfade(
@@ -146,17 +234,31 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
         AudioSource incoming,
         float duration)
     {
-        float startOut = outgoing.volume;
+        float startOut =
+            outgoing.volume;
+
         float elapsed = 0f;
 
         while (elapsed < duration)
         {
-            elapsed += Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(elapsed / duration);
+            elapsed +=
+                Time.unscaledDeltaTime;
 
-            // Equal-ish power curve, but restrained for background use.
-            outgoing.volume = Mathf.Lerp(startOut, 0f, t);
-            incoming.volume = Mathf.Lerp(0f, TargetVolume, t);
+            float t =
+                Mathf.Clamp01(
+                    elapsed / duration);
+
+            outgoing.volume =
+                Mathf.Lerp(
+                    startOut,
+                    0f,
+                    t);
+
+            incoming.volume =
+                Mathf.Lerp(
+                    0f,
+                    TargetVolume,
+                    t);
 
             yield return null;
         }
@@ -165,31 +267,65 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
         outgoing.Stop();
         outgoing.clip = null;
 
-        incoming.volume = TargetVolume;
+        incoming.volume =
+            TargetVolume;
+
         fadeRoutine = null;
     }
 
-    private string ResolveResourcePath(Scene scene)
+    private string ResolveResourcePath(
+        Scene scene)
     {
-        string hints = BuildSceneHints(scene);
+        string hints =
+            BuildSceneHints(scene);
 
-        // Specific cultures first.
-        if (ContainsAny(hints, "kalinga", "kalingaquestmanager"))
-            return "IndigiTrail/BGM/IndigiTrail_Kalinga_GongInspired";
+        if (ContainsAny(
+            hints,
+            "kalinga",
+            "kalingaquestmanager"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Kalinga_GongInspired";
+        }
 
-        if (ContainsAny(hints, "ivatan", "ivatanquestmanager"))
-            return "IndigiTrail/BGM/IndigiTrail_Ivatan_CoastalInspired";
+        if (ContainsAny(
+            hints,
+            "ivatan",
+            "ivatanquestmanager"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Ivatan_CoastalInspired";
+        }
 
-        if (ContainsAny(hints, "tagbanua", "tagbanuaquestmanager"))
-            return "IndigiTrail/BGM/IndigiTrail_Tagbanua_ForestCoastInspired";
+        if (ContainsAny(
+            hints,
+            "tagbanua",
+            "tagbanuaquestmanager"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Tagbanua_ForestCoastInspired";
+        }
 
-        if (ContainsAny(hints, "tboli", "t'boli", "t-boli", "tboliquestmanager"))
-            return "IndigiTrail/BGM/IndigiTrail_Tboli_PluckedInspired";
+        if (ContainsAny(
+            hints,
+            "tboli",
+            "t'boli",
+            "t-boli",
+            "tboliquestmanager"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Tboli_PluckedInspired";
+        }
 
-        if (ContainsAny(hints, "bagobo", "bagoboquestmanager"))
-            return "IndigiTrail/BGM/IndigiTrail_Bagobo_GongPluckInspired";
+        if (ContainsAny(
+            hints,
+            "bagobo",
+            "bagoboquestmanager"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Bagobo_GongPluckInspired";
+        }
 
-        // Early learning/exploration scenes.
         if (ContainsAny(
             hints,
             "week2",
@@ -197,7 +333,8 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
             "week2manager",
             "memorycard"))
         {
-            return "IndigiTrail/BGM/IndigiTrail_Week2_Discovery";
+            return
+                "IndigiTrail/BGM/IndigiTrail_Week2_Discovery";
         }
 
         if (ContainsAny(
@@ -208,10 +345,10 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
             "week 4",
             "week3manager"))
         {
-            return "IndigiTrail/BGM/IndigiTrail_Week3_HighlandJourney";
+            return
+                "IndigiTrail/BGM/IndigiTrail_Week3_HighlandJourney";
         }
 
-        // Menus / credits use the main IndigiTrail motif.
         if (ContainsAny(
             hints,
             "mainmenu",
@@ -223,26 +360,38 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
             "ending",
             "end scene"))
         {
-            return "IndigiTrail/BGM/IndigiTrail_MainTheme";
+            return
+                "IndigiTrail/BGM/IndigiTrail_MainTheme";
         }
 
-        // Important: this makes sure EVERY other scene still gets BGM.
-        return "IndigiTrail/BGM/IndigiTrail_GeneralExploration";
+        // HomeHub and other normal exploration scenes keep the default exploration BGM.
+        return
+            "IndigiTrail/BGM/IndigiTrail_GeneralExploration";
     }
 
-    private static string BuildSceneHints(Scene scene)
+    private static string BuildSceneHints(
+        Scene scene)
     {
-        StringBuilder sb = new StringBuilder();
-        sb.Append(scene.name.ToLowerInvariant());
+        StringBuilder sb =
+            new StringBuilder();
 
-        if (!scene.IsValid() || !scene.isLoaded)
+        sb.Append(
+            scene.name.ToLowerInvariant());
+
+        if (!scene.IsValid() ||
+            !scene.isLoaded)
+        {
             return sb.ToString();
+        }
 
-        GameObject[] roots = scene.GetRootGameObjects();
+        GameObject[] roots =
+            scene.GetRootGameObjects();
 
         for (int i = 0; i < roots.Length; i++)
         {
-            GameObject root = roots[i];
+            GameObject root =
+                roots[i];
+
             if (root == null)
                 continue;
 
@@ -251,9 +400,9 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
 
             for (int b = 0; b < behaviours.Length; b++)
             {
-                MonoBehaviour behaviour = behaviours[b];
+                MonoBehaviour behaviour =
+                    behaviours[b];
 
-                // Missing-script components appear as null.
                 if (behaviour == null)
                     continue;
 
@@ -266,7 +415,9 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
         return sb.ToString();
     }
 
-    private static bool ContainsAny(string text, params string[] values)
+    private static bool ContainsAny(
+        string text,
+        params string[] values)
     {
         for (int i = 0; i < values.Length; i++)
         {

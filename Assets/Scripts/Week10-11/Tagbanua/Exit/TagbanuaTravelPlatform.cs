@@ -41,7 +41,7 @@ public class TagbanuaTravelPlatform : MonoBehaviour, IInteractable
             TagbanuaQuestManager.Instance.PauseGameplay();
 
         CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
-        SceneManager.LoadScene(destinationScene);
+        IndigiTrailSceneTransition.LoadScene(destinationScene);
     }
 
     public void Unlock()

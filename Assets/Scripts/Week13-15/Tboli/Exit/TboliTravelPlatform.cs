@@ -41,7 +41,7 @@ public class TboliTravelPlatform : MonoBehaviour, IInteractable
             TboliQuestManager.Instance.PauseGameplay();
 
         CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
-        SceneManager.LoadScene(destinationScene);
+        IndigiTrailSceneTransition.LoadScene(destinationScene);
     }
 
     public void Unlock()

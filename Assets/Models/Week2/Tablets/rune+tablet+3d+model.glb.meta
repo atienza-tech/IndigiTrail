@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 398856bc694e1e1469298fade1378bc6
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_0cafc27a-d927-4b06-94c8-f24e96f37d1b
+    second: {fileID: 2100000, guid: 87077c74cb7385744bdec512088c8b8d, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: rune_tablet_3d_model_basecolor
+    second: {fileID: 2800000, guid: 86e015bfadd521e4c826e32d03d91509, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

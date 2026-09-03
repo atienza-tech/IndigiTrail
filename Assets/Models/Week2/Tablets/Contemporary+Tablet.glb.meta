@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: c309ac926a168c04faab580b26cd4a3f
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_mat_7ba3bb3a-c6aa-4b44-8bc8-320d6fe023a8
+    second: {fileID: 2100000, guid: 5f3f8c4bb749cee4eabfbc84d0b1d30a, type: 2}
+  - first:
+      type: UnityEngine:Texture
+      assembly: UnityEngine.CoreModule
+      name: Contemporary_Tablet_basecolor
+    second: {fileID: 2800000, guid: 4f3f6812871802243994aa66acb86b9a, type: 3}
   serializedVersion: 2
   userData: 
   assetBundleName: 

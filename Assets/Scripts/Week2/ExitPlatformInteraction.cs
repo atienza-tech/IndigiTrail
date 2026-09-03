@@ -56,7 +56,7 @@ public class ExitPlatformInteraction : MonoBehaviour, IInteractable
             Week2Manager.Instance.PauseGameplay();
 
         CentralSaveSystem.SaveBeforeSceneChange(homeHubSceneName);
-        SceneManager.LoadScene(homeHubSceneName);
+        IndigiTrailSceneTransition.LoadScene(homeHubSceneName);
     }
 
     public void Unlock()

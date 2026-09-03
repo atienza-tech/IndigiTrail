@@ -42,7 +42,7 @@ public class KalingaTravelPlatform : MonoBehaviour, IInteractable
             KalingaQuestManager.Instance.PauseGameplay();
 
         CentralSaveSystem.SaveBeforeSceneChange(destinationScene);
-        SceneManager.LoadScene(destinationScene);
+        IndigiTrailSceneTransition.LoadScene(destinationScene);
     }
 
     public void Unlock()
