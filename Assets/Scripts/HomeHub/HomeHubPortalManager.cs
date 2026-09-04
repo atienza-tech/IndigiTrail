@@ -22,6 +22,11 @@ public sealed class HomeHubPortalManager : MonoBehaviour
         public string status;
     }
 
+    // The HomeHub scene creates a new manager whenever the player returns.
+    // This cache survives scene changes within the current Unity/WebGL session.
+    private static string cachedPortalAccessJson;
+    private static string cachedAccountId;
+
     [Header("Managed Portals")]
     [SerializeField] private HomeHubPortal[] portals;
 
@@ -43,14 +48,28 @@ public sealed class HomeHubPortalManager : MonoBehaviour
 
     public bool HasReceivedPortalData { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(
+        RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRuntimeCache()
+    {
+        // Reset only when a new Unity player session begins. This method is not
+        // called for ordinary scene changes, so the cache remains available
+        // while travelling from a week scene back to the HomeHub.
+        cachedPortalAccessJson = null;
+        cachedAccountId = null;
+    }
+
     private void Awake()
     {
         FindPortalsIfNeeded();
 
+        // Returning to the HomeHub should immediately restore the last portal
+        // access sent by the website instead of reverting everything to locked.
+        if (TryApplyCachedPortalAccess())
+            return;
+
         if (lockUntilDataArrives)
-        {
             SetAllPortals(false);
-        }
     }
 
     /// <summary>
@@ -59,20 +78,63 @@ public sealed class HomeHubPortalManager : MonoBehaviour
     /// </summary>
     public void ReceivePortalAccessJson(string json)
     {
+        ApplyPortalAccessJson(json, rememberForSceneChanges: true);
+    }
+
+    private bool TryApplyCachedPortalAccess()
+    {
+        if (string.IsNullOrWhiteSpace(cachedPortalAccessJson))
+            return false;
+
+        string activeAccountId = CentralSaveSystem.CurrentAccountId;
+
+        // Never show access cached for a different authenticated account.
+        if (!string.IsNullOrWhiteSpace(activeAccountId) &&
+            !string.IsNullOrWhiteSpace(cachedAccountId) &&
+            !string.Equals(
+                activeAccountId,
+                cachedAccountId,
+                StringComparison.Ordinal))
+        {
+            Debug.LogWarning(
+                "[HomeHub] Cached portal access belongs to another account. " +
+                "Waiting for fresh website data."
+            );
+            return false;
+        }
+
+        bool applied = ApplyPortalAccessJson(
+            cachedPortalAccessJson,
+            rememberForSceneChanges: false
+        );
+
+        if (applied)
+            Debug.Log("[HomeHub] Restored cached portal access.");
+
+        return applied;
+    }
+
+    private bool ApplyPortalAccessJson(
+        string json,
+        bool rememberForSceneChanges)
+    {
         FindPortalsIfNeeded();
 
         if (string.IsNullOrWhiteSpace(json))
         {
             Debug.LogWarning(
-                "[HomeHub] Portal access JSON was empty. Portals remain locked."
+                "[HomeHub] Portal access JSON was empty. " +
+                "Keeping the current portal state."
             );
 
-            if (lockUntilDataArrives)
+            if (!HasReceivedPortalData &&
+                string.IsNullOrWhiteSpace(cachedPortalAccessJson) &&
+                lockUntilDataArrives)
             {
                 SetAllPortals(false);
             }
 
-            return;
+            return false;
         }
 
         PortalAccessPayload payload;
@@ -84,9 +146,10 @@ public sealed class HomeHubPortalManager : MonoBehaviour
         catch (Exception exception)
         {
             Debug.LogError(
-                $"[HomeHub] Could not read portal access JSON: {exception.Message}"
+                $"[HomeHub] Could not read portal access JSON: " +
+                exception.Message
             );
-            return;
+            return false;
         }
 
         if (payload?.portals == null)
@@ -94,29 +157,35 @@ public sealed class HomeHubPortalManager : MonoBehaviour
             Debug.LogWarning(
                 "[HomeHub] Portal access JSON did not contain a portals list."
             );
-            return;
+            return false;
         }
 
-        string authenticatedAccountId =
-            FirstNonEmpty(
-                payload.accountId,
-                payload.userId,
-                payload.studentId,
-                payload.uid);
+        string authenticatedAccountId = FirstNonEmpty(
+            payload.accountId,
+            payload.userId,
+            payload.studentId,
+            payload.uid
+        );
 
         if (!string.IsNullOrWhiteSpace(authenticatedAccountId))
         {
+            authenticatedAccountId = authenticatedAccountId.Trim();
             CentralSaveSystem.SupplyAuthenticatedAccount(
-                authenticatedAccountId);
+                authenticatedAccountId
+            );
         }
 
-        var accessByModuleKey =
-            new Dictionary<string, bool>(StringComparer.Ordinal);
+        var accessByModuleKey = new Dictionary<string, bool>(
+            StringComparer.Ordinal
+        );
 
         foreach (PortalAccessRecord record in payload.portals)
         {
-            if (record == null || string.IsNullOrWhiteSpace(record.moduleKey))
+            if (record == null ||
+                string.IsNullOrWhiteSpace(record.moduleKey))
+            {
                 continue;
+            }
 
             bool isUnlocked = string.Equals(
                 record.status,
@@ -132,20 +201,29 @@ public sealed class HomeHubPortalManager : MonoBehaviour
             if (portal == null)
                 continue;
 
-            bool isUnlocked =
-                accessByModuleKey.TryGetValue(
-                    portal.ModuleKey,
-                    out bool allowed
-                ) && allowed;
+            bool isUnlocked = accessByModuleKey.TryGetValue(
+                portal.ModuleKey,
+                out bool allowed
+            ) && allowed;
 
             portal.SetUnlocked(isUnlocked);
         }
 
         HasReceivedPortalData = true;
 
+        if (rememberForSceneChanges)
+        {
+            cachedPortalAccessJson = json;
+            cachedAccountId = FirstNonEmpty(
+                authenticatedAccountId,
+                CentralSaveSystem.CurrentAccountId
+            );
+        }
+
         Debug.Log(
             $"[HomeHub] Portal access applied to {portals.Length} portals."
         );
+        return true;
     }
 
     [ContextMenu("Apply Editor Test JSON")]
@@ -181,9 +259,7 @@ public sealed class HomeHubPortalManager : MonoBehaviour
         foreach (HomeHubPortal portal in portals)
         {
             if (portal != null)
-            {
                 portal.SetUnlocked(unlocked);
-            }
         }
     }
 
