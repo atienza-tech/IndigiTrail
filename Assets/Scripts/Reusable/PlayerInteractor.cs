@@ -18,6 +18,10 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField, Min(0.25f)] private float interactionRadius = 1.2f;
     [SerializeField] private InteractionPromptUI promptUI;
 
+    [Header("Conversation Facing")]
+    [Tooltip("When enabled, pressing E on a character/NPC automatically makes the player face that character before interaction begins.")]
+    [SerializeField] private bool autoFaceCharacterInteractables = true;
+
     [Header("Discovery Marker")]
     [Tooltip("Maximum distance at which an available interactable can show the small discovery circle.")]
     [SerializeField, Min(1f)] private float discoveryRadius = 18f;
@@ -129,7 +133,14 @@ public class PlayerInteractor : MonoBehaviour
         }
 
         if (Input.GetKeyDown(KeyCode.E) && nearestInteractable != null)
+        {
+            // Character/NPC: face it first, then run the existing interaction.
+            TryFaceCharacterBeforeInteraction(
+                nearestInteractable,
+                nearestInteractableCollider);
+
             nearestInteractable.Interact();
+        }
     }
 
     private void OnEnable()
@@ -354,6 +365,86 @@ public class PlayerInteractor : MonoBehaviour
             return interactable;
 
         return hit.GetComponentInParent<IInteractable>();
+    }
+
+    /// <summary>
+    /// Makes the player face character-like interactables before their normal Interact()
+    /// method runs. Static quest props are ignored.
+    ///
+    /// NPC detection uses SkinnedMeshRenderer rather than scene-specific tags or names,
+    /// so existing humanoid NPCs can work across every week/scene without extra setup.
+    /// </summary>
+    private void TryFaceCharacterBeforeInteraction(
+        IInteractable interactable,
+        Collider interactionCollider)
+    {
+        if (!autoFaceCharacterInteractables || interactable == null)
+            return;
+
+        if (PlayerFaceConversationTarget.Instance == null)
+            return;
+
+        Component interactableComponent = interactable as Component;
+        if (interactableComponent == null)
+            return;
+
+        Transform characterTarget = FindCharacterFacingTarget(
+            interactableComponent,
+            interactionCollider);
+
+        if (characterTarget == null)
+            return;
+
+        PlayerFaceConversationTarget.Instance.FaceTarget(characterTarget);
+    }
+
+    /// <summary>
+    /// Finds a transform that belongs to an animated/skinned character.
+    /// This avoids turning the player toward normal static interactable objects.
+    /// </summary>
+    private static Transform FindCharacterFacingTarget(
+        Component interactableComponent,
+        Collider interactionCollider)
+    {
+        if (interactableComponent == null)
+            return null;
+
+        // Interaction component is somewhere inside the animated character.
+        Animator parentAnimator = interactableComponent.GetComponentInParent<Animator>();
+        if (parentAnimator != null &&
+            parentAnimator.GetComponentInChildren<SkinnedMeshRenderer>(true) != null)
+        {
+            return parentAnimator.transform;
+        }
+
+        // Interaction component is on the NPC root and the animated model is below it.
+        SkinnedMeshRenderer characterRenderer =
+            interactableComponent.GetComponentInChildren<SkinnedMeshRenderer>(true);
+
+        if (characterRenderer != null)
+        {
+            Animator characterAnimator =
+                characterRenderer.GetComponentInParent<Animator>();
+
+            return characterAnimator != null
+                ? characterAnimator.transform
+                : characterRenderer.transform;
+        }
+
+        // Interaction collider itself is inside the animated NPC hierarchy.
+        if (interactionCollider != null)
+        {
+            Animator colliderAnimator =
+                interactionCollider.GetComponentInParent<Animator>();
+
+            if (colliderAnimator != null &&
+                colliderAnimator.GetComponentInChildren<SkinnedMeshRenderer>(true) != null)
+            {
+                return colliderAnimator.transform;
+            }
+        }
+
+        return null;
     }
 
     private void UpdateDiscoveryMarkerVisual()
@@ -911,6 +1002,11 @@ public class PlayerInteractor : MonoBehaviour
 
     public void EnableInteraction()
     {
+        // Week managers normally re-enable interaction after a conversation ends.
+        // Release the forced facing state at the same time.
+        if (PlayerFaceConversationTarget.Instance != null)
+            PlayerFaceConversationTarget.Instance.StopFacingTarget();
+
         InteractionEnabled = true;
         nextDiscoveryScanTime = 0f;
         ScanInteractables();

@@ -142,7 +142,12 @@ namespace StarterAssets
 
         public void OnSprint(InputValue value)
         {
-            SprintInput(value.isPressed);
+            // Toggle sprint only on the key/button press event.
+            // First press = sprint ON, next press = sprint OFF.
+            if (value.isPressed)
+            {
+                SprintInput(!sprint);
+            }
         }
 #endif
 

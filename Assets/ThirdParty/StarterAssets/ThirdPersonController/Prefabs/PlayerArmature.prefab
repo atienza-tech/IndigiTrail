@@ -1166,7 +1166,7 @@ GameObject:
   - component: {fileID: 5885216827943657505}
   - component: {fileID: 135756642000475821}
   - component: {fileID: 4416926081852918493}
-  - component: {fileID: 9015118036983212828}
+  - component: {fileID: -313114722480598471}
   m_Layer: 8
   m_Name: PlayerArmature
   m_TagString: Player
@@ -1433,7 +1433,7 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &9015118036983212828
+--- !u!114 &-313114722480598471
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1442,14 +1442,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4416926081852918481}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b86ec8262a54565b5ebd42d5b0eeda5, type: 3}
+  m_Script: {fileID: 11500000, guid: 109248c54cbd4a444a46856a32a596d9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailFootstepVariationPlayer
-  controller: {fileID: 4416926081852918490}
-  footstepSource: {fileID: 2400115124228402353}
-  baseVolume: 0.34
-  volumeVariation: 0.045
-  pitchVariation: 0.035
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFaceConversationTarget
+  rotationSpeed: 360
 --- !u!1 &4523139366846529165
 GameObject:
   m_ObjectHideFlags: 0
