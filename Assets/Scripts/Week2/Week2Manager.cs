@@ -43,6 +43,9 @@ public class Week2Manager : MonoBehaviour,
     [SerializeField] private Animator playerAnimator;
     [SerializeField] private Week2ConversationStarter conversationStarter;
 
+[Header("Conversation Facing")]
+[SerializeField] private Transform guideNPC;
+
     private bool restoredFromSave;
     private bool tabletQuestAccepted;
 
@@ -78,39 +81,59 @@ public class Week2Manager : MonoBehaviour,
     }
 
     private System.Collections.IEnumerator Start()
+{
+    yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
+
+    if (restoredFromSave)
     {
-        yield return CentralSaveSystem.WaitUntilCurrentSceneReady();
-
-        if (restoredFromSave)
-        {
-            ApplyRestoredPresentation();
-            yield break;
-        }
-
-        // Hintayin munang ma-initialize ang scene bago magsimula ang dialogue.
-        yield return new WaitForSeconds(0.2f);
-        StartIntroduction();
+        ApplyRestoredPresentation();
+        yield break;
     }
 
+    // Fresh Week 2 entry:
+    // Allow the player to walk toward the Guide NPC.
+    if (objectivePanel != null)
+        objectivePanel.SetActive(false);
+
+    ResumeGameplay();
+
+    Debug.Log("Week 2 ready. Waiting for player to approach the Guide NPC.");
+}
     // Called after entering Week 2
-    public void StartIntroduction()
+    // Called when the player reaches the Week 2 Guide trigger
+public void StartIntroduction()
+{
+    Debug.Log("Week 2 Introduction Started");
+
+    if (objectivePanel != null)
+        objectivePanel.SetActive(false);
+
+    PauseGameplay();
+
+    // Make player face the Guide NPC
+    if (guideNPC != null &&
+        PlayerFaceConversationTarget.Instance != null)
     {
-        Debug.Log("Week 2 Gameplay Started");
-
-        if (objectivePanel != null)
-            objectivePanel.SetActive(false);
-
-        PauseGameplay();
-
-        if (conversationStarter != null)
-        {
-            conversationStarter.StartIntroductionDialogue();
-        }
-        else
-        {
-            Debug.LogError("Week2ConversationStarter is not assigned.");
-        }
+        PlayerFaceConversationTarget.Instance.FaceTarget(guideNPC);
     }
+    else
+    {
+        Debug.LogWarning(
+            "Guide NPC or PlayerFaceConversationTarget is missing."
+        );
+    }
+
+    if (conversationStarter != null)
+    {
+        conversationStarter.StartIntroductionDialogue();
+    }
+    else
+    {
+        Debug.LogError(
+            "Week2ConversationStarter is not assigned."
+        );
+    }
+}
 
     public void PauseGameplay()
     {
@@ -285,7 +308,10 @@ public class Week2Manager : MonoBehaviour,
         {
             ObjectiveManager.Instance.SetObjective("Talk to the Guide");
         }
-
+if (PlayerFaceConversationTarget.Instance != null)
+{
+    PlayerFaceConversationTarget.Instance.StopFacingTarget();
+}   
         ResumeGameplay();
     }
 
@@ -569,10 +595,6 @@ if (MemoryCardInteraction.Instance != null)
                     break;
             }
         }
-
-        if (CurrentState == Week2State.Introduction)
-            StartIntroduction();
-        else
             ResumeGameplay();
     }
 }
