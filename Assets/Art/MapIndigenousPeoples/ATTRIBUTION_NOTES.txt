@@ -1,0 +1,7 @@
+Included art references:
+- philippines_map_luzviminda.png: based on the Wikimedia Commons file "Island regions of the Philippines.png".
+- ifugao.png, kalinga.png, ati.png, tboli.png, bagobo.png: representative online reference images staged from web search results during package recreation.
+
+Important:
+These images are included as temporary in-project reference artwork for prototype and educational use.
+For a final/public build, replace them with your own approved/licensed assets if needed.
