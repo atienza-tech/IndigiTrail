@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6449887092502888396}
   - component: {fileID: 2269912367657598184}
   - component: {fileID: 6116449485086562217}
+  - component: {fileID: 5678721898040356652}
   m_Layer: 5
   m_Name: NPCName
   m_TagString: Untagged
@@ -137,6 +138,32 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5678721898040356652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3130382496819253058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Name
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &3900108754347413304
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,6 +175,7 @@ GameObject:
   - component: {fileID: 3900108754347413311}
   - component: {fileID: 3900108754347413310}
   - component: {fileID: 3900108754347413305}
+  - component: {fileID: 4752076013729021534}
   m_Layer: 5
   m_Name: NPCSpeech
   m_TagString: Untagged
@@ -275,6 +303,32 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4752076013729021534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3900108754347413304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Speech
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &3900108755062758285
 GameObject:
   m_ObjectHideFlags: 0
@@ -600,6 +654,7 @@ GameObject:
   - component: {fileID: 3900108755397112062}
   - component: {fileID: 3900108755397112057}
   - component: {fileID: 3900108755397112056}
+  - component: {fileID: 3799463881566609693}
   m_Layer: 5
   m_Name: NPCIcon
   m_TagString: Untagged
@@ -664,3 +719,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3799463881566609693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3900108755397112059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Icon
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
