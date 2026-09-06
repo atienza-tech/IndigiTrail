@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 18055787}
   - component: {fileID: 18055786}
+  - component: {fileID: 18055788}
   m_Layer: 0
   m_Name: Introduction
   m_TagString: Untagged
@@ -188,6 +189,32 @@ Transform:
   - {fileID: 1117170717}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &18055788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18055785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Introduction
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &78904482
 GameObject:
   m_ObjectHideFlags: 0
@@ -5070,6 +5097,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1275685692}
   - component: {fileID: 1275685691}
+  - component: {fileID: 1275685693}
   m_Layer: 0
   m_Name: Completion
   m_TagString: Untagged
@@ -5125,6 +5153,32 @@ Transform:
   - {fileID: 729393495}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1275685693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275685690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Completion
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1302081974
 GameObject:
   m_ObjectHideFlags: 0
@@ -5483,8 +5537,110 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3900108755397112059, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1405516315}
+    - targetCorrespondingSourceObject: {fileID: 3130382496819253058, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1405516314}
+    - targetCorrespondingSourceObject: {fileID: 3900108754347413304, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1405516313}
   m_SourcePrefab: {fileID: 100100000, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+--- !u!1 &1405516310 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3900108754347413304, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+  m_PrefabInstance: {fileID: 1405516309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1405516311 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3130382496819253058, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+  m_PrefabInstance: {fileID: 1405516309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1405516312 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3900108755397112059, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
+  m_PrefabInstance: {fileID: 1405516309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1405516313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405516310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Speech
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
+--- !u!114 &1405516314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405516311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Name
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
+--- !u!114 &1405516315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405516312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Icon
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1421724795
 GameObject:
   m_ObjectHideFlags: 0
