@@ -591,6 +591,7 @@ GameObject:
   m_Component:
   - component: {fileID: 55261655}
   - component: {fileID: 55261654}
+  - component: {fileID: 55261656}
   m_Layer: 0
   m_Name: Dialogue_10_CommunityLeader_Part1
   m_TagString: Untagged
@@ -678,6 +679,7 @@ Transform:
   - {fileID: 1168799583}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 --- !u!1 &59962135
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,11 +719,15 @@ RectTransform:
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &59962137
+=======
+--- !u!114 &55261656
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 59962135}
   m_Enabled: 1
   m_EditorHideFlags: 0
@@ -754,6 +760,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 59962135}
   m_CullTransparentMesh: 1
+=======
+  m_GameObject: {fileID: 55261653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 10 Community Leader Part1
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &63538754
 GameObject:
   m_ObjectHideFlags: 0
@@ -1109,6 +1137,61 @@ MonoBehaviour:
   TMPFont: {fileID: 0}
   Icon: {fileID: 0}
   Audio: {fileID: 0}
+--- !u!1 &105973505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 105973506}
+  - component: {fileID: 105973507}
+  m_Layer: 0
+  m_Name: Farmer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &105973506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105973505}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 29.25, y: 0.451, z: -17.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 579821707}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &105973507
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105973505}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &109496962
 GameObject:
   m_ObjectHideFlags: 0
@@ -1216,7 +1299,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1636009486}
+  - {fileID: 663310309}
   m_Father: {fileID: 1157093869}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &121648054
@@ -1356,7 +1439,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -110, y: -210}
   m_Pivot: {x: 0.5, y: 0.5}
+<<<<<<< HEAD
 --- !u!1 &144388428
+=======
+--- !u!1 &145678017
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1364,6 +1451,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+<<<<<<< HEAD
   - component: {fileID: 144388433}
   - component: {fileID: 144388432}
   - component: {fileID: 144388430}
@@ -1371,17 +1459,29 @@ GameObject:
   - component: {fileID: 144388431}
   m_Layer: 0
   m_Name: LibraryCloseButton
+=======
+  - component: {fileID: 145678018}
+  - component: {fileID: 145678019}
+  m_Layer: 0
+  m_Name: Craftsperson
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+<<<<<<< HEAD
 --- !u!114 &144388429
 MonoBehaviour:
+=======
+--- !u!4 &145678018
+Transform:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 144388428}
   m_Enabled: 1
   m_EditorHideFlags: 0
@@ -1500,10 +1600,24 @@ RectTransform:
   m_Pivot: {x: 1, y: 1}
 --- !u!1 &145917529
 GameObject:
+=======
+  m_GameObject: {fileID: 145678017}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.9804433, z: -0, w: -0.19680165}
+  m_LocalPosition: {x: 37.3, y: 0.37, z: -23.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 579821707}
+  m_LocalEulerAnglesHint: {x: 0, y: 202.7, z: 0}
+--- !u!136 &145678019
+CapsuleCollider:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   serializedVersion: 6
   m_Component:
   - component: {fileID: 145917530}
@@ -1661,6 +1775,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 152266553}
   m_CullTransparentMesh: 1
+=======
+  m_GameObject: {fileID: 145678017}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &159299249
 GameObject:
   m_ObjectHideFlags: 0
@@ -2573,19 +2706,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e3ecf57675b32742953ec4957840e82, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2140667339}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e3ecf57675b32742953ec4957840e82, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2140667338}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3e3ecf57675b32742953ec4957840e82, type: 3}
 --- !u!4 &272458543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3e3ecf57675b32742953ec4957840e82, type: 3}
   m_PrefabInstance: {fileID: 272458542}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
 --- !u!1 &297877393 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 096ded5843be50f4ab427d4451e7c3ca, type: 3}
@@ -2782,6 +2910,8 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &304218432
 GameObject:
   m_ObjectHideFlags: 0
@@ -4185,6 +4315,7 @@ GameObject:
   m_Component:
   - component: {fileID: 494562796}
   - component: {fileID: 494562795}
+  - component: {fileID: 494562797}
   m_Layer: 0
   m_Name: Dialogue_08_CommunityElder_Part2
   m_TagString: Untagged
@@ -4247,7 +4378,37 @@ Transform:
   - {fileID: 1530869382}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 --- !u!1 &495682354
+=======
+--- !u!114 &494562797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494562794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 08 Community Elder Part2
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
+--- !u!1 &502007752
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4255,22 +4416,35 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+<<<<<<< HEAD
   - component: {fileID: 495682355}
   - component: {fileID: 495682357}
   - component: {fileID: 495682356}
   m_Layer: 0
   m_Name: NoticeGlowOuter
+=======
+  - component: {fileID: 502007753}
+  - component: {fileID: 502007754}
+  m_Layer: 0
+  m_Name: Community Leader
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+<<<<<<< HEAD
 --- !u!224 &495682355
 RectTransform:
+=======
+--- !u!4 &502007753
+Transform:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 495682354}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -4286,10 +4460,24 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &495682356
 MonoBehaviour:
+=======
+  m_GameObject: {fileID: 502007752}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.53, y: 0.3, z: 9.21}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 579821707}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &502007754
+CapsuleCollider:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 495682354}
   m_Enabled: 1
   m_EditorHideFlags: 0
@@ -4322,6 +4510,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 495682354}
   m_CullTransparentMesh: 1
+=======
+  m_GameObject: {fileID: 502007752}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!4 &502939541 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4467138112451190354, guid: 8ab5ec456bb7829408e56f5e18efa0d3, type: 3}
@@ -4616,6 +4823,69 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2076018886}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &579821706
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 579821707}
+  - component: {fileID: 579821708}
+  m_Layer: 0
+  m_Name: NPCs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &579821707
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579821706}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 42.84682, y: 1.04082, z: 68.80394}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2071888453}
+  - {fileID: 105973506}
+  - {fileID: 145678018}
+  - {fileID: 917620906}
+  - {fileID: 502007753}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &579821708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579821706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: s
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &584589850
 GameObject:
   m_ObjectHideFlags: 0
@@ -5301,6 +5571,7 @@ GameObject:
   m_Component:
   - component: {fileID: 641619806}
   - component: {fileID: 641619805}
+  - component: {fileID: 641619807}
   m_Layer: 0
   m_Name: Dialogue_09_CommunityElder_Part3
   m_TagString: Untagged
@@ -5363,6 +5634,32 @@ Transform:
   - {fileID: 503295123}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &641619807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641619804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 09 Community Elder Part3
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &643169194
 GameObject:
   m_ObjectHideFlags: 0
@@ -5488,7 +5785,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644921761}
   m_CullTransparentMesh: 1
+<<<<<<< HEAD
 --- !u!1 &651017678
+=======
+--- !u!1 &663310308
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5496,22 +5797,36 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+<<<<<<< HEAD
   - component: {fileID: 651017679}
   - component: {fileID: 651017681}
   - component: {fileID: 651017680}
   m_Layer: 0
   m_Name: NoticeGlowOuter
+=======
+  - component: {fileID: 663310309}
+  - component: {fileID: 663310311}
+  - component: {fileID: 663310310}
+  m_Layer: 0
+  m_Name: Placeholder_DELETE_THIS_CHILD
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+<<<<<<< HEAD
 --- !u!224 &651017679
 RectTransform:
+=======
+--- !u!4 &663310309
+Transform:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 651017678}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -5527,10 +5842,24 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &651017680
 MonoBehaviour:
+=======
+  m_GameObject: {fileID: 663310308}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalScale: {x: 1.2, y: 0.25, z: 1.2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 113314919}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &663310310
+MeshRenderer:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 651017678}
   m_Enabled: 1
   m_EditorHideFlags: 0
@@ -5557,10 +5886,58 @@ MonoBehaviour:
   m_PixelsPerUnitMultiplier: 1
 --- !u!222 &651017681
 CanvasRenderer:
+=======
+  m_GameObject: {fileID: 663310308}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &663310311
+MeshFilter:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 651017678}
   m_CullTransparentMesh: 1
 --- !u!1 &660774615
@@ -5638,6 +6015,10 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 660774615}
   m_CullTransparentMesh: 1
+=======
+  m_GameObject: {fileID: 663310308}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &693235115
 GameObject:
   m_ObjectHideFlags: 0
@@ -5648,6 +6029,7 @@ GameObject:
   m_Component:
   - component: {fileID: 693235117}
   - component: {fileID: 693235116}
+  - component: {fileID: 693235118}
   m_Layer: 0
   m_Name: Dialogue_07_CommunityElder_Part1
   m_TagString: Untagged
@@ -5739,6 +6121,32 @@ Transform:
   - {fileID: 699795531}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &693235118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 693235115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 07 Community Elder Part1
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!4 &694224033 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4467138112451190354, guid: 0c3c7d5045fd62543b18dfa7bdb6c619, type: 3}
@@ -6975,6 +7383,7 @@ GameObject:
   m_Component:
   - component: {fileID: 760667550}
   - component: {fileID: 760667549}
+  - component: {fileID: 760667551}
   m_Layer: 0
   m_Name: Dialogue_03_Farmer_Return_Part1
   m_TagString: Untagged
@@ -7029,6 +7438,32 @@ Transform:
   - {fileID: 834466543}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &760667551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760667548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 03 Farmer Return Part1
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &772610734
 GameObject:
   m_ObjectHideFlags: 0
@@ -7148,7 +7583,7 @@ Terrain:
   m_HeightmapMaximumLOD: 0
   m_ShadowCastingMode: 2
   m_DrawHeightmap: 1
-  m_DrawInstanced: 1
+  m_DrawInstanced: 0
   m_DrawTreesAndFoliage: 1
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
@@ -7191,6 +7626,7 @@ GameObject:
   m_Component:
   - component: {fileID: 799070530}
   - component: {fileID: 799070529}
+  - component: {fileID: 799070531}
   m_Layer: 0
   m_Name: Dialogue_11_CommunityLeader_Part2
   m_TagString: Untagged
@@ -7259,6 +7695,32 @@ Transform:
   - {fileID: 2077966712}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &799070531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799070528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 11 Community Leader Part2
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &802840247
 GameObject:
   m_ObjectHideFlags: 0
@@ -8371,37 +8833,40 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.2114648
-  m_Height: 2.1999998
+  m_Radius: 0.75
+  m_Height: 2.2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!136 &876125917
-CapsuleCollider:
+--- !u!114 &876125917
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 876125913}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.2114648
-  m_Height: 2.1999998
-  m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 05 Craftsperson Request
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1001 &887429105
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8503,6 +8968,61 @@ Transform:
   - {fileID: 1113757645}
   m_Father: {fileID: 1022651251}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &917620905
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 917620906}
+  - component: {fileID: 917620907}
+  m_Layer: 0
+  m_Name: Community Elder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &917620906
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917620905}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 21.56, y: 0.6, z: -25.15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 579821707}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &917620907
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917620905}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &918423299
 GameObject:
   m_ObjectHideFlags: 0
@@ -8593,11 +9113,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 918423299}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &924826708 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7e7f9be112a0c114886a7f31d78d17b7, type: 3}
-  m_PrefabInstance: {fileID: 1826451607}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &927365792
 GameObject:
   m_ObjectHideFlags: 0
@@ -8924,13 +9439,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f02b5a563eb40c43ab286f460899621, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1883735701}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f02b5a563eb40c43ab286f460899621, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1883735700}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6f02b5a563eb40c43ab286f460899621, type: 3}
 --- !u!4 &949905389 stripped
 Transform:
@@ -9274,32 +9783,23 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.3000319
-  m_Height: 2.1999998
+  m_Radius: 0.75
+  m_Height: 2.2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!136 &1022651254
-CapsuleCollider:
+--- !u!114 &1022651254
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1022651250}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
   m_Enabled: 1
+<<<<<<< HEAD
   serializedVersion: 2
   m_Radius: 0.3000319
   m_Height: 2.1999998
@@ -9444,6 +9944,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1025707202}
   m_CullTransparentMesh: 1
+=======
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 02 Farmer Request
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &1034964038
 GameObject:
   m_ObjectHideFlags: 0
@@ -10520,13 +11040,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8645fcf633c81894eb3eb2f64e061e6b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1796324617}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8645fcf633c81894eb3eb2f64e061e6b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1796324616}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8645fcf633c81894eb3eb2f64e061e6b, type: 3}
 --- !u!4 &1113757645 stripped
 Transform:
@@ -10744,7 +11258,7 @@ Transform:
   m_GameObject: {fileID: 1157093868}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 52.047, y: 1.261, z: 55.803}
+  m_LocalPosition: {x: 52.047, y: 1.05, z: 55.803}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12250,37 +12764,40 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.28831524
-  m_Height: 2.1999998
+  m_Radius: 0.75
+  m_Height: 2.2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!136 &1248724777
-CapsuleCollider:
+--- !u!114 &1248724777
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1248724773}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.28831524
-  m_Height: 2.1999998
-  m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 10 Community Leader Part1
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1251701021
 GameObject:
   m_ObjectHideFlags: 0
@@ -12994,19 +13511,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 096ded5843be50f4ab427d4451e7c3ca, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1321437666}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 096ded5843be50f4ab427d4451e7c3ca, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1321437665}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 096ded5843be50f4ab427d4451e7c3ca, type: 3}
 --- !u!4 &1321437664 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 096ded5843be50f4ab427d4451e7c3ca, type: 3}
   m_PrefabInstance: {fileID: 1321437663}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
 --- !u!114 &1321437665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13212,6 +13724,8 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 80
   m_TargetDisplay: 0
+=======
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &1364231757
 GameObject:
   m_ObjectHideFlags: 0
@@ -15707,6 +16221,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 1, z: 0}
+<<<<<<< HEAD
 --- !u!1 &1622818863
 GameObject:
   m_ObjectHideFlags: 0
@@ -15954,6 +16469,8 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.518692, y: 0.9829426, z: 0.51869774}
   m_Center: {x: -0.0060653687, y: 0.008276463, z: 0.02628994}
+=======
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &1648675969
 GameObject:
   m_ObjectHideFlags: 0
@@ -16507,6 +17024,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1679506326}
   - component: {fileID: 1679506325}
+  - component: {fileID: 1679506327}
   m_Layer: 0
   m_Name: Dialogue_04_Farmer_Return_Part2
   m_TagString: Untagged
@@ -16563,6 +17081,32 @@ Transform:
   - {fileID: 1873991696}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1679506327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679506324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 04 Farmer Return Part2
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1694095915
 GameObject:
   m_ObjectHideFlags: 0
@@ -16789,6 +17333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1749376674}
   - component: {fileID: 1749376673}
+  - component: {fileID: 1749376675}
   m_Layer: 0
   m_Name: Dialogue_06_Craftsperson_Return
   m_TagString: Untagged
@@ -16857,6 +17402,7 @@ Transform:
   - {fileID: 304218434}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 --- !u!1 &1753201248
 GameObject:
   m_ObjectHideFlags: 0
@@ -16896,11 +17442,15 @@ RectTransform:
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1753201250
+=======
+--- !u!114 &1749376675
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 1753201248}
   m_Enabled: 1
   m_EditorHideFlags: 0
@@ -16933,6 +17483,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1753201248}
   m_CullTransparentMesh: 1
+=======
+  m_GameObject: {fileID: 1749376672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 06 Craftsperson Return
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &1764180996
 GameObject:
   m_ObjectHideFlags: 0
@@ -16943,6 +17515,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1764180998}
   - component: {fileID: 1764180997}
+  - component: {fileID: 1764180999}
   m_Layer: 0
   m_Name: Dialogue_02_Farmer_Request
   m_TagString: Untagged
@@ -17025,6 +17598,32 @@ Transform:
   - {fileID: 1423770258}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1764180999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764180996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 02 Farmer Request
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1001 &1767014207
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17082,32 +17681,8 @@ PrefabInstance:
       value: 0.0000011920929
       objectReference: {fileID: 0}
     - target: {fileID: 4162272245853242953, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.3616667
-      objectReference: {fileID: 0}
-    - target: {fileID: 4162272245853242953, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
       propertyPath: m_LocalPosition.z
       value: -2.0000005
-      objectReference: {fileID: 0}
-    - target: {fileID: 5293138731952779385, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.0000011920929
-      objectReference: {fileID: 0}
-    - target: {fileID: 5293138731952779385, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.3616664
-      objectReference: {fileID: 0}
-    - target: {fileID: 5293138731952779385, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -2.0000005
-      objectReference: {fileID: 0}
-    - target: {fileID: 5293138731952779385, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5293138731952779385, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17496,55 +18071,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1788588908}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1796324615 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8645fcf633c81894eb3eb2f64e061e6b, type: 3}
-  m_PrefabInstance: {fileID: 1113757644}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1796324616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1796324615}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c1e29d9efae7614a9301fc74d35d6fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCFacePlayer
-  player: {fileID: 1856640121}
-  rotateTarget: {fileID: 1113757645}
-  faceDistance: 4
-  rotationSpeed: 180
-  rotationOffsetY: 0
-  returnToOriginalRotation: 1
---- !u!114 &1796324617
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1796324615}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Farmer
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1001 &1826451607
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17620,19 +18146,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7e7f9be112a0c114886a7f31d78d17b7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826451610}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7e7f9be112a0c114886a7f31d78d17b7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1826451609}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e7f9be112a0c114886a7f31d78d17b7, type: 3}
 --- !u!4 &1826451608 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7e7f9be112a0c114886a7f31d78d17b7, type: 3}
   m_PrefabInstance: {fileID: 1826451607}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
 --- !u!114 &1826451609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17766,6 +18287,8 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1829865071}
   m_CullTransparentMesh: 1
+=======
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &1835156907
 GameObject:
   m_ObjectHideFlags: 0
@@ -17871,42 +18394,40 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.2390234
-  m_Height: 2.1999998
+  m_Radius: 0.75
+  m_Height: 2.2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!136 &1852060398
-CapsuleCollider:
+--- !u!114 &1852060398
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1852060394}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.2390234
-  m_Height: 2.1999998
-  m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
---- !u!4 &1856640121 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6754003481949484907, guid: 61dc85fc4400e6a4ba6452f4ef7604a4, type: 3}
-  m_PrefabInstance: {fileID: 1767014207}
-  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 01 Community Member Introduction
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1873991694
 GameObject:
   m_ObjectHideFlags: 0
@@ -18050,6 +18571,7 @@ MonoBehaviour:
   TMPFont: {fileID: 0}
   Icon: {fileID: 0}
   Audio: {fileID: 0}
+<<<<<<< HEAD
 --- !u!1 &1883091632
 GameObject:
   m_ObjectHideFlags: 0
@@ -18236,6 +18758,8 @@ MonoBehaviour:
   faceCamera: 1
   flipFacingDirection: 0
   automaticallyAddedByIndigiTrail: 1
+=======
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &1900292729
 GameObject:
   m_ObjectHideFlags: 0
@@ -18903,37 +19427,40 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.23839068
-  m_Height: 2.1999998
+  m_Radius: 0.75
+  m_Height: 2.2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!136 &1936265828
-CapsuleCollider:
+--- !u!114 &1936265828
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1936265824}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.23839068
-  m_Height: 2.1999998
-  m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 07 Community Elder Part1
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1940363208
 GameObject:
   m_ObjectHideFlags: 0
@@ -18944,6 +19471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1940363210}
   - component: {fileID: 1940363209}
+  - component: {fileID: 1940363211}
   m_Layer: 0
   m_Name: Dialogue_01_CommunityMember_Introduction
   m_TagString: Untagged
@@ -19030,6 +19558,32 @@ Transform:
   - {fileID: 1034964040}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1940363211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940363208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 01 Community Member Introduction
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1949493740
 GameObject:
   m_ObjectHideFlags: 0
@@ -19177,6 +19731,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1964972876}
   - component: {fileID: 1964972875}
+  - component: {fileID: 1964972877}
   m_Layer: 0
   m_Name: Dialogue_05_Craftsperson_Request
   m_TagString: Untagged
@@ -19249,6 +19804,7 @@ Transform:
   - {fileID: 94471027}
   m_Father: {fileID: 1512247409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 --- !u!1 &1974505908
 GameObject:
   m_ObjectHideFlags: 0
@@ -19287,11 +19843,15 @@ RectTransform:
   m_SizeDelta: {x: 2, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1974505910
+=======
+--- !u!114 &1964972877
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 1974505908}
   m_Enabled: 1
   m_EditorHideFlags: 0
@@ -19324,6 +19884,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1974505908}
   m_CullTransparentMesh: 1
+=======
+  m_GameObject: {fileID: 1964972874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
+  displayName: Dialogue 05 Craftsperson Request
+  useGameObjectNameWhenEmpty: 0
+  fontAsset: {fileID: 0}
+  fontSize: 4
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  autoPlaceAboveModel: 1
+  heightOffset: 0.18
+  worldOffset: {x: 0, y: 0, z: 0}
+  worldScale: 0.1
+  alignment: 514
+  maxVisibleDistance: 0
+  faceCamera: 1
+  flipFacingDirection: 0
+  automaticallyAddedByIndigiTrail: 1
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 --- !u!1 &1993123350
 GameObject:
   m_ObjectHideFlags: 0
@@ -19565,7 +20147,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2002692176}
   m_CullTransparentMesh: 1
+<<<<<<< HEAD
 --- !u!1 &2038039364
+=======
+--- !u!1 &2071888452
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -19573,16 +20159,24 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+<<<<<<< HEAD
   - component: {fileID: 2038039365}
   - component: {fileID: 2038039367}
   - component: {fileID: 2038039366}
   m_Layer: 0
   m_Name: CardSurface
+=======
+  - component: {fileID: 2071888453}
+  - component: {fileID: 2071888454}
+  m_Layer: 0
+  m_Name: Community Member
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+<<<<<<< HEAD
 --- !u!224 &2038039365
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20011,11 +20605,15 @@ MonoBehaviour:
   glowPulseSpeed: 1.8
   glowPulseScale: 1.055
 --- !u!4 &2064726292
+=======
+--- !u!4 &2071888453
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 2064726290}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -20028,10 +20626,24 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &2064726293
 Rigidbody:
+=======
+  m_GameObject: {fileID: 2071888452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 44.303, y: 0.55, z: -30.648}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 579821707}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &2071888454
+CapsuleCollider:
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
   m_GameObject: {fileID: 2064726290}
   serializedVersion: 5
   m_Mass: 1
@@ -20060,6 +20672,9 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2064726290}
+=======
+  m_GameObject: {fileID: 2071888452}
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -20068,11 +20683,21 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
+<<<<<<< HEAD
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
+=======
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+>>>>>>> parent of 829a0cc (Merge pull request #29 from atienza-tech/mememe)
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2074833822
 GameObject:
@@ -21402,55 +22027,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 7446590082972375451, guid: 0c3c7d5045fd62543b18dfa7bdb6c619, type: 3}
---- !u!1 &2140667337 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e3ecf57675b32742953ec4957840e82, type: 3}
-  m_PrefabInstance: {fileID: 272458542}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2140667338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2140667337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c1e29d9efae7614a9301fc74d35d6fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCFacePlayer
-  player: {fileID: 1856640121}
-  rotateTarget: {fileID: 272458543}
-  faceDistance: 4
-  rotationSpeed: 180
-  rotationOffsetY: 0
-  returnToOriginalRotation: 1
---- !u!114 &2140667339
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2140667337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Resident
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -21461,6 +22037,7 @@ SceneRoots:
   - {fileID: 1189145874}
   - {fileID: 265694479}
   - {fileID: 1018874211}
+  - {fileID: 579821707}
   - {fileID: 332057370}
   - {fileID: 1767014207}
   - {fileID: 478209190}
