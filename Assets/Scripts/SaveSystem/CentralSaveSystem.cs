@@ -354,6 +354,14 @@ public sealed class CentralSaveSystem : MonoBehaviour
         if (Instance == null || !Instance.currentSceneReady)
             return;
 
+        // Non-persistent scenes (including Week 1) must never queue
+        // an autosave. Week 1 intentionally restarts from the beginning.
+        if (!Instance.trackedScene.IsValid() ||
+            !ShouldPersistScene(Instance.trackedScene))
+        {
+            return;
+        }
+
         Instance.autosaveRequested = true;
 
         if (Instance.autosaveRoutine == null)
@@ -1145,7 +1153,8 @@ public sealed class CentralSaveSystem : MonoBehaviour
 
         return !string.Equals(scene.name, "HomeHub", StringComparison.Ordinal) &&
                !string.Equals(scene.name, "Bootstrap", StringComparison.Ordinal) &&
-               !string.Equals(scene.name, "Authentication", StringComparison.Ordinal);
+               !string.Equals(scene.name, "Authentication", StringComparison.Ordinal) &&
+               !string.Equals(scene.name, "Week1_Orientation", StringComparison.Ordinal);
     }
 
     private static string GetSceneKey(Scene scene)

@@ -1187,11 +1187,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 7
-  json: '{"Options":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":363.7857,"yPos":113.857193},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[0],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":374.642822,"yPos":263.000061},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[3],"SpeechUID":-1},{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":401.500061,"yPos":419.570984},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"End","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":350,"yPos":22},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome,
-    adventurer. Every journey begins with understanding.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":371.7857,"yPos":169.142929},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Before
-    exploring the histories and cultures of Indigenous Peoples, you must first learn
-    the foundations of Indigenous Studies.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":385.5,"yPos":324.571442},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Follow
-    the learning trail and complete each stage to continue.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":790,"yPos":592},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"End","parentUIDs":[2],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":true,"xPos":350,"yPos":22},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome,
+    adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Villager","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":351,"yPos":213},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Every
+    meaningful journey begins with understanding. Before learning about the Indigenous
+    People themselves, you must first understand what Indigenous Studies is and why
+    it is important.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Villager","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":352,"yPos":402},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Explore
+    each learning area, complete the activities, and prove your understanding through
+    the challenges that await.","parentUIDs":[1],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Villager","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: 
   DefaultSprite: {fileID: 0}
@@ -2126,7 +2128,7 @@ GameObject:
   - component: {fileID: 132446360}
   - component: {fileID: 132446359}
   m_Layer: 0
-  m_Name: ContemporaryTablet
+  m_Name: FifthTablet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2160,9 +2162,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e35609202aae2dc48ad0c46b7f032bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnowledgeTablet
-  tabletTitle: Contemporary Tablet
-  tabletDescription: Indigenous Studies also examines the present-day rights, challenges,
-    and contributions of Indigenous Peoples.
+  tabletTitle: Fifth Tablet
+  tabletDescription: Indigenous Studies encourages learners to observe, listen, compare,
+    and critically understand different Indigenous communities. By studying their
+    histories, knowledge, practices, and experiences, students can develop a more
+    informed and respectful understanding of the diversity of Indigenous Peoples.
 --- !u!65 &132446360
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4456,8 +4460,8 @@ Transform:
   - {fileID: 1240110757}
   - {fileID: 2023705251}
   - {fileID: 1232243955}
-  - {fileID: 132446358}
   - {fileID: 1735110570}
+  - {fileID: 132446358}
   m_Father: {fileID: 1954998448}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &413402152
@@ -5438,6 +5442,8 @@ MonoBehaviour:
   completionPopupHoldDuration: 1.5
   timeLimitSeconds: 60
   warningThresholdSeconds: 10
+  mismatchTimePenaltySeconds: 5
+  correctMatchTimeBonusSeconds: 3
   warningSoundVolume: 0.55
 --- !u!4 &508097155 stripped
 Transform:
@@ -6249,7 +6255,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Villager
+  displayName: Guide
   useGameObjectNameWhenEmpty: 1
   fontAsset: {fileID: 11400000, guid: e603ec104d240cb4bac48dd1dbf91dd9, type: 2}
   fontSize: 5.87
@@ -6643,8 +6649,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: 
-  useGameObjectNameWhenEmpty: 1
+  displayName: Villager
+  useGameObjectNameWhenEmpty: 0
   fontAsset: {fileID: 0}
   fontSize: 4
   textColor: {r: 1, g: 1, b: 1, a: 1}
@@ -7427,11 +7433,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 7
-  json: '{"Options":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":367.2143,"yPos":108.714294},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[0],"SpeechUID":-1},{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":401.5,"yPos":261.285736},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":true,"xPos":350,"yPos":22},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Indigenous
-    Studies is an academic field that examines the histories, cultures, identities,
-    knowledge systems, and lived experiences of Indigenous Peoples.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":370.642853,"yPos":174.285721},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"To
-    understand this discipline, collect the three Knowledge Tablets hidden throughout
-    this area.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay","parentUIDs":[2],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Indigenous
+    Studies is an academic field that explores the histories, cultures, identities,
+    knowledge systems, and lived experiences of Indigenous People.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Five
+    Knowledge Tablets have been scattered throughout this area.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Find
+    each tablet to learn the foundations of Indigenous Studies.","parentUIDs":[1],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: 
   DefaultSprite: {fileID: 0}
@@ -8782,6 +8788,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TabletCollectionManager
   totalTablets: 5
+  tabletSequence:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1001 &817111407
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9905,7 +9917,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: b3a03100839676c4dbba66d5562a1b62, type: 2}
     - target: {fileID: 919132149155446097, guid: 699af13ff3b2ac948a6366cbc5e59d48, type: 3}
       propertyPath: m_Name
-      value: Guide
+      value: Villager
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 699af13ff3b2ac948a6366cbc5e59d48, type: 3}
       propertyPath: m_Controller
@@ -12587,11 +12599,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 7
-  json: '{"Options":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":363.785736,"yPos":113.857193},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[0],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":374.642883,"yPos":263.000061},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[3],"SpeechUID":-1},{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":401.5001,"yPos":419.571045},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"End","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":350,"yPos":22},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Excellent
-    work, Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":372.585724,"yPos":169.142883},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"You
-    have gathered the important knowledge tablets and learned the basic concepts
-    of Indigenous Studies.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":385.500061,"yPos":324.571472},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Now
-    let us strengthen what you have learned through a memory activity.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":780},\"ID\":6,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"End\",\"parentUIDs\":[3],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Excellent
+    work.\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Guide\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"You
+    have now discovered the foundations of Indigenous Studies\u2014what it is, why
+    it is important, what it examines, and how it helps us understand Indigenous
+    Peoples.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Guide\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Remember
+    that this subject is not only about learning facts or observing traditions. It
+    is about understanding the histories, experiences, knowledge, and ways of life
+    of different Indigenous communities with care and respect.\",\"parentUIDs\":[1],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Guide\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":6}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":590},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"The
+    lessons ahead will allow you to see these ideas through the communities you encounter
+    along your journey.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Guide\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: 
   DefaultSprite: {fileID: 0}
@@ -13671,7 +13688,7 @@ GameObject:
   - component: {fileID: 1232243959}
   - component: {fileID: 1232243958}
   m_Layer: 0
-  m_Name: IdentityTablet
+  m_Name: ThirdTablet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13706,9 +13723,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e35609202aae2dc48ad0c46b7f032bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnowledgeTablet
-  tabletTitle: Identity Tablet
-  tabletDescription: It also studies Indigenous identity, self-determination, and
-    the preservation of community heritage across generations.
+  tabletTitle: Third Tablet
+  tabletDescription: Indigenous Studies explores many aspects of community life,
+    including history, language, livelihood, social relationships, beliefs, traditions,
+    material culture, and relationships with the environment. It also examines how
+    Indigenous communities respond to social, political, and cultural changes.
 --- !u!65 &1232243959
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13775,7 +13794,7 @@ GameObject:
   - component: {fileID: 1240110761}
   - component: {fileID: 1240110760}
   m_Layer: 0
-  m_Name: HistoryTablet
+  m_Name: FirstTablet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13810,9 +13829,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e35609202aae2dc48ad0c46b7f032bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnowledgeTablet
-  tabletTitle: History Tablet
-  tabletDescription: Indigenous Studies explores the historical experiences of Indigenous
-    communities and how those experiences shape the present.
+  tabletTitle: First Tablet
+  tabletDescription: Indigenous Studies is a field of study that examines the histories,
+    cultures, identities, knowledge, experiences, and ways of life of Indigenous
+    Peoples. It looks at Indigenous communities not only in the past, but also as
+    living communities whose experiences continue to shape society today.
 --- !u!65 &1240110761
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18514,13 +18535,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 11
-  json: '{"Options":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":240.9858,"yPos":60.25717},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[0],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":97.44287,"yPos":154.200119},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[3],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":7}],"EditorInfo":{"isRoot":false,"xPos":243.500137,"yPos":257.971039},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[5],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":9}],"EditorInfo":{"isRoot":false,"xPos":90.00003,"yPos":362.999756},"ID":8,"ParamActions":[],"TMPFontGUID":null,"Text":"Next","parentUIDs":[7],"SpeechUID":-1},{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":339.6001,"yPos":462.200043},"ID":10,"ParamActions":[],"TMPFontGUID":null,"Text":"End","parentUIDs":[9],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":19.1999989,"yPos":33.19998},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Congratulations,
-    adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":316.985779,"yPos":134.742828},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"You
-    have successfully completed this week''s learning journey.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":5.10004568,"yPos":233.371521},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Through
-    exploration and discovery, you have learned the foundations of Indigenous Studies
-    and the importance of understanding Indigenous Peoples.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":8}],"EditorInfo":{"isRoot":false,"xPos":341.200073,"yPos":330.400024},"ID":7,"ParamActions":[],"TMPFontGUID":null,"Text":"You
-    are now ready to continue your adventure in the next lesson.\"","parentUIDs":[6],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":10}],"EditorInfo":{"isRoot":false,"xPos":94.00009,"yPos":444.000031},"ID":9,"ParamActions":[],"TMPFontGUID":null,"Text":"Proceed
-    to the exit platform to return home","parentUIDs":[8],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":780},"ID":10,"ParamActions":[],"TMPFontGUID":null,"Text":"End","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Excellent
+    work.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"You
+    have discovered why studying Indigenous Peoples is important.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"The
+    lessons you learned from these memory cards will help you complete the final
+    challenge.","parentUIDs":[1],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":10}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Let
+    us see how much you have learned.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: 
   DefaultSprite: {fileID: 0}
@@ -19231,7 +19251,7 @@ GameObject:
   - component: {fileID: 1735110572}
   - component: {fileID: 1735110571}
   m_Layer: 0
-  m_Name: KnowledgeSystemTablet
+  m_Name: FourthTablet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19265,9 +19285,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e35609202aae2dc48ad0c46b7f032bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnowledgeTablet
-  tabletTitle: Knowledge Systems
-  tabletDescription: Indigenous communities possess valuable knowledge developed
-    through generations of experience with nature, society, and culture.
+  tabletTitle: Fourth Tablet
+  tabletDescription: Understanding Indigenous Peoples requires more than identifying
+    traditional clothing, objects, or customs. Learners must also consider their
+    histories, identities, communities, relationships with ancestral territories,
+    and the different experiences that make each Indigenous group distinct.
 --- !u!65 &1735110572
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22234,7 +22256,7 @@ GameObject:
   - component: {fileID: 2023705255}
   - component: {fileID: 2023705254}
   m_Layer: 0
-  m_Name: CultureTablet
+  m_Name: SecondTablet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22269,9 +22291,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e35609202aae2dc48ad0c46b7f032bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnowledgeTablet
-  tabletTitle: Culture Tablet
-  tabletDescription: The field examines languages, beliefs, traditions, arts, customs,
-    and other cultural practices maintained by Indigenous Peoples.
+  tabletTitle: Second Tablet
+  tabletDescription: Studying Indigenous People helps learners understand cultures,
+    histories, and perspectives that are often overlooked or misunderstood. It also
+    encourages respect for cultural differences and a better understanding of the
+    contributions and experiences of Indigenous communities.
 --- !u!65 &2023705255
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -10,8 +10,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Rebuilds only the Week 1 booklet presentation. The existing BookInteraction,
-/// BookManager, page roots, button callbacks, save keys, and completion dialogue
-/// remain in place.
+/// BookManager page roots, button callbacks, save keys, and completion dialogue
+/// remain in place. Each page receives a WebGL-friendly vertical ScrollRect.
 /// </summary>
 public sealed class Week1BookletUIBuilderWindow : EditorWindow
 {
@@ -47,8 +47,9 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
 
         EditorGUILayout.HelpBox(
             "This builder redesigns only the open booklet. It preserves the existing " +
-            "dialogue, objectives, BookInteraction, BookManager, autosave keys, seven " +
-            "page objects, button callbacks, and completion conversation.",
+            "dialogue, objectives, BookInteraction, BookManager, autosave keys, all " +
+            "listed page objects, button callbacks, and completion conversation. " +
+            "Long pages become scrollable and unlock navigation at the bottom.",
             MessageType.Info);
 
         EditorGUILayout.Space(8f);
@@ -72,8 +73,9 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
         EditorGUILayout.LabelField("After building:", EditorStyles.boldLabel);
         EditorGUILayout.LabelField("1. Save the Week1_Orientation scene.");
         EditorGUILayout.LabelField("2. Enter Play Mode and finish the teacher introduction.");
-        EditorGUILayout.LabelField("3. Open the desk booklet and test all seven pages.");
-        EditorGUILayout.LabelField("4. Close it and confirm the existing completion dialogue.");
+        EditorGUILayout.LabelField("3. Test short and long pages with the mouse wheel.");
+        EditorGUILayout.LabelField("4. Confirm Next unlocks only at the bottom of long pages.");
+        EditorGUILayout.LabelField("5. Confirm Finish appears at the end of the last page.");
 
         EditorGUILayout.EndScrollView();
     }
@@ -170,11 +172,16 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
 
         ConfigurePagesRoot(pagesObject);
         for (int i = 0; i < pageRoots.Count; i++)
-            RebuildPage(pageRoots[i], pageContent[i], i);
+            RebuildPage(pageRoots[i], pageContent[i], i, bookManager);
 
         StyleNavigationButton(previousButton, "‹   PREVIOUS", isPrevious: true);
         StyleNavigationButton(nextButton, "NEXT   ›", isPrevious: false);
         StyleCloseButton(closeButton);
+
+        bookManager.ConfigureNavigation(
+            previousButton,
+            nextButton,
+            closeButton);
 
         ChromeReferences chrome = BuildChrome(cover.transform, pageRoots.Count);
 
@@ -190,6 +197,7 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
             bookManager,
             previousButton,
             nextButton,
+            closeButton,
             pageRoots.ToArray(),
             chrome.largePageNumber,
             chrome.pageCounter,
@@ -218,8 +226,10 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
 
         EditorUtility.DisplayDialog(
             "Week 1 Booklet Builder",
-            "The seven-page booklet UI was rebuilt successfully. Dialogue, objectives, " +
-            "save behavior, page callbacks, and the completion conversation were preserved.",
+            $"The {pageRoots.Count}-page scrollable booklet was rebuilt successfully. " +
+            "Next unlocks at the end of each page, and Finish unlocks at the end " +
+            "of the final page. Existing dialogue, objectives, callbacks, and the " +
+            "completion conversation were preserved.",
             "OK");
     }
 
@@ -316,7 +326,8 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
     private static void RebuildPage(
         GameObject pageRoot,
         PageSnapshot snapshot,
-        int pageIndex)
+        int pageIndex,
+        BookManager bookManager)
     {
         RectTransform pageRect = EnsureRectTransform(pageRoot);
         Undo.RecordObject(pageRect, "Configure booklet page");
@@ -359,24 +370,144 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
         separatorRect.anchoredPosition = new Vector2(0f, -92f);
         separatorRect.sizeDelta = new Vector2(0f, 2f);
 
+        GameObject scrollViewObject = CreateUIObject(
+            "Scroll View",
+            pageRoot.transform);
+        RectTransform scrollViewRect = scrollViewObject.GetComponent<RectTransform>();
+        SetStretch(
+            scrollViewRect,
+            new Vector2(0f, 38f),
+            new Vector2(0f, -116f));
+
+        Image scrollInputSurface = GetOrAddComponent<Image>(scrollViewObject);
+        scrollInputSurface.sprite = null;
+        scrollInputSurface.type = Image.Type.Simple;
+        scrollInputSurface.color = new Color(1f, 1f, 1f, 0.001f);
+        scrollInputSurface.raycastTarget = true;
+
+        GameObject viewportObject = CreateUIObject(
+            "Viewport",
+            scrollViewObject.transform);
+        RectTransform viewportRect = viewportObject.GetComponent<RectTransform>();
+        SetStretch(viewportRect, Vector2.zero, new Vector2(-26f, 0f));
+
+        Image viewportImage = GetOrAddComponent<Image>(viewportObject);
+        viewportImage.sprite = null;
+        viewportImage.type = Image.Type.Simple;
+        viewportImage.color = new Color(1f, 1f, 1f, 0.001f);
+        viewportImage.raycastTarget = true;
+        GetOrAddComponent<RectMask2D>(viewportObject);
+
         TMP_Text content = CreateText(
             "Content",
-            pageRoot.transform,
+            viewportObject.transform,
             snapshot.content,
             IndigiTrailUITheme.ContentFont,
             28f,
             Ivory,
             TextAlignmentOptions.TopLeft);
-        SetStretch(content.rectTransform, new Vector2(0f, 0f), new Vector2(0f, -120f));
-        content.enableAutoSizing = true;
-        content.fontSizeMin = 20f;
-        content.fontSizeMax = 28f;
+        content.rectTransform.anchorMin = new Vector2(0f, 1f);
+        content.rectTransform.anchorMax = new Vector2(1f, 1f);
+        content.rectTransform.pivot = new Vector2(0.5f, 1f);
+        content.rectTransform.anchoredPosition = Vector2.zero;
+        content.rectTransform.sizeDelta = Vector2.zero;
+        content.enableAutoSizing = false;
         content.fontStyle = FontStyles.Normal;
         content.lineSpacing = 4f;
         content.paragraphSpacing = 10f;
-        content.margin = new Vector4(2f, 8f, 14f, 2f);
+        content.margin = new Vector4(2f, 8f, 14f, 24f);
         content.enableWordWrapping = true;
         content.overflowMode = TextOverflowModes.Overflow;
+
+        ContentSizeFitter contentFitter =
+            GetOrAddComponent<ContentSizeFitter>(content.gameObject);
+        contentFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        contentFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        GameObject scrollbarObject = CreateUIObject(
+            "Scrollbar Vertical",
+            scrollViewObject.transform);
+        RectTransform scrollbarRect = scrollbarObject.GetComponent<RectTransform>();
+        scrollbarRect.anchorMin = new Vector2(1f, 0f);
+        scrollbarRect.anchorMax = new Vector2(1f, 1f);
+        scrollbarRect.pivot = new Vector2(1f, 0.5f);
+        scrollbarRect.anchoredPosition = Vector2.zero;
+        scrollbarRect.sizeDelta = new Vector2(10f, 0f);
+
+        Image scrollbarTrack = GetOrAddComponent<Image>(scrollbarObject);
+        scrollbarTrack.sprite = null;
+        scrollbarTrack.type = Image.Type.Simple;
+        scrollbarTrack.color = new Color(Muted.r, Muted.g, Muted.b, 0.16f);
+        scrollbarTrack.raycastTarget = true;
+
+        GameObject slidingArea = CreateUIObject(
+            "Sliding Area",
+            scrollbarObject.transform);
+        SetStretch(
+            slidingArea.GetComponent<RectTransform>(),
+            new Vector2(2f, 2f),
+            new Vector2(-2f, -2f));
+
+        GameObject handleObject = CreateUIObject(
+            "Handle",
+            slidingArea.transform);
+        RectTransform handleRect = handleObject.GetComponent<RectTransform>();
+        SetStretch(handleRect, Vector2.zero, Vector2.zero);
+
+        Image handleImage = GetOrAddComponent<Image>(handleObject);
+        handleImage.sprite = null;
+        handleImage.type = Image.Type.Simple;
+        handleImage.color = Gold;
+        handleImage.raycastTarget = true;
+
+        Scrollbar scrollbar = GetOrAddComponent<Scrollbar>(scrollbarObject);
+        scrollbar.handleRect = handleRect;
+        scrollbar.targetGraphic = handleImage;
+        scrollbar.direction = Scrollbar.Direction.BottomToTop;
+        scrollbar.numberOfSteps = 0;
+        scrollbar.value = 1f;
+
+        ScrollRect pageScrollRect = GetOrAddComponent<ScrollRect>(scrollViewObject);
+        pageScrollRect.content = content.rectTransform;
+        pageScrollRect.viewport = viewportRect;
+        pageScrollRect.horizontal = false;
+        pageScrollRect.vertical = true;
+        pageScrollRect.movementType = ScrollRect.MovementType.Clamped;
+        pageScrollRect.inertia = true;
+        pageScrollRect.decelerationRate = 0.135f;
+        pageScrollRect.scrollSensitivity = 45f;
+        pageScrollRect.verticalScrollbar = scrollbar;
+        pageScrollRect.verticalScrollbarVisibility =
+            ScrollRect.ScrollbarVisibility.AutoHide;
+        pageScrollRect.verticalNormalizedPosition = 1f;
+
+        TMP_Text scrollHint = CreateText(
+            "Scroll Hint",
+            pageRoot.transform,
+            "SCROLL TO CONTINUE  ↓",
+            IndigiTrailUITheme.ContentFont,
+            15f,
+            Gold,
+            TextAlignmentOptions.BottomRight);
+        SetFixedRect(
+            scrollHint.rectTransform,
+            new Vector2(1f, 0f),
+            new Vector2(1f, 0f),
+            new Vector2(-8f, 2f),
+            new Vector2(320f, 28f),
+            new Vector2(1f, 0f));
+        scrollHint.characterSpacing = 2f;
+        scrollHint.gameObject.SetActive(false);
+
+        Week1BookletScrollablePage scrollablePage =
+            GetOrAddComponent<Week1BookletScrollablePage>(pageRoot);
+        scrollablePage.Configure(
+            bookManager,
+            pageScrollRect,
+            viewportRect,
+            content.rectTransform,
+            scrollHint);
+        EditorUtility.SetDirty(scrollablePage);
 
         pageRoot.name = $"page{pageIndex + 1}";
         EditorUtility.SetDirty(pageRoot);
@@ -533,8 +664,13 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
         railCaption.characterSpacing = 2.2f;
 
         Image[] markers = new Image[pageCount];
-        const float markerWidth = 18f;
-        const float markerGap = 8f;
+        const float markerAreaWidth = 178f;
+        const float markerGap = 4f;
+        float markerWidth = Mathf.Clamp(
+            (markerAreaWidth - Mathf.Max(0, pageCount - 1) * markerGap) /
+            Mathf.Max(1, pageCount),
+            4f,
+            18f);
         float totalWidth = pageCount * markerWidth + Mathf.Max(0, pageCount - 1) * markerGap;
         float startX = -totalWidth * 0.5f + markerWidth * 0.5f;
 
@@ -556,7 +692,7 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
         TMP_Text footerHint = CreateText(
             "Footer Hint",
             chromeRoot.transform,
-            "REVIEW EACH SECTION BEFORE CLOSING THE BOOKLET",
+            "SCROLL LONG SECTIONS TO UNLOCK CONTINUE",
             IndigiTrailUITheme.ContentFont,
             14f,
             Muted,
@@ -654,7 +790,7 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
             new Vector2(1f, 1f),
             new Vector2(1f, 1f),
             new Vector2(-24f, -24f),
-            new Vector2(48f, 48f),
+            new Vector2(170f, 52f),
             new Vector2(1f, 1f));
         rect.localScale = Vector3.one;
         rect.localRotation = Quaternion.identity;
@@ -691,16 +827,17 @@ public sealed class Week1BookletUIBuilderWindow : EditorWindow
 
         GetOrAddComponent<IndigiTrailUIButtonMotion>(closeButton);
 
-        TMP_Text x = CreateText(
-            "Close Symbol",
+        TMP_Text caption = CreateText(
+            "Finish Label",
             closeButton.transform,
-            "×",
+            "FINISH",
             IndigiTrailUITheme.ContentFont,
-            31f,
+            18f,
             Ivory,
             TextAlignmentOptions.Center);
-        SetStretch(x.rectTransform, Vector2.zero, new Vector2(0f, 2f));
-        x.fontStyle = FontStyles.Bold;
+        SetStretch(caption.rectTransform, new Vector2(12f, 4f), new Vector2(-12f, -4f));
+        caption.fontStyle = FontStyles.Bold;
+        caption.characterSpacing = 1.1f;
     }
 
     private static PageSnapshot CapturePage(GameObject pageRoot)
