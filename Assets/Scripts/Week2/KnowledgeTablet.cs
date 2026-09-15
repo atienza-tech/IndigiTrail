@@ -5,12 +5,14 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
     [Header("Tablet")]
     [SerializeField] private string tabletTitle;
 
-    [TextArea(4,10)]
+    [TextArea(4, 10)]
     [SerializeField] private string tabletDescription;
 
     private bool collected = false;
 
     public bool IsCollected => collected;
+    public string TabletTitle => tabletTitle;
+
     public string PersistentSaveId =>
         !string.IsNullOrWhiteSpace(tabletTitle)
             ? "tablet:" + tabletTitle.Trim()
@@ -43,18 +45,32 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
 
         if (TabletCollectionManager.Instance != null)
         {
-            TabletCollectionManager.Instance.CollectTablet(tabletTitle);
+            TabletCollectionManager.Instance.CollectTablet(this, tabletTitle);
         }
-
-        gameObject.SetActive(false);
+        else
+        {
+            // Fallback only. Under the normal Week 2 setup, the collection
+            // manager controls which tablet is visible next.
+            gameObject.SetActive(false);
+        }
     }
 
     public void RestoreCollected(bool wasCollected)
     {
         collected = wasCollected;
-        gameObject.SetActive(!wasCollected);
+
+        // A restored collected tablet must always stay hidden. Uncollected
+        // tablet visibility is decided by TabletCollectionManager so only the
+        // next tablet in the sequence can appear.
+        if (wasCollected)
+            gameObject.SetActive(false);
     }
-    
+
+    public void SetSequenceVisible(bool visible)
+    {
+        gameObject.SetActive(visible && !collected);
+    }
+
     public string GetInteractionText()
     {
         return CanInteract()
@@ -64,8 +80,21 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
 
     private bool CanInteract()
     {
-        return !collected &&
-               Week2Manager.Instance != null &&
-               Week2Manager.Instance.CanCollectKnowledgeTablet();
+        if (collected ||
+            Week2Manager.Instance == null ||
+            !Week2Manager.Instance.CanCollectKnowledgeTablet())
+        {
+            return false;
+        }
+
+        // Extra protection: even if another tablet is accidentally enabled in
+        // the Inspector, only the current tablet in the sequence can be used.
+        if (TabletCollectionManager.Instance != null &&
+            !TabletCollectionManager.Instance.IsCurrentTablet(this))
+        {
+            return false;
+        }
+
+        return true;
     }
 }

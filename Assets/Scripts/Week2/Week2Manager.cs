@@ -333,6 +333,11 @@ if (PlayerFaceConversationTarget.Instance != null)
         if (tabletsRoot != null)
             tabletsRoot.SetActive(true);
 
+        // Sequential tablet system: reveal only the First Tablet when the
+        // collection quest becomes active.
+        if (TabletCollectionManager.Instance != null)
+            TabletCollectionManager.Instance.RefreshTabletVisibility();
+
         CentralSaveSystem.RequestAutosave("week2-tablet-quest-accepted");
     }
 
@@ -545,6 +550,9 @@ if (MemoryCardInteraction.Instance != null)
                  tabletQuestAccepted) ||
                 CurrentState == Week2State.TabletsCompleted);
         }
+
+        if (TabletCollectionManager.Instance != null)
+            TabletCollectionManager.Instance.RefreshTabletVisibility();
 
         if (TabletProgressUI.Instance != null)
         {

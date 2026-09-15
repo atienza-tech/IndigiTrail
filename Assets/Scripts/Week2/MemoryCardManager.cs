@@ -25,6 +25,10 @@ public class MemoryCardManager : MonoBehaviour
     private float timeLimitSeconds = 60f;
     [SerializeField, Min(1f), Tooltip("Timer becomes urgent and starts beeping when this many seconds remain.")]
     private float warningThresholdSeconds = 10f;
+    [SerializeField, Min(0f), Tooltip("Seconds removed from the remaining time whenever the player reveals a mismatched pair.")]
+    private float mismatchTimePenaltySeconds = 5f;
+    [SerializeField, Min(0f), Tooltip("Seconds restored after a correct match. The timer is capped at the original time limit so this acts as recovery time rather than increasing the maximum challenge duration.")]
+    private float correctMatchTimeBonusSeconds = 3f;
     [SerializeField, Range(0f, 1f)] private float warningSoundVolume = 0.55f;
 
     private enum ActivityState
@@ -126,32 +130,32 @@ public class MemoryCardManager : MonoBehaviour
             0,
             "Traditional Woven Basket",
             "MemoryCards/TraditionalWovenBasket",
-            "Cultural Heritage",
-            "Indigenous communities preserve traditions, languages, and customs that form an important part of human history."),
+            "Traditional Woven Basket",
+            "Objects such as baskets, tools, clothing, and woven materials can reflect the skills, knowledge, and available resources of a community. For example, the Kalinga make the <b>labba</b>, a bowl-shaped woven basket traditionally used in everyday work, while the Ifugao use the <b>ulbong</b> for storing milled rice. Different Indigenous communities have developed their own basket forms and names according to their practical and cultural needs."),
         new MemoryPairInfo(
             1,
             "Rice Terraces",
             "MemoryCards/RiceTerraces",
-            "Traditional Knowledge",
-            "Indigenous knowledge contributes to sustainable practices and environmental stewardship."),
+            "Rice Terraces",
+            "Rice terraces show how communities adapt farming practices to mountainous environments. The <b>Banaue Rice Terraces</b> are one of the most widely recognized examples in the Philippines and reflect generations of Ifugao agricultural knowledge, irrigation, and land management. Similar terrace-farming traditions are also found among other Indigenous communities in the Cordillera, showing that this practice is not limited to the Ifugao alone."),
         new MemoryPairInfo(
             2,
             "Indigenous Community Gathering",
             "MemoryCards/IndigenousCommunityGathering",
-            "Cultural Diversity",
-            "Learning about Indigenous Peoples promotes appreciation of diverse cultures and perspectives."),
+            "Indigenous Community Gathering",
+            "Community gatherings bring families, elders, leaders, and other members together to strengthen relationships and maintain a sense of unity. These gatherings may involve celebrations, rituals, discussions, decision-making, storytelling, or the sharing of knowledge and traditions. They also provide opportunities for community members to participate, cooperate, and pass important cultural practices to younger generations."),
         new MemoryPairInfo(
             3,
             "Community Members Helping One Another",
             "MemoryCards/CommunityHelping",
-            "Respect and Inclusion",
-            "Understanding Indigenous communities encourages respect for their rights, identities, and way of life."),
+            "Community Members Helping One Another",
+            "Community members often help one another in activities that support everyday life and the well-being of the group. This cooperation may include farming, preparing food, building or repairing homes, caring for family members, and completing shared community tasks. Working together strengthens relationships, distributes responsibilities, and helps communities respond to common needs."),
         new MemoryPairInfo(
             4,
             "Open Learning Book",
             "MemoryCards/OpenLearningBook",
-            "Education and Awareness",
-            "Studying Indigenous Peoples helps eliminate misconceptions and promotes informed citizenship.")
+            "Open Learning Book",
+            "Learning about Indigenous Peoples helps students understand their histories, cultures, beliefs, knowledge, and ways of life beyond common stereotypes or misconceptions. Education encourages learners to view Indigenous communities with greater awareness, respect their distinct identities, and recognize the importance of preserving and understanding their cultural heritage.")
     };
 
     private void Update()
@@ -413,6 +417,25 @@ public class MemoryCardManager : MonoBehaviour
         pairsMatched = ActiveMatchedPairIds.Count;
         UpdateCounter();
         UpdateObjectiveProgress();
+
+        // Correct matches restore a small amount of time so the player can recover
+        // from earlier mistakes. The value is capped at the starting time limit,
+        // preventing the reward from turning the 60-second challenge into a longer timer.
+        if (correctMatchTimeBonusSeconds > 0f && timerRunning && !timerPaused)
+        {
+            float previousTime = remainingTimeSeconds;
+            remainingTimeSeconds = Mathf.Min(timeLimitSeconds, remainingTimeSeconds + correctMatchTimeBonusSeconds);
+            float restoredTime = remainingTimeSeconds - previousTime;
+
+            if (restoredTime > 0f)
+            {
+                elapsedTimeSeconds = Mathf.Max(0f, elapsedTimeSeconds - restoredTime);
+                UpdateTimerText();
+                UpdateTimerWarningFeedback();
+                Debug.Log($"Memory match: +{restoredTime:0.##} seconds. Remaining: {remainingTimeSeconds:0.##}s");
+            }
+        }
+
         IndigiTrailUIAudio.Play(IndigiTrailUISound.Confirm);
 
         // Do not save partial matches in a timed attempt.
@@ -437,6 +460,26 @@ public class MemoryCardManager : MonoBehaviour
 
     private IEnumerator ResolveMismatchRoutine(MemoryCard resolvedFirstCard, MemoryCard resolvedSecondCard)
     {
+        // Apply one penalty per mismatched pair, not once per card.
+        // The value is Inspector-adjustable so difficulty can be tuned without code changes.
+        if (mismatchTimePenaltySeconds > 0f && timerRunning && !timerPaused)
+        {
+            remainingTimeSeconds = Mathf.Max(0f, remainingTimeSeconds - mismatchTimePenaltySeconds);
+            elapsedTimeSeconds = Mathf.Min(timeLimitSeconds, elapsedTimeSeconds + mismatchTimePenaltySeconds);
+
+            UpdateTimerText();
+            UpdateTimerWarningFeedback();
+
+            Debug.Log($"Memory mismatch: -{mismatchTimePenaltySeconds:0.##} seconds. Remaining: {remainingTimeSeconds:0.##}s");
+
+            // Reuse the existing failure flow if the mismatch penalty consumes the last seconds.
+            if (remainingTimeSeconds <= 0f)
+            {
+                OnTimeExpired();
+                yield break;
+            }
+        }
+
         state = ActivityState.FlippingBack;
         resolvedFirstCard.BeginHide();
         resolvedSecondCard.BeginHide();
@@ -824,15 +867,25 @@ public class MemoryCardManager : MonoBehaviour
             informationImage.raycastTarget = false;
 
             informationBodyText = CreatePopupText(
-                informationPopup, "InformationBody", new Vector2(0f, -370f), new Vector2(620f, 116f),
+                informationPopup, "InformationBody", new Vector2(0f, -356f), new Vector2(620f, 174f),
                 19f, IndigiTrailUITheme.Ivory, FontStyles.Normal);
+
+            // The educational descriptions can span several lines. Auto-sizing keeps
+            // every entry readable without allowing the text to collide with the action button.
+            if (informationBodyText != null)
+            {
+                informationBodyText.enableAutoSizing = true;
+                informationBodyText.fontSizeMin = 15.5f;
+                informationBodyText.fontSizeMax = 19f;
+                informationBodyText.alignment = TextAlignmentOptions.Top;
+            }
 
             GameObject buttonObject = new GameObject("ContinueButton", typeof(RectTransform), typeof(Image), typeof(Button));
             RectTransform buttonRect = buttonObject.GetComponent<RectTransform>();
             buttonRect.SetParent(informationPopup, false);
             buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(0.5f, 0f);
-            buttonRect.pivot = new Vector2(0.5f, 0f);
-            buttonRect.anchoredPosition = new Vector2(0f, 28f);
+            buttonRect.pivot = new Vector2(0.5f, 1f);
+            buttonRect.anchoredPosition = new Vector2(0f, -16f);
             buttonRect.sizeDelta = new Vector2(220f, 52f);
 
             informationContinueButton = buttonObject.GetComponent<Button>();
@@ -850,8 +903,33 @@ public class MemoryCardManager : MonoBehaviour
             IndigiTrailUITheme.StyleButton(informationContinueButton);
         }
 
+        // Normalize the layout even if a MemoryInformationPopup already exists in the scene.
+        // This keeps the Continue button outside the content board and guarantees enough room
+        // for the longer educational descriptions.
+        if (informationBodyText != null)
+        {
+            RectTransform bodyRect = informationBodyText.rectTransform;
+            bodyRect.anchorMin = bodyRect.anchorMax = new Vector2(0.5f, 1f);
+            bodyRect.pivot = new Vector2(0.5f, 1f);
+            bodyRect.anchoredPosition = new Vector2(0f, -356f);
+            bodyRect.sizeDelta = new Vector2(620f, 174f);
+            informationBodyText.enableAutoSizing = true;
+            informationBodyText.fontSizeMin = 15.5f;
+            informationBodyText.fontSizeMax = 19f;
+            informationBodyText.alignment = TextAlignmentOptions.Top;
+        }
+
         if (informationContinueButton != null)
         {
+            RectTransform buttonRect = informationContinueButton.transform as RectTransform;
+            if (buttonRect != null)
+            {
+                buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(0.5f, 0f);
+                buttonRect.pivot = new Vector2(0.5f, 1f);
+                buttonRect.anchoredPosition = new Vector2(0f, -16f);
+                buttonRect.sizeDelta = new Vector2(220f, 52f);
+            }
+
             informationContinueButton.onClick.RemoveAllListeners();
             informationContinueButton.onClick.AddListener(CloseInformationPopup);
         }
