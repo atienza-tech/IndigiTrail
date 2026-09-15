@@ -72,6 +72,7 @@ public sealed class CentralSaveSystem : MonoBehaviour
         Instance.accountContextReady = true;
         Instance.accountContextFailed = false;
         Instance.accountRequestInFlight = false;
+        IndigiTrailLeaderboardPoints.OnAuthenticatedAccountReady();
     }
 
     /// <summary>
@@ -517,6 +518,7 @@ public sealed class CentralSaveSystem : MonoBehaviour
         accountId = response.accountId.Trim();
         accountContextReady = true;
         accountContextFailed = false;
+        IndigiTrailLeaderboardPoints.OnAuthenticatedAccountReady();
 
         Debug.Log("[CentralSave] Authenticated account context received.");
     }
@@ -614,6 +616,7 @@ public sealed class CentralSaveSystem : MonoBehaviour
         accountContextReady = true;
         accountContextFailed = false;
         accountRequestInFlight = false;
+        IndigiTrailLeaderboardPoints.OnAuthenticatedAccountReady();
 #endif
     }
 

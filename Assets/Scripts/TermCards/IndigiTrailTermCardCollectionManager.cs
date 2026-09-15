@@ -28,6 +28,8 @@ public sealed class IndigiTrailTermCardCollectionManager :
     [SerializeField] private string sceneSaveId = "termcards.scene";
     [SerializeField] private string lessonLabel = "TERM CARDS";
 
+    private const int LeaderboardPointsPerTermCard = 1;
+
     [Header("Cards")]
     [SerializeField] private IndigiTrailTermCardCollectible[] cards;
 
@@ -254,6 +256,7 @@ public sealed class IndigiTrailTermCardCollectionManager :
         CentralSaveSystem.RequestAutosave(
             "term-card-collected-" + Sanitize(card.Term));
 
+        AwardLeaderboardPointsForCard(card);
         QueueCardForCloudSync(card);
     }
 
@@ -272,16 +275,44 @@ public sealed class IndigiTrailTermCardCollectionManager :
             OpenReadingCard(card, false);
     }
 
-    private void QueueCardForCloudSync(IndigiTrailTermCardCollectible card)
+    private string BuildCloudCardKey(IndigiTrailTermCardCollectible card)
     {
         if (card == null)
-            return;
+            return string.Empty;
 
         string stableSceneId = string.IsNullOrWhiteSpace(sceneSaveId)
             ? "termcards." + SceneManager.GetActiveScene().name
             : sceneSaveId;
 
-        string cardKey = stableSceneId + ".card." + card.CardId;
+        return stableSceneId + ".card." + card.CardId;
+    }
+
+    private void AwardLeaderboardPointsForCard(IndigiTrailTermCardCollectible card)
+    {
+        if (card == null)
+            return;
+
+        string cardKey = BuildCloudCardKey(card);
+        if (string.IsNullOrWhiteSpace(cardKey))
+            return;
+
+        // The website leaderboard counts Term Card points directly from the
+        // canonical collectedTermCards collection. Keep Unity's local wallet in
+        // sync without creating a second cloud reward event.
+        IndigiTrailLeaderboardPoints.AwardOnce(
+            "termcard." + cardKey,
+            LeaderboardPointsPerTermCard,
+            "term-card",
+            cardKey,
+            false);
+    }
+
+    private void QueueCardForCloudSync(IndigiTrailTermCardCollectible card)
+    {
+        if (card == null)
+            return;
+
+        string cardKey = BuildCloudCardKey(card);
 
         IndigiTrailTermCardCloudSync.QueueCollectedCard(
             cardKey,
@@ -303,6 +334,7 @@ public sealed class IndigiTrailTermCardCollectionManager :
             if (card == null || !IsCollected(card.CardId))
                 continue;
 
+            AwardLeaderboardPointsForCard(card);
             QueueCardForCloudSync(card);
         }
     }
