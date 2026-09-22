@@ -36,10 +36,13 @@ public class Week3Manager : MonoBehaviour,
     private int mapsObserved;
     private int communityMembersTalked;
     private bool restoredFromSave;
+    private IndigiTrailChallengeQuizManager challengeQuizManager;
 
     public Week3State CurrentState { get; private set; }
     public string SaveKey => "week3-4.quest";
     public int SavePriority => 0;
+    public bool IsChallengeQuizSubmitted =>
+        challengeQuizManager != null && challengeQuizManager.IsSubmitted;
 
     private void Awake()
     {
@@ -67,6 +70,13 @@ public class Week3Manager : MonoBehaviour,
             playerAnimator =
                 thirdPersonController.GetComponentInChildren<Animator>(true);
         }
+
+        // Create/configure the reusable challenge quiz before the save system
+        // restores this scene, so the quiz attempt can restore independently.
+        challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+        challengeQuizManager.Configure(
+            Week34ChallengeQuizContent.CreateDefinition(),
+            OnChallengeQuizResultContinue);
 
         DisableGameplay();
 
@@ -219,7 +229,15 @@ public class Week3Manager : MonoBehaviour,
                 break;
 
             case Week3State.ReturnToGuide:
-                SetState(Week3State.Completed);
+                SetState(Week3State.ChallengeQuiz);
+
+                if (ObjectiveManager.Instance != null)
+                {
+                    ObjectiveManager.Instance.SetObjective(
+                        "Complete the Week 3-4 Challenge Quiz");
+                }
+
+                StartCoroutine(OpenChallengeQuizAfterConversationClosed());
                 break;
         }
     }
@@ -300,6 +318,11 @@ public class Week3Manager : MonoBehaviour,
 
             case Week3State.ReturnToGuide:
                 ObjectiveManager.Instance.SetObjective("Return to the Guide");
+                break;
+
+            case Week3State.ChallengeQuiz:
+                ObjectiveManager.Instance.SetObjective(
+                    "Complete the Week 3-4 Challenge Quiz");
                 break;
 
             case Week3State.Completed:
@@ -464,6 +487,29 @@ public class Week3Manager : MonoBehaviour,
             objectivePanel.SetActive(false);
     }
 
+    /// <summary>
+    /// Temporary demo/testing shortcut. Clears any mid-quest progress HUD and
+    /// moves the module to its final Guide interaction. The Guide still performs
+    /// the normal Completed transition, popup, autosave, and exit reveal.
+    /// </summary>
+    public void DemoSkipToEnding()
+    {
+        if (CurrentState == Week3State.Completed ||
+            CurrentState == Week3State.ChallengeQuiz ||
+            CurrentState == Week3State.ReturnToGuide)
+        {
+            return;
+        }
+
+        if (mapProgressPanel != null)
+            mapProgressPanel.SetActive(false);
+
+        if (communityProgressPanel != null)
+            communityProgressPanel.SetActive(false);
+
+        SetState(Week3State.ReturnToGuide);
+    }
+
     public void RegisterMapObserved()
     {
         if (CurrentState != Week3State.ObserveMaps)
@@ -525,6 +571,7 @@ public class Week3Manager : MonoBehaviour,
     {
         return JsonUtility.ToJson(new IndigiTrailQuestStateData
         {
+            version = 2,
             state = CurrentState.ToString(),
             primaryCount = mapsObserved,
             secondaryCount = communityMembersTalked
@@ -541,6 +588,11 @@ public class Week3Manager : MonoBehaviour,
 
         if (!Enum.TryParse(data.state, out Week3State restoredState))
             restoredState = Week3State.Introduction;
+
+        // Before this patch, Completed was written immediately after the final
+        // Guide dialogue. Older saves must now pass through the required quiz.
+        if (data.version < 2 && restoredState == Week3State.Completed)
+            restoredState = Week3State.ChallengeQuiz;
 
         mapsObserved = Mathf.Clamp(data.primaryCount, 0, totalMaps);
         communityMembersTalked = Mathf.Clamp(
@@ -582,6 +634,58 @@ public class Week3Manager : MonoBehaviour,
         }
 
         UpdateObjective();
+
+        if (CurrentState == Week3State.ChallengeQuiz)
+        {
+            PauseGameplay();
+
+            if (challengeQuizManager == null)
+            {
+                challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+                challengeQuizManager.Configure(
+                    Week34ChallengeQuizContent.CreateDefinition(),
+                    OnChallengeQuizResultContinue);
+            }
+
+            challengeQuizManager.StartOrResumeQuiz();
+            return;
+        }
+
+        ResumeGameplay();
+    }
+
+    private IEnumerator OpenChallengeQuizAfterConversationClosed()
+    {
+        while (DialogueEditor.ConversationManager.Instance != null &&
+               DialogueEditor.ConversationManager.Instance.IsConversationActive)
+        {
+            yield return null;
+        }
+
+        yield return null;
+
+        if (challengeQuizManager == null)
+        {
+            challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+            challengeQuizManager.Configure(
+                Week34ChallengeQuizContent.CreateDefinition(),
+                OnChallengeQuizResultContinue);
+        }
+
+        PauseGameplay();
+        challengeQuizManager.StartOrResumeQuiz();
+    }
+
+    private void OnChallengeQuizResultContinue()
+    {
+        if (CurrentState != Week3State.ChallengeQuiz ||
+            challengeQuizManager == null ||
+            !challengeQuizManager.IsSubmitted)
+        {
+            return;
+        }
+
+        SetState(Week3State.Completed);
         ResumeGameplay();
     }
 }

@@ -5090,9 +5090,8 @@ MonoBehaviour:
   informationPanelManager: {fileID: 643169195}
   questInteractable: {fileID: 1248724775}
   entries:
-  - title: Traditional Political Structure
-    content: Traditional systems of leadership and community organization play important
-      roles in managing responsibilities, relationships, and community affairs.
+  - title: "Traditional Political Structure"
+    content: "Traditional Bagobo communities recognized leaders known as datu. A datu could serve as a judge, arbiter, defender, and representative of the community.\n\nLeadership depended greatly on personal influence, reputation, knowledge of customary practices, and the ability to manage relationships within a community organized strongly through kinship.\n\nTraditional Bagobo society also recognized a respected warrior class known as magani or bagani, with community leadership historically associated with this class.\n\nThese forms of leadership belong to the historical political organization of Bagobo communities and have changed over time alongside wider systems of government."
   followUpConversation: {fileID: 799070529}
 --- !u!4 &357414080
 Transform:
@@ -9269,9 +9268,8 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 1014045004}
   cameraEndPoint: {fileID: 0}
   informationPanelManager: {fileID: 643169195}
-  informationTitle: Materials
-  informationContent: Bagobo craftspeople use available materials and specialized
-    knowledge to create objects for practical and cultural purposes.
+  informationTitle: "Materials"
+  informationContent: "Bagobo craftspeople have traditionally worked with materials such as abaca fiber, beads, brass, bamboo, and other locally available resources to create clothing, ornaments, baskets, and useful objects.\n\nThe choice of material depends on what is being made and how it will be used. Abaca can be prepared for weaving, while beads and small pieces of brass may be used to decorate clothing and personal ornaments.\n\nWorking with these materials requires knowledge of how each one should be prepared, shaped, combined, and handled."
   transitionDuration: 1.2
   observationDuration: 3.5
   orbitDegrees: 150
@@ -11406,9 +11404,8 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 430587533}
   cameraEndPoint: {fileID: 0}
   informationPanelManager: {fileID: 643169195}
-  informationTitle: Craftsmanship
-  informationContent: Creating traditional objects requires skills developed through
-    practice and knowledge passed across generations.
+  informationTitle: "Craftsmanship"
+  informationContent: "One important Bagobo textile tradition is inabal, an ikat-dyed cloth woven from abaca fiber.\n\nProducing inabal involves preparing the abaca, arranging and dyeing sections of the fibers before weaving, and carefully forming patterns on the loom. The process requires patience, precision, and knowledge learned through repeated practice.\n\nBagobo weaving traditions have been carried across generations, with skilled weavers preserving both the techniques and patterns associated with the craft."
   transitionDuration: 1.2
   observationDuration: 3.5
   orbitDegrees: 150
@@ -14580,10 +14577,8 @@ MonoBehaviour:
   informationPanelManager: {fileID: 643169195}
   questInteractable: {fileID: 1936265826}
   entries:
-  - title: Religious Life
-    content: Traditional Bagobo beliefs and practices have historically been connected
-      to community life, agriculture, spiritual beings, and relationships with the
-      surrounding world.
+  - title: "Religious Life"
+    content: "Gomek Gomanan is a traditional ritual practiced among some Tagabawa Bagobo communities and is associated with the blacksmith’s forge and the beginning of the agricultural cycle.\n\nThe ritual reflects traditional beliefs concerning spiritual power connected with craftsmanship and work. Offerings and communal activities may form part of the occasion.\n\nGomek Gomanan also reinforces sinabbadan, bringing together ritual life and the practice of helping one another with important community work.\n\nThis shows how livelihood, craftsmanship, social relationships, and spiritual belief can intersect within a single cultural tradition."
   followUpConversation: {fileID: 641619805}
 --- !u!4 &1062467476
 Transform:
@@ -15486,10 +15481,8 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 1541359326}
   cameraEndPoint: {fileID: 619647223}
   informationPanelManager: {fileID: 643169195}
-  informationTitle: Land and People
-  informationContent: Bagobo communities are associated with southern Mindanao, particularly
-    areas in and around the Davao region. Their histories and ways of life have developed
-    through relationships with their territories and surrounding environments.
+  informationTitle: "Land and People"
+  informationContent: "Bagobo communities are Indigenous Peoples of the Davao region in southern Mindanao. Some Bagobo communities, particularly the Bagobo Tagabawa, have ancestral territories extending through the foothills and surrounding areas of Mount Apo.\n\nFor these communities, the surrounding mountains, forests, rivers, and cultivated lands provide spaces for settlement, farming, gathering resources, and other activities that support everyday life.\n\nThe relationship between people and territory is therefore not only about where a community lives. Land is also connected to livelihood, inherited knowledge, community history, and cultural identity."
   transitionDuration: 1.2
   observationDuration: 4.5
   orbitDegrees: 150
@@ -22045,9 +22038,8 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 1234614769}
   cameraEndPoint: {fileID: 0}
   informationPanelManager: {fileID: 643169195}
-  informationTitle: Meaning
-  informationContent: Cultural objects can serve practical purposes while also expressing
-    traditions, artistic knowledge, and cultural identity.
+  informationTitle: "Meaning"
+  informationContent: "Bagobo crafted objects can carry meanings beyond their practical use. Finely woven textiles, ornaments, and other valued objects may express artistry, social identity, status, or connections to traditions.\n\nIn Bagobo society, finely woven inabal textiles have been valued as symbols of wealth, presented as gifts or ritual offerings, and sometimes preserved as inherited objects.\n\nSome inherited fabrics may be regarded as ikut, sacred objects valued because of their age and the meanings attached to them. This shows how the significance of a cultural object can come not only from how it was made, but also from how people use, value, and pass it on."
   transitionDuration: 1.2
   observationDuration: 3.5
   orbitDegrees: 150
@@ -28262,10 +28254,8 @@ MonoBehaviour:
   informationPanelManager: {fileID: 643169195}
   questInteractable: {fileID: 1022651252}
   entries:
-  - title: Economic Activities
-    content: Historical accounts describe Bagobo communities engaging in activities
-      such as agriculture, hunting, and fishing. Livelihood practices developed according
-      to the environment, available resources, and community needs.
+  - title: "Economic Activities"
+    content: "Agriculture has historically been an important part of livelihood among Bagobo communities.\n\nFarming is connected to knowledge of the land, seasons, crops, and resources available within the surrounding environment. Historical accounts also describe hunting and fishing as part of livelihood activities in some Bagobo communities.\n\nThese activities show how livelihood practices developed according to local conditions, available resources, and the needs of the community."
   followUpConversation: {fileID: 1679506325}
 --- !u!4 &2074833824
 Transform:
@@ -29215,9 +29205,8 @@ MonoBehaviour:
   informationPanelManager: {fileID: 643169195}
   questInteractable: {fileID: 1936265826}
   entries:
-  - title: Social Life
-    content: Family relationships, cooperation, responsibilities, and community connections
-      form important aspects of Indigenous social life.
+  - title: "Social Life"
+    content: "Sinabbadan refers to a traditional practice of reciprocal community help among the Tagabawa Bagobo.\n\nPeople may take turns assisting one another with work that requires additional labor, such as planting, harvesting, or building a house.\n\nThe practice is not simply about finishing a difficult task. It also strengthens relationships because the person who receives help today may later help another household when their turn comes."
   followUpConversation: {fileID: 494562795}
 --- !u!4 &2105655794
 Transform:

@@ -100,14 +100,26 @@ public class TagbanuaExitPlatformReveal : MonoBehaviour,
             TagbanuaQuestManager.Instance == null)
             return;
 
-        if (TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.Completed)
+        if (TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.Completed &&
+            TagbanuaQuestManager.Instance.IsChallengeQuizSubmitted)
+        {
             BeginReveal();
+        }
     }
 
     public void BeginReveal()
     {
         if (revealStarted)
             return;
+
+        // Never allow the Week 10-11 exit to unlock before the required
+        // Challenge Quiz has actually been submitted.
+        if (TagbanuaQuestManager.Instance == null ||
+            TagbanuaQuestManager.Instance.CurrentState != TagbanuaState.Completed ||
+            !TagbanuaQuestManager.Instance.IsChallengeQuizSubmitted)
+        {
+            return;
+        }
 
         revealStarted = true;
         revealRoutine = StartCoroutine(RevealPlatformSequence());
@@ -332,6 +344,17 @@ public class TagbanuaExitPlatformReveal : MonoBehaviour,
 
         if (!revealCompleted)
             return;
+
+        // A pre-quiz save can contain an already-revealed exit. Do not restore
+        // that unlocked platform unless both quest state and quiz are complete.
+        if (TagbanuaQuestManager.Instance == null ||
+            TagbanuaQuestManager.Instance.CurrentState != TagbanuaState.Completed ||
+            !TagbanuaQuestManager.Instance.IsChallengeQuizSubmitted)
+        {
+            revealCompleted = false;
+            revealStarted = false;
+            return;
+        }
 
         revealStarted = true;
 

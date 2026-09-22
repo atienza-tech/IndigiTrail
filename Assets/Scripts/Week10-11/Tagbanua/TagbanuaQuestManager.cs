@@ -64,12 +64,15 @@ public class TagbanuaQuestManager : MonoBehaviour,
     private int culturalObjectsObserved;
     private Coroutine automaticInformationRoutine;
     private bool restoredFromSave;
+    private IndigiTrailChallengeQuizManager challengeQuizManager;
 
     public TagbanuaState CurrentState { get; private set; }
     public int FarmingToolsFound => farmingToolsFound;
     public int CulturalObjectsObserved => culturalObjectsObserved;
     public string SaveKey => "week10-11.tagbanua.quest";
     public int SavePriority => 0;
+    public bool IsChallengeQuizSubmitted =>
+        challengeQuizManager != null && challengeQuizManager.IsSubmitted;
 
     private void Awake()
     {
@@ -84,6 +87,15 @@ public class TagbanuaQuestManager : MonoBehaviour,
         }
 
         ResolvePlayerReferences();
+
+        // Configure the reusable Week 10-11 Challenge Quiz before the save
+        // system restores this scene. This lets its random set, answers,
+        // timer, and submitted result restore independently of quest state.
+        challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+        challengeQuizManager.Configure(
+            Week1011ChallengeQuizContent.CreateDefinition(),
+            OnChallengeQuizResultContinue);
+
         DisableGameplay();
 
         if (objectivePanel != null)
@@ -224,8 +236,15 @@ public class TagbanuaQuestManager : MonoBehaviour,
                 break;
 
             case TagbanuaState.ReturnMaterialsToCraftsperson:
-                SetState(TagbanuaState.Completed);
-                onJourneyCompleted?.Invoke();
+                SetState(TagbanuaState.ChallengeQuiz);
+
+                if (ObjectiveManager.Instance != null)
+                {
+                    ObjectiveManager.Instance.SetObjective(
+                        "Complete the Week 10-11 Challenge Quiz");
+                }
+
+                StartCoroutine(OpenChallengeQuizAfterConversationClosed());
                 break;
         }
     }
@@ -413,6 +432,11 @@ public class TagbanuaQuestManager : MonoBehaviour,
             case TagbanuaState.Completed:
                 ObjectiveManager.Instance.SetObjective(
                     "Return to Home Hub");
+                break;
+
+            case TagbanuaState.ChallengeQuiz:
+                ObjectiveManager.Instance.SetObjective(
+                    "Complete the Week 10-11 Challenge Quiz");
                 break;
         }
     }
@@ -687,6 +711,7 @@ public class TagbanuaQuestManager : MonoBehaviour,
     {
         return JsonUtility.ToJson(new IndigiTrailQuestStateData
         {
+            version = 2,
             state = CurrentState.ToString(),
             primaryCount = farmingToolsFound,
             secondaryCount = culturalObjectsObserved
@@ -703,6 +728,12 @@ public class TagbanuaQuestManager : MonoBehaviour,
 
         if (!Enum.TryParse(data.state, out TagbanuaState restoredState))
             restoredState = TagbanuaState.FollowForestTrail;
+
+        // Older saves marked Week 10-11 Completed immediately after the
+        // final Craftsperson sequence. They must now pass through the required
+        // Challenge Quiz before the exit is allowed to reveal.
+        if (data.version < 2 && restoredState == TagbanuaState.Completed)
+            restoredState = TagbanuaState.ChallengeQuiz;
 
         farmingToolsFound = Mathf.Clamp(
             data.primaryCount,
@@ -735,6 +766,61 @@ public class TagbanuaQuestManager : MonoBehaviour,
             return;
         }
 
+        if (CurrentState == TagbanuaState.ChallengeQuiz)
+        {
+            PauseGameplay(showCursor: true);
+
+            if (challengeQuizManager == null)
+            {
+                challengeQuizManager =
+                    IndigiTrailChallengeQuizManager.EnsureInScene();
+                challengeQuizManager.Configure(
+                    Week1011ChallengeQuizContent.CreateDefinition(),
+                    OnChallengeQuizResultContinue);
+            }
+
+            challengeQuizManager.StartOrResumeQuiz();
+            return;
+        }
+
+        ResumeGameplay();
+    }
+
+    private IEnumerator OpenChallengeQuizAfterConversationClosed()
+    {
+        while (ConversationManager.Instance != null &&
+               ConversationManager.Instance.IsConversationActive)
+        {
+            yield return null;
+        }
+
+        // Give Dialogue Editor one extra frame to release its UI/cursor state.
+        yield return null;
+
+        if (challengeQuizManager == null)
+        {
+            challengeQuizManager =
+                IndigiTrailChallengeQuizManager.EnsureInScene();
+            challengeQuizManager.Configure(
+                Week1011ChallengeQuizContent.CreateDefinition(),
+                OnChallengeQuizResultContinue);
+        }
+
+        PauseGameplay(showCursor: true);
+        challengeQuizManager.StartOrResumeQuiz();
+    }
+
+    private void OnChallengeQuizResultContinue()
+    {
+        if (CurrentState != TagbanuaState.ChallengeQuiz ||
+            challengeQuizManager == null ||
+            !challengeQuizManager.IsSubmitted)
+        {
+            return;
+        }
+
+        SetState(TagbanuaState.Completed);
+        onJourneyCompleted?.Invoke();
         ResumeGameplay();
     }
 }

@@ -24,6 +24,8 @@ public sealed class IndigiTrailPauseMenu : MonoBehaviour
     private GameObject overlay;
     private RectTransform content;
     private Button pauseHudButton;
+    private Button demoReturnHomeButton;
+    private Button demoAutoCompleteButton;
     private CanvasGroup overlayGroup;
     private IndigiTrailPauseBlur pauseBlur;
     private Coroutine pauseOpenAnimation;
@@ -63,6 +65,8 @@ public sealed class IndigiTrailPauseMenu : MonoBehaviour
             nextPauseButtonRefresh = Time.unscaledTime + 0.2f;
             if (pauseHudButton != null)
                 pauseHudButton.interactable = !paused && CanPause();
+
+            RefreshDemoControlAvailability();
         }
 
         if (!EscapePressed()) return;
@@ -392,7 +396,124 @@ public sealed class IndigiTrailPauseMenu : MonoBehaviour
         AddQualityButton(page.transform, -494f);
         AddButton(page.transform, "RESET SETTINGS", new Vector2(-150f, -590f), ResetAndRebuildSettings);
         AddButton(page.transform, "BACK", new Vector2(190f, -590f), () => ShowPage(0));
+
+        BuildDemoControls(page.transform);
         return page;
+    }
+
+    private void BuildDemoControls(Transform parent)
+    {
+        demoReturnHomeButton = null;
+        demoAutoCompleteButton = null;
+
+        if (!IndigiTrailDemoTools.Enabled)
+            return;
+
+        TMP_Text title = AddLabel(
+            parent,
+            "DEMO TOOLS",
+            20f,
+            new Vector2(500f, -118f),
+            new Vector2(350f, 40f),
+            true);
+        title.characterSpacing = 2f;
+
+        TMP_Text note = AddLabel(
+            parent,
+            "TEMPORARY  /  TESTING ONLY",
+            13f,
+            new Vector2(500f, -154f),
+            new Vector2(350f, 30f),
+            false);
+        note.color = IndigiTrailUITheme.Muted;
+        note.characterSpacing = 1.5f;
+
+        demoAutoCompleteButton = AddButton(
+            parent,
+            "AUTO COMPLETE WEEK",
+            new Vector2(500f, -214f),
+            DemoAutoCompleteWeek);
+
+        demoReturnHomeButton = AddButton(
+            parent,
+            "RETURN TO HOME HUB",
+            new Vector2(500f, -286f),
+            DemoReturnToHomeHub);
+
+        TMP_Text description = AddLabel(
+            parent,
+            "Auto Complete skips unfinished requirements and moves you to the final normal interaction.\nReturn to Home Hub keeps the current week incomplete.",
+            14f,
+            new Vector2(500f, -382f),
+            new Vector2(330f, 110f),
+            false);
+        description.color = IndigiTrailUITheme.Muted;
+        description.enableWordWrapping = true;
+        description.lineSpacing = 7f;
+
+        RefreshDemoControlAvailability();
+    }
+
+    private void RefreshDemoControlAvailability()
+    {
+        if (!IndigiTrailDemoTools.Enabled)
+            return;
+
+        if (demoAutoCompleteButton != null)
+            demoAutoCompleteButton.interactable =
+                IndigiTrailDemoTools.CanAutoCompleteCurrentWeek();
+
+        if (demoReturnHomeButton != null)
+            demoReturnHomeButton.interactable =
+                IndigiTrailDemoTools.CanReturnToHomeHub();
+    }
+
+    private void DemoAutoCompleteWeek()
+    {
+        if (!IndigiTrailDemoTools.Enabled ||
+            !IndigiTrailDemoTools.CanAutoCompleteCurrentWeek())
+        {
+            IndigiTrailUIAudio.Play(IndigiTrailUISound.Error);
+            return;
+        }
+
+        // Restore time/input first. Several existing ending sequences and
+        // cinematics use scaled time and must not begin while the pause menu is
+        // holding Time.timeScale at zero.
+        CompleteResume();
+        StartCoroutine(DemoAutoCompleteNextFrame());
+    }
+
+    private IEnumerator DemoAutoCompleteNextFrame()
+    {
+        yield return null;
+
+        bool completed = IndigiTrailDemoTools.SkipCurrentWeekToEnding();
+        IndigiTrailUIAudio.Play(
+            completed ? IndigiTrailUISound.Confirm : IndigiTrailUISound.Error);
+    }
+
+    private void DemoReturnToHomeHub()
+    {
+        if (!IndigiTrailDemoTools.Enabled ||
+            !IndigiTrailDemoTools.CanReturnToHomeHub())
+        {
+            IndigiTrailUIAudio.Play(IndigiTrailUISound.Error);
+            return;
+        }
+
+        // Save/transition after the pause state has been fully released so the
+        // destination cannot inherit a frozen time scale or disabled inputs.
+        CompleteResume();
+        StartCoroutine(DemoReturnHomeNextFrame());
+    }
+
+    private IEnumerator DemoReturnHomeNextFrame()
+    {
+        yield return null;
+
+        if (!IndigiTrailDemoTools.ReturnToHomeHub())
+            IndigiTrailUIAudio.Play(IndigiTrailUISound.Error);
     }
 
     private void ResetAndRebuildSettings()

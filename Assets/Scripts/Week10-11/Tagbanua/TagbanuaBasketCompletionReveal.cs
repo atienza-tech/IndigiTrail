@@ -27,8 +27,12 @@ public class TagbanuaBasketCompletionReveal : MonoBehaviour
         if (hasRevealed || TagbanuaQuestManager.Instance == null)
             return;
 
-        if (TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.Completed)
+        TagbanuaState state = TagbanuaQuestManager.Instance.CurrentState;
+        if (state == TagbanuaState.ChallengeQuiz ||
+            state == TagbanuaState.Completed)
+        {
             RevealCompletedBasket();
+        }
     }
 
     public void RevealCompletedBasket()

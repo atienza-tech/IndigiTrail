@@ -279,10 +279,15 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable,
         interactionInProgress = false;
         ExecuteInteraction();
 
-        // Completed starts the cinematic exit reveal, which controls when
-        // movement is restored. All other states resume after dialogue fades.
-        if (TboliQuestManager.Instance.CurrentState == TboliState.Completed)
+        // The final Weaver interaction now transitions directly into the
+        // modal Week 13-15 Final Assessment. Keep gameplay paused while the
+        // manager waits for Dialogue Editor to fully close and opens the quiz.
+        // Completed still hands control to the exit reveal sequence.
+        if (TboliQuestManager.Instance.CurrentState == TboliState.FinalAssessment ||
+            TboliQuestManager.Instance.CurrentState == TboliState.Completed)
+        {
             return;
+        }
 
         StartCoroutine(ResumeAfterConversationCloses());
     }

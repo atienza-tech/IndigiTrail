@@ -41,6 +41,7 @@ public class BookInteraction : MonoBehaviour,
     private bool completionStarted = false;
 
     public bool HasMeaningfulProgress => bookOpen || completionStarted;
+    public bool CompletionStarted => completionStarted;
     public string SaveKey => "week1.book-interaction";
     public int SavePriority => 10;
 
@@ -141,6 +142,26 @@ public class BookInteraction : MonoBehaviour,
         {
             ConversationManager.Instance.StartConversation(completionConversation);
         }
+    }
+
+    /// <summary>
+    /// Temporary demo/testing shortcut. Skips the booklet requirements but uses
+    /// the same completion-dialogue path as a normal finished booklet.
+    /// </summary>
+    public void DemoSkipToCompletion()
+    {
+        if (completionStarted)
+            return;
+
+        bookOpen = false;
+        completionStarted = true;
+
+        // Reuse the normal closed/completed presentation so no booklet UI is
+        // left visible when the completion dialogue starts.
+        ApplyBookVisualState();
+
+        CentralSaveSystem.RequestAutosave("week1-demo-skip-to-ending");
+        StartCoroutine(StartCompletionDialogue());
     }
 
     public string CaptureSaveState()

@@ -82,7 +82,8 @@ public sealed class Week34ExitPlatformReveal : MonoBehaviour,
             return;
 
         if (Week3Manager.Instance == null ||
-            Week3Manager.Instance.CurrentState != Week3State.Completed)
+            Week3Manager.Instance.CurrentState != Week3State.Completed ||
+            !Week3Manager.Instance.IsChallengeQuizSubmitted)
         {
             return;
         }
@@ -340,6 +341,7 @@ public sealed class Week34ExitPlatformReveal : MonoBehaviour,
     {
         return JsonUtility.ToJson(new IndigiTrailInteractionStateData
         {
+            version = 2,
             completed = revealCompleted
         });
     }
@@ -353,6 +355,28 @@ public sealed class Week34ExitPlatformReveal : MonoBehaviour,
 
         if (!revealCompleted)
             return;
+
+        // Old Week 3-4 saves may have recorded the exit as revealed before the
+        // Challenge Quiz existed. Do not restore an unlocked platform unless
+        // the new required quiz is also submitted.
+        if (Week3Manager.Instance == null ||
+            Week3Manager.Instance.CurrentState != Week3State.Completed ||
+            !Week3Manager.Instance.IsChallengeQuizSubmitted)
+        {
+            revealCompleted = false;
+            revealStarted = false;
+
+            if (platformCollider != null)
+                platformCollider.enabled = false;
+
+            if (travelInteraction != null)
+                travelInteraction.Lock();
+
+            if (travelPlatform != null)
+                travelPlatform.SetActive(false);
+
+            return;
+        }
 
         revealStarted = true;
 

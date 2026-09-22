@@ -12803,10 +12803,8 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 1529500490}
   cameraEndPoint: {fileID: 151199753}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: The Land
-  informationContent: Kalinga communities maintain distinct identities and cultural
-    traditions shaped by their histories, territories, and relationships with their
-    communities.
+  informationTitle: "Land and People"
+  informationContent: "A traditional Kalinga village or community may be referred to as an ili. It is more than a collection of houses; relationships among families, community responsibilities, land, and customary practices help connect the people who belong to it.\n\nDifferent Kalinga communities may have their own local traditions and histories, which is why Kalinga culture should not be understood as completely identical from one community to another."
   transitionDuration: 1
   observationDuration: 7
   orbitDegrees: 180
@@ -13574,10 +13572,8 @@ MonoBehaviour:
   hideVisualAfterCollection: 1
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: Arts and Crafts
-  informationContent: Kalinga artistic traditions include practices such as weaving,
-    basketry, and other forms of craftsmanship that express cultural knowledge and
-    identity.
+  informationTitle: "Arts and Crafts"
+  informationContent: "Materials such as rattan and bamboo can be transformed into baskets and other useful objects through careful weaving and construction.\n\nFor example, Kalinga women have used a rattan carrying basket called an awit to transport harvested rice, vegetables, and root crops from the fields. This shows how craftsmanship can respond directly to everyday needs such as farming, carrying, and storage."
   conversation: {fileID: 0}
   stateConversations: []
 --- !u!65 &1057420382
@@ -15244,9 +15240,8 @@ MonoBehaviour:
   hideVisualAfterCollection: 1
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: Economic Activities
-  informationContent: Agriculture has long played an important role in the livelihood
-    of many Kalinga communities.
+  informationTitle: "Economic Activities"
+  informationContent: "Agriculture has long supported the livelihood of many Kalinga communities. Farming may involve both irrigated rice fields and upland cultivation, depending on the landscape and available water.\n\nAgricultural tools are therefore not simply work equipment; they reflect practical knowledge about preparing the land, cultivating crops, and producing food within the mountain environment."
   conversation: {fileID: 0}
   stateConversations: []
 --- !u!65 &1214865566
@@ -18427,9 +18422,8 @@ MonoBehaviour:
   informationPanelManager: {fileID: 296920566}
   questInteractable: {fileID: 1401405124}
   entries:
-  - title: Traditional Political Structure
-    content: Traditional leadership and the bodong peace-pact system are important
-      aspects of Kalinga social and political relationships.
+  - title: "Traditional Political Structure"
+    content: "The bodong is a traditional Kalinga peace-pact system established between communities to maintain peaceful relationships, settle disputes, and define responsibilities between the groups involved.\n\nThe agreement is guided by customary rules known as the pagta, which set the terms and responsibilities that members of the participating communities are expected to observe.\n\nRespected elders and leaders, including pangat, have traditionally played important roles in customary decision-making and conflict settlement.\n\nThe bodong shows that leadership in Kalinga society can involve not only guiding one community, but also maintaining relationships and resolving problems between communities."
 --- !u!114 &1401405124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19714,10 +19708,8 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 124015008}
   cameraEndPoint: {fileID: 1493239253}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: Life and the Environment
-  informationContent: The environment is closely connected to community life and
-    livelihood, particularly through agriculture and the use of available natural
-    resources.
+  informationTitle: "Land and People"
+  informationContent: "Agriculture has long been an important part of life in many Kalinga communities. Farming practices vary according to the landscape and availability of water.\n\nPayaw refers to wet-rice fields or terraces, while uma refers to upland or swidden fields. These different farming systems show how communities developed ways of producing food according to the conditions of their environment.\n\nRice remains an important crop, together with other crops cultivated in upland areas."
   transitionDuration: 1
   observationDuration: 7
   orbitDegrees: 180
@@ -20320,13 +20312,10 @@ MonoBehaviour:
   informationPanelManager: {fileID: 296920566}
   questInteractable: {fileID: 1514280036}
   entries:
-  - title: Social Life
-    content: Family, kinship, cooperation, and community relationships play important
-      roles in social life.
-  - title: Religious Life
-    content: Traditional beliefs and rituals form part of Kalinga cultural life and
-      reflect relationships among people, communities, ancestors, and the world around
-      them.
+  - title: "Social Life"
+    content: "In traditional Kalinga society, family relationships can extend into a wider kinship circle known as a lunap.\n\nA lunap may include relatives across several generations, with members sharing responsibilities and obligations toward one another.\n\nThese kinship relationships can influence cooperation, marriage, support during important events, conflict settlement, and participation in community affairs.\n\nThis shows how Kalinga social life can extend beyond the immediate household and involve broader networks of relatives and shared responsibilities."
+  - title: "Religious Life"
+    content: "Traditional Kalinga beliefs include Kabunyan, regarded as a supreme being associated with creation, life, and death.\n\nTraditional beliefs also recognize spiritual beings connected with nature and deceased ancestors and relatives.\n\nRituals have historically formed part of important occasions such as agriculture, healing, marriage, and death. These beliefs and practices reflect ways earlier generations understood their relationship with people, nature, ancestors, and the spiritual world.\n\nReligious practices among Kalinga communities have also changed over time, and traditions may differ from one community to another."
 --- !u!114 &1514280036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26608,9 +26597,8 @@ MonoBehaviour:
   hideVisualAfterCollection: 1
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: Material Culture
-  informationContent: Clothing, tools, household objects, and other material traditions
-    reflect community knowledge, skills, and cultural identity.
+  informationTitle: "Material Culture"
+  informationContent: "Weaving is part of Kalinga material culture and produces clothing that combines practical use with skilled textile work.\n\nOne documented example is the lilaktob or lilagtob, a handwoven wrap-around skirt associated with Kalinga weaving. Its patterned construction demonstrates the knowledge involved in preparing threads, weaving, dyeing, and creating designs."
   conversation: {fileID: 0}
   stateConversations: []
 --- !u!65 &2046471586
@@ -26767,10 +26755,8 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 20959356}
   cameraEndPoint: {fileID: 1130074675}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: The Land
-  informationContent: Kalinga communities are located within the mountainous Cordillera
-    region of Northern Luzon. The landscape has influenced settlement patterns, travel,
-    and ways of life.
+  informationTitle: "Land and People"
+  informationContent: "Kalinga communities developed within the rugged mountains and river valleys of the Cordillera in Northern Luzon. The landscape provides land and water needed for farming, settlement, and other activities that support community life.\n\nFor the Kalinga, the land is closely connected to livelihood and social life. Different parts of the environment may serve as residential areas, farms, forests, grazing grounds, and other spaces important to the community."
   transitionDuration: 1.5
   observationDuration: 7
   orbitDegrees: 75

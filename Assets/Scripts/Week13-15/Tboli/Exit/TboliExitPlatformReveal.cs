@@ -89,14 +89,26 @@ public class TboliExitPlatformReveal : MonoBehaviour,
         if (revealStarted || TboliQuestManager.Instance == null)
             return;
 
-        if (TboliQuestManager.Instance.CurrentState == TboliState.Completed)
+        if (TboliQuestManager.Instance.CurrentState == TboliState.Completed &&
+            TboliQuestManager.Instance.IsFinalAssessmentSubmitted)
+        {
             BeginReveal();
+        }
     }
 
     public void BeginReveal()
     {
         if (revealStarted)
             return;
+
+        // Never unlock the Week 13-15 exit before the required Final
+        // Assessment has actually been submitted and acknowledged.
+        if (TboliQuestManager.Instance == null ||
+            TboliQuestManager.Instance.CurrentState != TboliState.Completed ||
+            !TboliQuestManager.Instance.IsFinalAssessmentSubmitted)
+        {
+            return;
+        }
 
         revealStarted = true;
         revealRoutine = StartCoroutine(RevealPlatformSequence());
@@ -321,6 +333,18 @@ public class TboliExitPlatformReveal : MonoBehaviour,
 
         if (!revealCompleted)
             return;
+
+        // Saves created before the Final Assessment existed may already
+        // contain a revealed exit. Do not restore that unlocked platform
+        // unless the quest and assessment are both actually complete.
+        if (TboliQuestManager.Instance == null ||
+            TboliQuestManager.Instance.CurrentState != TboliState.Completed ||
+            !TboliQuestManager.Instance.IsFinalAssessmentSubmitted)
+        {
+            revealCompleted = false;
+            revealStarted = false;
+            return;
+        }
 
         revealStarted = true;
 

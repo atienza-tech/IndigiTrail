@@ -113,7 +113,8 @@ public class IvatanExitPlatformReveal : MonoBehaviour,
             return;
 
         if (IvatanQuestManager.Instance.CurrentState !=
-            IvatanState.Completed)
+            IvatanState.Completed ||
+            !IvatanQuestManager.Instance.IsChallengeQuizSubmitted)
         {
             return;
         }
@@ -339,6 +340,18 @@ public class IvatanExitPlatformReveal : MonoBehaviour,
 
         if (!revealCompleted)
             return;
+
+        // An older save may contain an already-revealed Ivatan exit from
+        // before the required Week 7-9 Challenge Quiz existed. Never restore
+        // an unlocked platform unless both the quest and quiz are complete.
+        if (IvatanQuestManager.Instance == null ||
+            IvatanQuestManager.Instance.CurrentState != IvatanState.Completed ||
+            !IvatanQuestManager.Instance.IsChallengeQuizSubmitted)
+        {
+            revealCompleted = false;
+            revealStarted = false;
+            return;
+        }
 
         revealStarted = true;
 

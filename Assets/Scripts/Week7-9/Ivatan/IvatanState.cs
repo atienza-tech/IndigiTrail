@@ -17,5 +17,9 @@ public enum IvatanState
     TalkToCommunityLeader,
 
     ReturnToCulturalGuide,
-    Completed
+
+    // Keep Completed in its original serialized position so existing scene
+    // and prefab enum values do not change. ChallengeQuiz is appended.
+    Completed,
+    ChallengeQuiz
 }

@@ -99,6 +99,13 @@ public sealed class Week2ExitPlatformReveal : MonoBehaviour,
             return;
         }
 
+        IndigiTrailChallengeQuizManager quizManager =
+            FindFirstObjectByType<IndigiTrailChallengeQuizManager>(
+                FindObjectsInactive.Include);
+
+        if (quizManager == null || !quizManager.IsSubmitted)
+            return;
+
         revealStarted = true;
         revealRoutine = StartCoroutine(RevealPlatformSequence());
     }
@@ -350,6 +357,33 @@ public sealed class Week2ExitPlatformReveal : MonoBehaviour,
             JsonUtility.FromJson<IndigiTrailInteractionStateData>(stateJson);
 
         revealCompleted = data != null && data.completed;
+
+        // A pre-quiz Week 2 save may already contain a completed exit reveal.
+        // The revised flow requires the Challenge Quiz first, so only restore an
+        // unlocked platform when the Week 2 quest manager is genuinely Finished.
+        IndigiTrailChallengeQuizManager quizManager =
+            FindFirstObjectByType<IndigiTrailChallengeQuizManager>(
+                FindObjectsInactive.Include);
+
+        if (Week2Manager.Instance == null ||
+            Week2Manager.Instance.CurrentState != Week2State.Finished ||
+            quizManager == null ||
+            !quizManager.IsSubmitted)
+        {
+            revealCompleted = false;
+            revealStarted = false;
+
+            if (platformCollider != null)
+                platformCollider.enabled = false;
+
+            if (travelInteraction != null)
+                travelInteraction.Lock();
+
+            if (travelPlatform != null)
+                travelPlatform.SetActive(false);
+
+            return;
+        }
 
         if (!revealCompleted)
             return;
