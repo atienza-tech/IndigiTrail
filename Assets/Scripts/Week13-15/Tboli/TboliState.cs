@@ -9,5 +9,9 @@ public enum TboliState
     ObserveCulturalObjects,
     TalkToCommunityLeader,
     ReturnToWeaver,
-    Completed
+    Completed,
+
+    // Week 13-15 final assessment. Appended intentionally so every existing
+    // serialized TboliState integer keeps the same meaning.
+    FinalAssessment
 }

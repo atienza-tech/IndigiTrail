@@ -411,6 +411,12 @@ public class QuestInteractable : MonoBehaviour, IInteractable,
 
         ExecuteInteraction();
 
+        // The final Guide interaction transitions into the modal Challenge Quiz.
+        // Keep gameplay paused while Week3Manager waits for Dialogue Editor to
+        // fully close and opens the quiz on the following frame.
+        if (Week3Manager.Instance.CurrentState == Week3State.ChallengeQuiz)
+            return;
+
         Week3Manager.Instance.ResumeGameplay();
     }
 

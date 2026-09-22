@@ -286,6 +286,13 @@ public class IvatanQuestInteractable : MonoBehaviour, IInteractable,
 
         interactionInProgress = false;
         ExecuteInteraction();
+
+        // The final Cultural Guide interaction now transitions into the modal
+        // Week 7-9 Challenge Quiz. Keep gameplay paused while the quest manager
+        // waits for Dialogue Editor to fully close and opens the quiz.
+        if (IvatanQuestManager.Instance.CurrentState == IvatanState.ChallengeQuiz)
+            return;
+
         IvatanQuestManager.Instance.ResumeGameplay();
     }
 

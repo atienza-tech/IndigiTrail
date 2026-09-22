@@ -3171,8 +3171,22 @@ MonoBehaviour:
   cameraEndPoint: {fileID: 0}
   informationPanelManager: {fileID: 359296854}
   informationTitle: Land and People
-  informationContent: The Ivatan are Indigenous people of Batanes, an island province
-    in the northernmost part of the Philippines.
+  informationContent: 'Ivatan settlements reflect a long history of living across
+    the islands of Batanes. Before present-day towns developed, some communities
+    established fortified settlements on elevated locations known as ijang.
+
+
+    An
+    ijang was a hilltop settlement whose position provided protection and a wide
+    view of the surrounding land and sea. Archaeological evidence from sites such
+    as the Chuhangin Ijang shows that these places were used as strategic settlements
+    where inhabitants could better defend themselves from possible attacks.
+
+
+    Settlement
+    patterns later changed over time, particularly during the Spanish colonial period,
+    when communities were reorganized into towns. These changes form part of the
+    continuing history of Ivatan communities in Batanes.'
   transitionDuration: 1
   observationDuration: 7
   orbitDegrees: 240
@@ -3276,7 +3290,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 4
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay, I''m ready!","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"You noticed the houses along the settlement, didn’t you?","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Resident","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"A house like this carries signs of the conditions people have lived with in Batanes—strong winds, heavy rain, and frequent storms.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Resident","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Take a closer look at the walls, the roof, and the way the house is built. Each part has a reason for being there.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Resident","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":590},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Okay,
+    I'm ready!\",\"parentUIDs\":[3],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"You
+    noticed the houses along the settlement, didn\u2019t you?\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Ivatan
+    Resident\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"A
+    house like this carries signs of the conditions people have lived with in Batanes\u2014strong
+    winds, heavy rain, and frequent storms.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Ivatan
+    Resident\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Take
+    a closer look at the walls, the roof, and the way the house is built. Each part
+    has a reason for being there.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Ivatan
+    Resident\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Cultural Guide
   DefaultSprite: {fileID: 0}
@@ -3333,176 +3356,6 @@ MonoBehaviour:
   faceCamera: 1
   flipFacingDirection: 0
   automaticallyAddedByIndigiTrail: 1
---- !u!1 &268643465
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 268643470}
-  - component: {fileID: 268643469}
-  - component: {fileID: 268643468}
-  - component: {fileID: 268643467}
-  - component: {fileID: 268643466}
-  m_Layer: 0
-  m_Name: Main Camera
-  m_TagString: MainCamera
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &268643466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 268643465}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
-  ShowDebugText: 0
-  ShowCameraFrustum: 1
-  IgnoreTimeScale: 0
-  WorldUpOverride: {fileID: 0}
-  ChannelMask: -1
-  UpdateMethod: 2
-  BlendUpdateMethod: 1
-  LensModeOverride:
-    Enabled: 0
-    DefaultMode: 2
-  DefaultBlend:
-    Style: 1
-    Time: 2
-    CustomCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-  CustomBlends: {fileID: 0}
---- !u!114 &268643467
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 268643465}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
-  m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
-  m_RequiresOpaqueTextureOption: 2
-  m_CameraType: 0
-  m_Cameras: []
-  m_RendererIndex: -1
-  m_VolumeLayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  m_VolumeTrigger: {fileID: 0}
-  m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 1
-  m_Antialiasing: 0
-  m_AntialiasingQuality: 2
-  m_StopNaN: 0
-  m_Dithering: 0
-  m_ClearDepth: 1
-  m_AllowXRRendering: 1
-  m_AllowHDROutput: 1
-  m_UseScreenCoordOverride: 0
-  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
-  m_RequiresDepthTexture: 0
-  m_RequiresColorTexture: 0
-  m_TaaSettings:
-    m_Quality: 3
-    m_FrameInfluence: 0.1
-    m_JitterScale: 1
-    m_MipBias: 0
-    m_VarianceClampScale: 0.9
-    m_ContrastAdaptiveSharpening: 0
-  m_Version: 2
---- !u!81 &268643468
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 268643465}
-  m_Enabled: 1
---- !u!20 &268643469
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 268643465}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.2
-  far clip plane: 78.89
-  field of view: 50
-  orthographic: 0
-  orthographic size: 10
-  m_Depth: -1
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!4 &268643470
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 268643465}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.98709905, z: 0, w: -0.16011102}
-  m_LocalPosition: {x: 1154.5419, y: 9.206565, z: 562.2413}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -0.363, y: -80.42, z: 2.146}
 --- !u!1 &277390654
 GameObject:
   m_ObjectHideFlags: 0
@@ -3654,7 +3507,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 4
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Leadership has changed too.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"The officials who govern Batanes today are not the same leaders who guided Ivatan settlements generations ago.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Before colonial rule changed the political system of the islands, communities had their own leaders and responsibilities.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Leadership
+    has changed too.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"The
+    officials who govern Batanes today are not the same leaders who guided Ivatan
+    settlements generations ago.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Before
+    colonial rule changed the political system of the islands, communities had their
+    own leaders and responsibilities.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: Community Leader
   DefaultSprite: {fileID: 0}
@@ -3737,7 +3598,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 5
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":780},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay, I''m ready!","parentUIDs":[4],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome to Batanes, Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"The mountains you came from are far behind you now. Here, the land opens toward the sea, and strong winds are part of everyday life.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"The Ivatan have lived with these conditions for generations, shaping the way they build, work, travel, and make use of the land and sea.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue along the trail. The settlement ahead will show you how life in these islands has developed around this environment.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":780},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay,
+    I''m ready!","parentUIDs":[4],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome
+    to Batanes, Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"The
+    mountains you came from are far behind you now. Here, the land opens toward the
+    sea, and strong winds are part of everyday life.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"The
+    Ivatan have lived with these conditions for generations, shaping the way they
+    build, work, travel, and make use of the land and sea.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue
+    along the trail. The settlement ahead will show you how life in these islands
+    has developed around this environment.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: Cultural Guide
   DefaultSprite: {fileID: 0}
@@ -4456,8 +4329,20 @@ MonoBehaviour:
   activityProgressValueText: {fileID: 574178953}
   informationPanelManager: {fileID: 359296854}
   economicInformationTitle: Economic Activities
-  economicInformationContent: Agriculture, fishing, and other livelihood practices
-    have played important roles in Ivatan community life.
+  economicInformationContent: 'Agriculture and fishing have long been important sources
+    of livelihood in Batanes. Farming provides root crops and other food plants,
+    while the surrounding sea supports different forms of small-scale fishing.
+
+
+    One
+    distinctive Ivatan fishing tradition is mataw fishing, a seasonal hook-and-line
+    practice associated with catching dorado and flying fish. Mataw fishers rely
+    on knowledge of fishing seasons, weather, sea conditions, and traditional practices
+    developed through experience.
+
+
+    These livelihoods show how Ivatan communities
+    make use of both the land and the sea in supporting everyday life.'
   thirdPersonController: {fileID: 0}
   starterAssetsInputs: {fileID: 0}
   playerInteractor: {fileID: 0}
@@ -4480,7 +4365,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2259232d06be98c4a96dace8d6ad5db9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IvatanObservationManager
-  gameplayCamera: {fileID: 268643469}
+  gameplayCamera: {fileID: 0}
   cameraDriver: {fileID: 0}
   useUnscaledTime: 1
 --- !u!1 &360700569
@@ -5842,11 +5727,40 @@ MonoBehaviour:
   questInteractable: {fileID: 497620244}
   entries:
   - title: Arts and Crafts
-    content: Ivatan cultural traditions include forms of craftsmanship and material
-      knowledge connected to everyday community life and the island environment.
+    content: 'Ivatan basketry combines practical function with knowledge of local
+      materials and weaving techniques.
+
+
+      One example is the yuvuk, a traditional
+      carrying basket used particularly by women for transporting crops and other
+      objects. It is made from woven materials such as rattan and is designed with
+      straps so that loads can be carried during work in the fields.
+
+
+      Objects
+      such as the yuvuk show how Ivatan craftsmanship developed around everyday needs
+      while preserving skills passed through generations.'
   - title: Traditional Political Structure
-    content: Traditional Ivatan communities developed forms of community organization
-      and leadership that reflected social relationships and local responsibilities.
+    content: 'Traditional Ivatan society had a hierarchical system of leadership.
+      A community could be headed by a Mangpus, the principal leader responsible
+      for matters such as justice, protection, and the affairs of the community.
+
+
+      Below
+      the Mangpus were leaders known as Mapolon, who were responsible for sections
+      of the territory and answered to the Mangpus.
+
+
+      One documented Mangpus
+      was Aman Dangat of Sabtang, an Ivatan leader who continued to govern according
+      to customary practices during the early Spanish period. In 1791, he resisted
+      abuses committed against his people and later became remembered for defending
+      Ivatan rights and autonomy.
+
+
+      These older forms of leadership belong
+      to Ivatan history and should not be confused with the elected provincial, municipal,
+      and barangay governments that administer Batanes today.'
   followUpConversation: {fileID: 284316944}
 --- !u!1 &502066972
 GameObject:
@@ -8133,8 +8047,15 @@ MonoBehaviour:
   cameraEndPoint: {fileID: 841804347}
   informationPanelManager: {fileID: 359296854}
   informationTitle: Land and People
-  informationContent: The Ivatan are Indigenous people of Batanes, an island province
-    in the northernmost part of the Philippines.
+  informationContent: "Farming in Batanes is shaped by the islands\u2019 strong winds,
+    frequent typhoons, and limited areas suitable for cultivation.\n\nRoot crops
+    are especially important in traditional Ivatan agriculture. These include uvi,
+    or yam, and wakay, or sweet potato. Because their edible parts grow underground,
+    they are less exposed to damage from strong winds and can help support household
+    food supply during harsh weather.\n\nIvatan farmers also traditionally manage
+    several farm parcels. Some are cultivated while others are left fallow, or temporarily
+    rested from farming, and may be used for grazing. This helps maintain soil fertility
+    before the land is cultivated again."
   transitionDuration: 1
   observationDuration: 7
   orbitDegrees: 175
@@ -9115,8 +9036,16 @@ MonoBehaviour:
   cameraEndPoint: {fileID: 1749577996}
   informationPanelManager: {fileID: 359296854}
   informationTitle: Material Culture
-  informationContent: Traditional Ivatan houses are known for construction methods
-    and materials adapted to the environmental conditions of Batanes.
+  informationContent: 'The stone houses now closely associated with Batanes developed
+    over time. Stone-and-lime construction became more established during the Spanish
+    colonial period, and Ivatan builders adapted these techniques to the conditions
+    of the islands.
+
+
+    Traditional houses use thick walls made from materials
+    such as limestone and coral stone joined with lime mortar. Their heavy construction
+    provides greater protection from the strong winds and rain that regularly affect
+    Batanes.'
   transitionDuration: 1
   observationDuration: 5
   orbitDegrees: 360
@@ -10071,7 +10000,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 6
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":970},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Thank you","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Congratulations, Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Your journey through Northern Philippines has shown you how land, environment, and community influence different ways of life.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"You explored the mountain communities of the Kalinga and traveled through the island environment of the Ivatan.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Through their material culture, livelihoods, social relationships, beliefs, arts, and traditional systems of leadership, you discovered how Indigenous communities preserve their knowledge and identity across generations.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Your journey through the North is now complete.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":970},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Thank
+    you","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Congratulations,
+    Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Your
+    journey through Northern Philippines has shown you how land, environment, and
+    community influence different ways of life.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"You
+    explored the mountain communities of the Kalinga and traveled through the island
+    environment of the Ivatan.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Through
+    their material culture, livelihoods, social relationships, beliefs, arts, and
+    traditional systems of leadership, you discovered how Indigenous communities
+    preserve their knowledge and identity across generations.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Your
+    journey through the North is now complete.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Ivatan
+    Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: Cultural Guide
   DefaultSprite: {fileID: 0}
@@ -11496,7 +11440,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 4
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"I Understand","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"You also heard about mataw fishing along the way, didn’t you?","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Catching fish was not always seen as only a matter of preparing a boat and going out to sea.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"For some fishing communities, the beginning of the season also carried customs about when the sea could be entered and how the fishing grounds should be approached.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":590},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"I
+    Understand\",\"parentUIDs\":[3],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"You
+    also heard about mataw fishing along the way, didn\u2019t you?\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Catching
+    fish was not always seen as only a matter of preparing a boat and going out to
+    sea.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"For
+    some fishing communities, the beginning of the season also carried customs about
+    when the sea could be entered and how the fishing grounds should be approached.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Community Elder
   DefaultSprite: {fileID: 0}
@@ -12294,7 +12247,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 4
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"You’re the one who has been helping with the work around the settlement, aren’t you?","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"That reminds me of something common in the old ways of working here. A household did not always have to face a difficult task alone.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"In farming and other shared work, people could exchange their labor—helping someone today with the understanding that help could be returned when it was needed.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":590},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Continue\",\"parentUIDs\":[3],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"You\u2019re
+    the one who has been helping with the work around the settlement, aren\u2019t
+    you?\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"That
+    reminds me of something common in the old ways of working here. A household did
+    not always have to face a difficult task alone.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"In
+    farming and other shared work, people could exchange their labor\u2014helping
+    someone today with the understanding that help could be returned when it was
+    needed.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Community Elder
   DefaultSprite: {fileID: 0}
@@ -13641,7 +13604,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 5
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":780},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay, I''m ready!","parentUIDs":[4],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"You found everything. Thank you.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Island Worker","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Work here can shift between the land and the sea. Some days are spent tending crops, while others depend on fishing conditions along the coast.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Island Worker","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Knowing when to work, where to go, and what conditions to expect comes from experience passed through families and communities.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Island Worker","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"If you continue through the settlement, you’ll find the Community Elder nearby. They’ve seen how life here has changed over the years.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Island Worker","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":780},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Okay,
+    I'm ready!\",\"parentUIDs\":[4],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"You
+    found everything. Thank you.\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Island
+    Worker\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Work
+    here can shift between the land and the sea. Some days are spent tending crops,
+    while others depend on fishing conditions along the coast.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Island
+    Worker\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":4}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Knowing
+    when to work, where to go, and what conditions to expect comes from experience
+    passed through families and communities.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Island
+    Worker\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":590},\"ID\":4,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"If
+    you continue through the settlement, you\u2019ll find the Community Elder nearby.
+    They\u2019ve seen how life here has changed over the years.\",\"parentUIDs\":[3],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Island
+    Worker\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Cultural Guide
   DefaultSprite: {fileID: 0}
@@ -14639,8 +14614,20 @@ MonoBehaviour:
   cameraEndPoint: {fileID: 1970219191}
   informationPanelManager: {fileID: 359296854}
   informationTitle: Land and People
-  informationContent: The Ivatan are Indigenous people of Batanes, an island province
-    in the northernmost part of the Philippines.
+  informationContent: 'The Ivatan live in Batanes, a group of islands at the northernmost
+    part of the Philippines where the sea has long shaped movement, livelihood, and
+    communication between communities.
+
+
+    Traditional Ivatan boats were developed
+    for these island conditions. One example is the faluwa, an open-deck wooden boat
+    traditionally used to carry people and goods between islands and designed to
+    navigate the rough waters of Batanes.
+
+
+    The Ivatan relationship with the
+    sea therefore extends beyond fishing. It is also connected to travel, exchange,
+    and the knowledge required to move safely between islands.'
   transitionDuration: 1
   observationDuration: 7
   orbitDegrees: 360
@@ -15024,9 +15011,12 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 475361048}
   cameraEndPoint: {fileID: 1404657081}
   informationPanelManager: {fileID: 359296854}
-  informationTitle: Traditional House
-  informationContent: Traditional houses may use thick thatched roofing as part of
-    their distinctive construction.
+  informationTitle: Material Culture
+  informationContent: "Traditional Ivatan stone houses are covered with thick layers
+    of cogon grass rather than a thin thatched roof.\n\nThe dense roofing helps protect
+    the interior from heavy rain and strong winds. The roof is firmly supported and
+    fastened to the house, making it an important part of the structure\u2019s ability
+    to endure the severe weather of Batanes."
   transitionDuration: 1
   observationDuration: 5
   orbitDegrees: 360
@@ -16806,7 +16796,7 @@ MonoBehaviour:
   platformVisual: {fileID: 735584947}
   platformCollider: {fileID: 1941747724}
   travelInteraction: {fileID: 1941747725}
-  gameplayCamera: {fileID: 268643469}
+  gameplayCamera: {fileID: 0}
   cameraDriver: {fileID: 0}
   platformCameraPoint: {fileID: 1778151142}
   informationPanelManager: {fileID: 359296854}
@@ -17785,11 +17775,34 @@ MonoBehaviour:
   questInteractable: {fileID: 1745179413}
   entries:
   - title: Social Life
-    content: Family relationships, community cooperation, and shared responsibilities
-      are important aspects of Ivatan social life.
+    content: 'A traditional Ivatan form of reciprocal labor is known as payuhwan
+      or payuhuwan.
+
+
+      In payuhwan, people exchange labor without immediate
+      payment in money or goods. A person may help another household with farm work
+      or another demanding task, with the expectation that similar help can be returned
+      when needed.
+
+
+      This practice reflects the importance of labor-sharing
+      and mutual responsibility in Ivatan community life.'
   - title: Religious Life
-    content: Ivatan religious life reflects a history that includes older Indigenous
-      beliefs and later Christian influences.
+    content: 'One documented Ivatan tradition in Basco is kapayvanuvanuwa, a ceremonial
+      ritual connected with opening the fishing port and beginning the fishing season.
+
+
+      In
+      the traditional belief behind the ritual, spiritual beings were understood
+      to have power over the sea and its resources. Offerings were made and signs
+      were interpreted to determine whether the fishing season could begin favorably.
+
+
+      The
+      practice shows how traditional Ivatan religious beliefs could be closely connected
+      with the sea, livelihood, and the timing of community activities. Kapayvanuvanuwa
+      is specifically documented in Basco and represents one part of Ivatan cultural
+      and religious history.'
   followUpConversation: {fileID: 1098753658}
 --- !u!114 &1745179413
 MonoBehaviour:
@@ -18475,9 +18488,21 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 658310084}
   cameraEndPoint: {fileID: 0}
   informationPanelManager: {fileID: 359296854}
-  informationTitle: Ivatan Architecture
-  informationContent: Ivatan architecture reflects generations of knowledge about
-    building and living within the island environment.
+  informationTitle: Material Culture
+  informationContent: 'Ivatan houses also use features that help reduce exposure
+    to strong winds. Door and window openings are traditionally kept relatively small,
+    and heavy wooden shutters can protect them during severe weather.
+
+
+    Before
+    a strong typhoon, Ivatans may secure their windows with shutters called tapangko
+    and strengthen the roof through a practice called kapanpet, in which the roof
+    is tied down to help prevent it from being lifted by powerful winds.
+
+
+    These
+    practices show that the Ivatan house is supported not only by strong materials,
+    but also by knowledge of how to prepare the home when severe weather approaches.'
   transitionDuration: 1
   observationDuration: 5
   orbitDegrees: 360
@@ -20161,7 +20186,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 4
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay, I''m ready!","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"I’ve been trying to get everything ready for today’s work, but a few things are still missing.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Island Worker","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Some are used around the fields, while others are needed closer to the coast.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Island Worker","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"They should be somewhere nearby. Could you help me gather them?","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Island Worker","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":590},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Okay,
+    I'm ready!\",\"parentUIDs\":[3],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"I\u2019ve
+    been trying to get everything ready for today\u2019s work, but a few things are
+    still missing.\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Island
+    Worker\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Some
+    are used around the fields, while others are needed closer to the coast.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Island
+    Worker\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"They
+    should be somewhere nearby. Could you help me gather them?\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Island
+    Worker\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Cultural Guide
   DefaultSprite: {fileID: 0}
@@ -20545,7 +20578,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 4
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":590},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue","parentUIDs":[3],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"You made it all the way here.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Something I’ve always found interesting is that many objects associated with Ivatan culture were never created simply to be displayed. They were made because people needed them for work, travel, farming, or life around the islands.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Even an ordinary basket can carry that kind of history.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":590},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Continue\",\"parentUIDs\":[3],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"You
+    made it all the way here.\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Leader\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Something
+    I\u2019ve always found interesting is that many objects associated with Ivatan
+    culture were never created simply to be displayed. They were made because people
+    needed them for work, travel, farming, or life around the islands.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Leader\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Even
+    an ordinary basket can carry that kind of history.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Leader\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Community Leader
   DefaultSprite: {fileID: 0}
@@ -21595,7 +21636,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1490114913}
   - {fileID: 2112775230}
-  - {fileID: 268643470}
   - {fileID: 1378943004}
   - {fileID: 1827091382}
   - {fileID: 1350819740}

@@ -56,6 +56,7 @@ public class TboliQuestManager : MonoBehaviour,
 
     private Coroutine standaloneDialogueRoutine;
     private bool restoredFromSave;
+    private IndigiTrailChallengeQuizManager finalAssessmentManager;
 
     public TboliState CurrentState { get; private set; }
 
@@ -64,6 +65,8 @@ public class TboliQuestManager : MonoBehaviour,
     public int CulturalObjectsObserved => culturalObjectsObserved;
     public string SaveKey => "week13-15.tboli.quest";
     public int SavePriority => 0;
+    public bool IsFinalAssessmentSubmitted =>
+        finalAssessmentManager != null && finalAssessmentManager.IsSubmitted;
 
     private void Awake()
     {
@@ -78,6 +81,15 @@ public class TboliQuestManager : MonoBehaviour,
         }
 
         ResolvePlayerReferences();
+
+        // Configure the reusable Week 13-15 Final Assessment before the
+        // save system restores the scene. Its randomized set, answers, timer,
+        // and submitted result are saved independently of the quest state.
+        finalAssessmentManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+        finalAssessmentManager.Configure(
+            Week1315FinalAssessmentContent.CreateDefinition(),
+            OnFinalAssessmentResultContinue);
+
         DisableGameplay();
 
         if (objectivePanel != null)
@@ -170,8 +182,15 @@ public class TboliQuestManager : MonoBehaviour,
                 break;
 
             case TboliState.ReturnToWeaver:
-                SetState(TboliState.Completed);
-                onJourneyCompleted?.Invoke();
+                SetState(TboliState.FinalAssessment);
+
+                if (ObjectiveManager.Instance != null)
+                {
+                    ObjectiveManager.Instance.SetObjective(
+                        "Complete the Week 13-15 Final Assessment");
+                }
+
+                StartCoroutine(OpenFinalAssessmentAfterConversationClosed());
                 break;
         }
     }
@@ -342,6 +361,11 @@ public class TboliQuestManager : MonoBehaviour,
             case TboliState.ReturnToWeaver:
                 ObjectiveManager.Instance.SetObjective(
                     "Return to the Weaver");
+                break;
+
+            case TboliState.FinalAssessment:
+                ObjectiveManager.Instance.SetObjective(
+                    "Complete the Week 13-15 Final Assessment");
                 break;
 
             case TboliState.Completed:
@@ -620,6 +644,7 @@ public class TboliQuestManager : MonoBehaviour,
     {
         return JsonUtility.ToJson(new IndigiTrailQuestStateData
         {
+            version = 2,
             state = CurrentState.ToString(),
             primaryCount = importantLocationsDiscovered,
             secondaryCount = materialsGathered,
@@ -637,6 +662,12 @@ public class TboliQuestManager : MonoBehaviour,
 
         if (!Enum.TryParse(data.state, out TboliState restoredState))
             restoredState = TboliState.ExploreArea;
+
+        // Older saves marked the T'boli journey Completed immediately after
+        // the final Weaver conversation. They must now pass through the
+        // required 15-item Final Assessment before the exit can unlock.
+        if (data.version < 2 && restoredState == TboliState.Completed)
+            restoredState = TboliState.FinalAssessment;
 
         importantLocationsDiscovered = Mathf.Clamp(
             data.primaryCount,
@@ -660,6 +691,63 @@ public class TboliQuestManager : MonoBehaviour,
         ShowObjective();
         ConfigureProgressPanel();
         UpdateObjective();
+
+        if (CurrentState == TboliState.FinalAssessment)
+        {
+            PauseGameplay(showCursor: true);
+
+            if (finalAssessmentManager == null)
+            {
+                finalAssessmentManager =
+                    IndigiTrailChallengeQuizManager.EnsureInScene();
+                finalAssessmentManager.Configure(
+                    Week1315FinalAssessmentContent.CreateDefinition(),
+                    OnFinalAssessmentResultContinue);
+            }
+
+            finalAssessmentManager.StartOrResumeQuiz();
+            return;
+        }
+
+        ResumeGameplay();
+    }
+
+    private IEnumerator OpenFinalAssessmentAfterConversationClosed()
+    {
+        while (ConversationManager.Instance != null &&
+               ConversationManager.Instance.IsConversationActive)
+        {
+            yield return null;
+        }
+
+        // Give Dialogue Editor one additional frame to fully release its UI
+        // and cursor state before the assessment takes ownership of input.
+        yield return null;
+
+        if (finalAssessmentManager == null)
+        {
+            finalAssessmentManager =
+                IndigiTrailChallengeQuizManager.EnsureInScene();
+            finalAssessmentManager.Configure(
+                Week1315FinalAssessmentContent.CreateDefinition(),
+                OnFinalAssessmentResultContinue);
+        }
+
+        PauseGameplay(showCursor: true);
+        finalAssessmentManager.StartOrResumeQuiz();
+    }
+
+    private void OnFinalAssessmentResultContinue()
+    {
+        if (CurrentState != TboliState.FinalAssessment ||
+            finalAssessmentManager == null ||
+            !finalAssessmentManager.IsSubmitted)
+        {
+            return;
+        }
+
+        SetState(TboliState.Completed);
+        onJourneyCompleted?.Invoke();
         ResumeGameplay();
     }
 }

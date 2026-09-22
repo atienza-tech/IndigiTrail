@@ -62,10 +62,13 @@ public class IvatanQuestManager : MonoBehaviour,
     private int livelihoodItemsCollected;
     private Coroutine livelihoodInformationRoutine;
     private bool restoredFromSave;
+    private IndigiTrailChallengeQuizManager challengeQuizManager;
 
     public IvatanState CurrentState { get; private set; }
     public string SaveKey => "week7-9.ivatan.quest";
     public int SavePriority => 0;
+    public bool IsChallengeQuizSubmitted =>
+        challengeQuizManager != null && challengeQuizManager.IsSubmitted;
 
     private void Awake()
     {
@@ -80,6 +83,15 @@ public class IvatanQuestManager : MonoBehaviour,
         }
 
         ResolvePlayerReferences();
+
+        // Configure the reusable Week 7-9 Challenge Quiz before the save
+        // system restores this scene. This allows the selected set, answers,
+        // timer, and result to restore independently from quest progression.
+        challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+        challengeQuizManager.Configure(
+            Week79ChallengeQuizContent.CreateDefinition(),
+            OnChallengeQuizResultContinue);
+
         DisableGameplay();
 
         if (objectivePanel != null)
@@ -172,8 +184,15 @@ public class IvatanQuestManager : MonoBehaviour,
                 break;
                 
             case IvatanState.ReturnToCulturalGuide:
-                SetState(IvatanState.Completed);
-                onJourneyCompleted?.Invoke();
+                SetState(IvatanState.ChallengeQuiz);
+
+                if (ObjectiveManager.Instance != null)
+                {
+                    ObjectiveManager.Instance.SetObjective(
+                        "Complete the Week 7-9 Challenge Quiz");
+                }
+
+                StartCoroutine(OpenChallengeQuizAfterConversationClosed());
                 break;
         }
     }
@@ -358,6 +377,11 @@ public class IvatanQuestManager : MonoBehaviour,
             case IvatanState.ReturnToCulturalGuide:
                 ObjectiveManager.Instance.SetObjective(
                     "Return to the Ivatan Cultural Guide");
+                break;
+
+            case IvatanState.ChallengeQuiz:
+                ObjectiveManager.Instance.SetObjective(
+                    "Complete the Week 7-9 Challenge Quiz");
                 break;
 
             case IvatanState.Completed:
@@ -634,6 +658,7 @@ public class IvatanQuestManager : MonoBehaviour,
     {
         return JsonUtility.ToJson(new IndigiTrailQuestStateData
         {
+            version = 2,
             state = CurrentState.ToString(),
             primaryCount = locationsExplored,
             secondaryCount = houseFeaturesObserved,
@@ -651,6 +676,12 @@ public class IvatanQuestManager : MonoBehaviour,
 
         if (!Enum.TryParse(data.state, out IvatanState restoredState))
             restoredState = IvatanState.Introduction;
+
+        // Older saves marked the module Completed immediately after the final
+        // Cultural Guide conversation. They must now pass through the required
+        // combined Kalinga + Ivatan Challenge Quiz before the exit can unlock.
+        if (data.version < 2 && restoredState == IvatanState.Completed)
+            restoredState = IvatanState.ChallengeQuiz;
 
         locationsExplored = Mathf.Clamp(data.primaryCount, 0, totalLocations);
         houseFeaturesObserved = Mathf.Clamp(
@@ -683,6 +714,60 @@ public class IvatanQuestManager : MonoBehaviour,
             return;
         }
 
+        if (CurrentState == IvatanState.ChallengeQuiz)
+        {
+            PauseGameplay(showCursor: true);
+
+            if (challengeQuizManager == null)
+            {
+                challengeQuizManager =
+                    IndigiTrailChallengeQuizManager.EnsureInScene();
+                challengeQuizManager.Configure(
+                    Week79ChallengeQuizContent.CreateDefinition(),
+                    OnChallengeQuizResultContinue);
+            }
+
+            challengeQuizManager.StartOrResumeQuiz();
+            return;
+        }
+
+        ResumeGameplay();
+    }
+
+    private IEnumerator OpenChallengeQuizAfterConversationClosed()
+    {
+        while (DialogueEditor.ConversationManager.Instance != null &&
+               DialogueEditor.ConversationManager.Instance.IsConversationActive)
+        {
+            yield return null;
+        }
+
+        yield return null;
+
+        if (challengeQuizManager == null)
+        {
+            challengeQuizManager =
+                IndigiTrailChallengeQuizManager.EnsureInScene();
+            challengeQuizManager.Configure(
+                Week79ChallengeQuizContent.CreateDefinition(),
+                OnChallengeQuizResultContinue);
+        }
+
+        PauseGameplay(showCursor: true);
+        challengeQuizManager.StartOrResumeQuiz();
+    }
+
+    private void OnChallengeQuizResultContinue()
+    {
+        if (CurrentState != IvatanState.ChallengeQuiz ||
+            challengeQuizManager == null ||
+            !challengeQuizManager.IsSubmitted)
+        {
+            return;
+        }
+
+        SetState(IvatanState.Completed);
+        onJourneyCompleted?.Invoke();
         ResumeGameplay();
     }
 }

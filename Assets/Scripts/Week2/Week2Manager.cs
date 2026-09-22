@@ -10,6 +10,7 @@ public enum Week2State
     TabletsCompleted,
     MemoryCards,
     MemoryCompleted,
+    ChallengeQuiz,
     Finished
 }
 
@@ -19,7 +20,7 @@ public class Week2Manager : MonoBehaviour,
     [Serializable]
     private sealed class Week2SaveData
     {
-        public int version = 1;
+        public int version = 2;
         public string state;
         public string[] collectedTabletIds;
         public int[] matchedMemoryPairIds;
@@ -48,6 +49,7 @@ public class Week2Manager : MonoBehaviour,
 
     private bool restoredFromSave;
     private bool tabletQuestAccepted;
+    private IndigiTrailChallengeQuizManager challengeQuizManager;
 
     public string SaveKey => "week2.quest";
     public int SavePriority => 0;
@@ -58,6 +60,14 @@ public class Week2Manager : MonoBehaviour,
     {
         Instance = this;
         CurrentState = Week2State.Introduction;
+
+        // The quiz is created in Awake so CentralSaveSystem discovers it before
+        // the scene snapshot is restored. No extra scene object or Inspector
+        // wiring is required.
+        challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+        challengeQuizManager.Configure(
+            Week2ChallengeQuizContent.CreateDefinition(),
+            OnChallengeQuizResultContinue);
 
         if (starterAssetsInputs == null)
             starterAssetsInputs = FindFirstObjectByType<StarterAssetsInputs>();
@@ -363,17 +373,62 @@ if (MemoryCardInteraction.Instance != null)
         // TODO: I-aactivate natin dito ang Memory Cards mamaya.
     }
 
-    // Final Guide dialogue finished.
+    // Final Guide dialogue finished. The Week 2 exit is deliberately NOT
+    // unlocked here. The Challenge Quiz must be submitted first.
     else if (CurrentState == Week2State.MemoryCompleted)
     {
-        SetState(Week2State.Finished);
+        SetState(Week2State.ChallengeQuiz);
 
         if (ObjectiveManager.Instance != null)
-            ObjectiveManager.Instance.SetObjective("Return to Home Hub");
+            ObjectiveManager.Instance.SetObjective("Complete the Week 2 Challenge Quiz");
+
+        StartCoroutine(OpenChallengeQuizAfterConversationClosed());
+        return;
     }
 
     ResumeGameplay();
 }
+
+    private System.Collections.IEnumerator OpenChallengeQuizAfterConversationClosed()
+    {
+        // Dialogue Editor can invoke the completion event slightly before its
+        // conversation object fully closes. Keep the player paused and wait so
+        // the quiz always appears after the last Guide line has disappeared.
+        while (DialogueEditor.ConversationManager.Instance != null &&
+               DialogueEditor.ConversationManager.Instance.IsConversationActive)
+        {
+            yield return null;
+        }
+
+        yield return null;
+
+        if (challengeQuizManager == null)
+        {
+            challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+            challengeQuizManager.Configure(
+                Week2ChallengeQuizContent.CreateDefinition(),
+                OnChallengeQuizResultContinue);
+        }
+
+        PauseGameplay();
+        challengeQuizManager.StartOrResumeQuiz();
+    }
+
+    private void OnChallengeQuizResultContinue()
+    {
+        if (CurrentState != Week2State.ChallengeQuiz)
+            return;
+
+        SetState(Week2State.Finished);
+
+        if (ObjectiveManager.Instance != null)
+            ObjectiveManager.Instance.SetObjective("Return to Home Hub");
+
+        // Week2ExitPlatformReveal watches for Finished and starts its reveal on
+        // the next frame. Resume here so the player is not left locked if the
+        // reveal component is ever missing from a test scene.
+        ResumeGameplay();
+    }
 
     public bool CanInteractWithGuide()
     {
@@ -469,6 +524,12 @@ if (MemoryCardInteraction.Instance != null)
         if (!Enum.TryParse(data.state, out Week2State restoredState))
             restoredState = Week2State.Introduction;
 
+        // Saves created before the Challenge Quiz patch used Finished as the
+        // state immediately after the final Guide dialogue. Route those older
+        // saves through the new required quiz instead of silently bypassing it.
+        if (data.version < 2 && restoredState == Week2State.Finished)
+            restoredState = Week2State.ChallengeQuiz;
+
         if (restoredState == Week2State.MemoryCards &&
             data.memoryActivityCompleted)
         {
@@ -522,6 +583,7 @@ if (MemoryCardInteraction.Instance != null)
             cardInteraction.RestoreCompletion(
                 data.memoryActivityCompleted ||
                 restoredState == Week2State.MemoryCompleted ||
+                restoredState == Week2State.ChallengeQuiz ||
                 restoredState == Week2State.Finished);
         }
 
@@ -598,11 +660,32 @@ if (MemoryCardInteraction.Instance != null)
                 case Week2State.MemoryCompleted:
                     ObjectiveManager.Instance.SetObjective("Return to the Guide");
                     break;
+                case Week2State.ChallengeQuiz:
+                    ObjectiveManager.Instance.SetObjective(
+                        "Complete the Week 2 Challenge Quiz");
+                    break;
                 case Week2State.Finished:
                     ObjectiveManager.Instance.SetObjective("Return to Home Hub");
                     break;
             }
         }
-            ResumeGameplay();
+
+        if (CurrentState == Week2State.ChallengeQuiz)
+        {
+            PauseGameplay();
+
+            if (challengeQuizManager == null)
+            {
+                challengeQuizManager = IndigiTrailChallengeQuizManager.EnsureInScene();
+                challengeQuizManager.Configure(
+                    Week2ChallengeQuizContent.CreateDefinition(),
+                    OnChallengeQuizResultContinue);
+            }
+
+            challengeQuizManager.StartOrResumeQuiz();
+            return;
+        }
+
+        ResumeGameplay();
     }
 }
