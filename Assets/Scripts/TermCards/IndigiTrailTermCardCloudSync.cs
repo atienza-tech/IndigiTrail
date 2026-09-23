@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ using UnityEngine;
 /// </summary>
 public static class IndigiTrailTermCardCloudSync
 {
+    private const string AchievementCardKeysPrefs =
+        "IndigiTrail.Achievements.TermCardKeys.v1";
     [Serializable]
     private sealed class TermCardPayload
     {
@@ -45,6 +48,8 @@ public static class IndigiTrailTermCardCloudSync
             definition = definition ?? string.Empty
         };
 
+        TrackCardForAchievement(cardKey);
+
 #if UNITY_WEBGL && !UNITY_EDITOR
         try
         {
@@ -60,4 +65,43 @@ public static class IndigiTrailTermCardCloudSync
         // The website account bridge exists only in authenticated WebGL play.
 #endif
     }
+
+    private static void TrackCardForAchievement(string cardKey)
+    {
+        if (string.IsNullOrWhiteSpace(cardKey))
+            return;
+
+        string raw = PlayerPrefs.GetString(
+            AchievementCardKeysPrefs,
+            string.Empty);
+
+        HashSet<string> keys =
+            new HashSet<string>(StringComparer.Ordinal);
+
+        if (!string.IsNullOrWhiteSpace(raw))
+        {
+            string[] saved = raw.Split('|');
+            for (int i = 0; i < saved.Length; i++)
+            {
+                if (!string.IsNullOrWhiteSpace(saved[i]))
+                    keys.Add(saved[i]);
+            }
+        }
+
+        if (keys.Add(cardKey))
+        {
+            string[] ordered = new string[keys.Count];
+            keys.CopyTo(ordered);
+            Array.Sort(ordered, StringComparer.Ordinal);
+
+            PlayerPrefs.SetString(
+                AchievementCardKeysPrefs,
+                string.Join("|", ordered));
+            PlayerPrefs.Save();
+        }
+
+        IndigiTrailAchievementManager.NotifyTermCardsCollected(
+            keys.Count);
+    }
+
 }
