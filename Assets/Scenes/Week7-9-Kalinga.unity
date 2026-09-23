@@ -1430,7 +1430,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 5
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":780},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay, I will take your advise.","parentUIDs":[4],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"That''s everything. Thank you, Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Each item has its own purpose. One helps with work in the fields, another becomes part of clothing, and materials like rattan can be shaped into useful objects for everyday life.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Farming, weaving, and craftsmanship require skills that people learn, practice, and improve over time.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"But everyday life is also shaped by how people relate to one another.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":780},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay,
+    I will take your advise.","parentUIDs":[4],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"That''s
+    everything. Thank you, Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Each
+    item has its own purpose. One helps with work in the fields, another becomes
+    part of clothing, and materials like rattan can be shaped into useful objects
+    for everyday life.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Farming,
+    weaving, and craftsmanship require skills that people learn, practice, and improve
+    over time.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"But
+    everyday life is also shaped by how people relate to one another.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: Community Member
   DefaultSprite: {fileID: 0}
@@ -6144,8 +6156,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 463119843}
-  - component: {fileID: 463119842}
-  - component: {fileID: 463119841}
   m_Layer: 0
   m_Name: TravelPlatform
   m_TagString: Untagged
@@ -6153,41 +6163,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &463119841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 463119840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55e9bbfebbb850e42a2b23bdc7eff5c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KalingaTravelPlatform
-  destinationScene: Week7-9-Ivatan
-  interactionText: Travel to Ivatan
---- !u!65 &463119842
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 463119840}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4, y: 2, z: 4}
-  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!4 &463119843
 Transform:
   m_ObjectHideFlags: 0
@@ -6201,7 +6176,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1564871129}
+  - {fileID: 509218029}
   m_Father: {fileID: 1229744979}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &471095866
@@ -6404,6 +6379,230 @@ MonoBehaviour:
   rotationSpeed: 180
   rotationOffsetY: 0
   returnToOriginalRotation: 1
+--- !u!1001 &509218028
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 463119843}
+    m_Modifications:
+    - target: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_Name
+      value: stone+circular+platform+3d+model
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.117
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.638
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.54097456
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.841039
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2903306398832284362, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 114.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5.5048
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5.5048
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5.5048
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509218035}
+    - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509218034}
+    - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509218033}
+    - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509218032}
+    - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509218031}
+  m_SourcePrefab: {fileID: 7446590082972375451, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+--- !u!4 &509218029 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+  m_PrefabInstance: {fileID: 509218028}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &509218030 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+  m_PrefabInstance: {fileID: 509218028}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &509218031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509218030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55e9bbfebbb850e42a2b23bdc7eff5c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KalingaTravelPlatform
+  destinationScene: Week7-9-Ivatan
+  interactionText: Travel to Ivatan
+--- !u!65 &509218032
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509218030}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.33868244, y: 0.154635, z: 0.3970158}
+  m_Center: {x: 0.27485123, y: -0.25282413, z: 0.6459712}
+--- !u!65 &509218033
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509218030}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5612337, y: 0.11944755, z: 0.64471334}
+  m_Center: {x: 0.26553768, y: -0.2704177, z: 0.64914227}
+--- !u!65 &509218034
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509218030}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.33868244, y: 0.154635, z: 0.3970158}
+  m_Center: {x: 0.27485123, y: -0.25282413, z: 0.6459712}
+--- !u!65 &509218035
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509218030}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.85350615, y: 0.07045772, z: 0.8420497}
+  m_Center: {x: 0.24837537, y: -0.2949124, z: 0.6540756}
 --- !u!4 &511107578 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1507636620937791777, guid: 7097ba7ba649e1f41bba232312bdcbd8, type: 3}
@@ -9715,7 +9914,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 6
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":970},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay, I''ll look around and try to find them.","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Perfect timing, Adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"I was preparing what we need for today’s work, but a few things were left around the settlement.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"There should be an agricultural tool, some woven material, and a crafting material nearby.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Could you help me gather them?","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"As you find each one, take a closer look. Their uses can tell you something about the work and skills practiced in the community.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Member","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":970},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Okay,
+    I'll look around and try to find them.\",\"parentUIDs\":[5],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Perfect
+    timing, Adventurer.\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Member\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"I
+    was preparing what we need for today\u2019s work, but a few things were left
+    around the settlement.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Member\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":4}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"There
+    should be an agricultural tool, some woven material, and a crafting material
+    nearby.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Member\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":5}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":590},\"ID\":4,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Could
+    you help me gather them?\",\"parentUIDs\":[3],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Member\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":780},\"ID\":5,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"As
+    you find each one, take a closer look. Their uses can tell you something about
+    the work and skills practiced in the community.\",\"parentUIDs\":[4],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Member\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Community Member
   DefaultSprite: {fileID: 0}
@@ -12803,8 +13016,16 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 1529500490}
   cameraEndPoint: {fileID: 151199753}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: "Land and People"
-  informationContent: "A traditional Kalinga village or community may be referred to as an ili. It is more than a collection of houses; relationships among families, community responsibilities, land, and customary practices help connect the people who belong to it.\n\nDifferent Kalinga communities may have their own local traditions and histories, which is why Kalinga culture should not be understood as completely identical from one community to another."
+  informationTitle: Land and People
+  informationContent: 'A traditional Kalinga village or community may be referred
+    to as an ili. It is more than a collection of houses; relationships among families,
+    community responsibilities, land, and customary practices help connect the people
+    who belong to it.
+
+
+    Different Kalinga communities may have their own local
+    traditions and histories, which is why Kalinga culture should not be understood
+    as completely identical from one community to another.'
   transitionDuration: 1
   observationDuration: 7
   orbitDegrees: 180
@@ -13572,8 +13793,15 @@ MonoBehaviour:
   hideVisualAfterCollection: 1
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: "Arts and Crafts"
-  informationContent: "Materials such as rattan and bamboo can be transformed into baskets and other useful objects through careful weaving and construction.\n\nFor example, Kalinga women have used a rattan carrying basket called an awit to transport harvested rice, vegetables, and root crops from the fields. This shows how craftsmanship can respond directly to everyday needs such as farming, carrying, and storage."
+  informationTitle: Arts and Crafts
+  informationContent: 'Materials such as rattan and bamboo can be transformed into
+    baskets and other useful objects through careful weaving and construction.
+
+
+    For
+    example, Kalinga women have used a rattan carrying basket called an awit to transport
+    harvested rice, vegetables, and root crops from the fields. This shows how craftsmanship
+    can respond directly to everyday needs such as farming, carrying, and storage.'
   conversation: {fileID: 0}
   stateConversations: []
 --- !u!65 &1057420382
@@ -15240,8 +15468,15 @@ MonoBehaviour:
   hideVisualAfterCollection: 1
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: "Economic Activities"
-  informationContent: "Agriculture has long supported the livelihood of many Kalinga communities. Farming may involve both irrigated rice fields and upland cultivation, depending on the landscape and available water.\n\nAgricultural tools are therefore not simply work equipment; they reflect practical knowledge about preparing the land, cultivating crops, and producing food within the mountain environment."
+  informationTitle: Economic Activities
+  informationContent: 'Agriculture has long supported the livelihood of many Kalinga
+    communities. Farming may involve both irrigated rice fields and upland cultivation,
+    depending on the landscape and available water.
+
+
+    Agricultural tools are
+    therefore not simply work equipment; they reflect practical knowledge about preparing
+    the land, cultivating crops, and producing food within the mountain environment.'
   conversation: {fileID: 0}
   stateConversations: []
 --- !u!65 &1214865566
@@ -15397,9 +15632,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KalingaExitPlatformReveal
   travelPlatform: {fileID: 463119840}
-  platformVisual: {fileID: 1564871129}
-  platformCollider: {fileID: 463119842}
-  travelInteraction: {fileID: 463119841}
+  platformVisual: {fileID: 0}
+  platformCollider: {fileID: 0}
+  travelInteraction: {fileID: 0}
   gameplayCamera: {fileID: 567407738}
   cameraDriver: {fileID: 567407735}
   platformCameraPoint: {fileID: 1318925220}
@@ -15449,7 +15684,7 @@ Transform:
   m_GameObject: {fileID: 1229744977}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 110.06, y: 13.56, z: 102.47}
+  m_LocalPosition: {x: 108.6, y: 14.588, z: 99.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18422,8 +18657,25 @@ MonoBehaviour:
   informationPanelManager: {fileID: 296920566}
   questInteractable: {fileID: 1401405124}
   entries:
-  - title: "Traditional Political Structure"
-    content: "The bodong is a traditional Kalinga peace-pact system established between communities to maintain peaceful relationships, settle disputes, and define responsibilities between the groups involved.\n\nThe agreement is guided by customary rules known as the pagta, which set the terms and responsibilities that members of the participating communities are expected to observe.\n\nRespected elders and leaders, including pangat, have traditionally played important roles in customary decision-making and conflict settlement.\n\nThe bodong shows that leadership in Kalinga society can involve not only guiding one community, but also maintaining relationships and resolving problems between communities."
+  - title: Traditional Political Structure
+    content: 'The bodong is a traditional Kalinga peace-pact system established between
+      communities to maintain peaceful relationships, settle disputes, and define
+      responsibilities between the groups involved.
+
+
+      The agreement is guided
+      by customary rules known as the pagta, which set the terms and responsibilities
+      that members of the participating communities are expected to observe.
+
+
+      Respected
+      elders and leaders, including pangat, have traditionally played important roles
+      in customary decision-making and conflict settlement.
+
+
+      The bodong shows
+      that leadership in Kalinga society can involve not only guiding one community,
+      but also maintaining relationships and resolving problems between communities.'
 --- !u!114 &1401405124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19708,8 +19960,19 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 124015008}
   cameraEndPoint: {fileID: 1493239253}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: "Land and People"
-  informationContent: "Agriculture has long been an important part of life in many Kalinga communities. Farming practices vary according to the landscape and availability of water.\n\nPayaw refers to wet-rice fields or terraces, while uma refers to upland or swidden fields. These different farming systems show how communities developed ways of producing food according to the conditions of their environment.\n\nRice remains an important crop, together with other crops cultivated in upland areas."
+  informationTitle: Land and People
+  informationContent: 'Agriculture has long been an important part of life in many
+    Kalinga communities. Farming practices vary according to the landscape and availability
+    of water.
+
+
+    Payaw refers to wet-rice fields or terraces, while uma refers
+    to upland or swidden fields. These different farming systems show how communities
+    developed ways of producing food according to the conditions of their environment.
+
+
+    Rice
+    remains an important crop, together with other crops cultivated in upland areas.'
   transitionDuration: 1
   observationDuration: 7
   orbitDegrees: 180
@@ -19853,11 +20116,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1490090135}
   m_CullTransparentMesh: 1
---- !u!1 &1490347305 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-  m_PrefabInstance: {fileID: 1564871128}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1493239252
 GameObject:
   m_ObjectHideFlags: 0
@@ -20312,10 +20570,43 @@ MonoBehaviour:
   informationPanelManager: {fileID: 296920566}
   questInteractable: {fileID: 1514280036}
   entries:
-  - title: "Social Life"
-    content: "In traditional Kalinga society, family relationships can extend into a wider kinship circle known as a lunap.\n\nA lunap may include relatives across several generations, with members sharing responsibilities and obligations toward one another.\n\nThese kinship relationships can influence cooperation, marriage, support during important events, conflict settlement, and participation in community affairs.\n\nThis shows how Kalinga social life can extend beyond the immediate household and involve broader networks of relatives and shared responsibilities."
-  - title: "Religious Life"
-    content: "Traditional Kalinga beliefs include Kabunyan, regarded as a supreme being associated with creation, life, and death.\n\nTraditional beliefs also recognize spiritual beings connected with nature and deceased ancestors and relatives.\n\nRituals have historically formed part of important occasions such as agriculture, healing, marriage, and death. These beliefs and practices reflect ways earlier generations understood their relationship with people, nature, ancestors, and the spiritual world.\n\nReligious practices among Kalinga communities have also changed over time, and traditions may differ from one community to another."
+  - title: Social Life
+    content: 'In traditional Kalinga society, family relationships can extend into
+      a wider kinship circle known as a lunap.
+
+
+      A lunap may include relatives
+      across several generations, with members sharing responsibilities and obligations
+      toward one another.
+
+
+      These kinship relationships can influence cooperation,
+      marriage, support during important events, conflict settlement, and participation
+      in community affairs.
+
+
+      This shows how Kalinga social life can extend
+      beyond the immediate household and involve broader networks of relatives and
+      shared responsibilities.'
+  - title: Religious Life
+    content: 'Traditional Kalinga beliefs include Kabunyan, regarded as a supreme
+      being associated with creation, life, and death.
+
+
+      Traditional beliefs
+      also recognize spiritual beings connected with nature and deceased ancestors
+      and relatives.
+
+
+      Rituals have historically formed part of important occasions
+      such as agriculture, healing, marriage, and death. These beliefs and practices
+      reflect ways earlier generations understood their relationship with people,
+      nature, ancestors, and the spiritual world.
+
+
+      Religious practices among
+      Kalinga communities have also changed over time, and traditions may differ
+      from one community to another.'
 --- !u!114 &1514280036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20646,7 +20937,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 12
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":2110},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue","parentUIDs":[11],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"So, the Elder sent you here.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Families may settle many matters among themselves, but disagreements do not always remain within one household or even one community.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"When relationships between communities are affected, people need a way to talk, reach an agreement, and prevent conflict from continuing.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Among the Kalinga, one tradition that has served this purpose is the bodong.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"A peace pact lasts only when people are willing to honor what was agreed upon.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":7}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":970},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"Leaders may help settle a dispute, but the responsibility does not end with them. The communities involved also have to respect the agreement.","parentUIDs":[5],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":8}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1160},"ID":7,"ParamActions":[],"TMPFontGUID":null,"Text":"That is why the bodong is not simply about ending a conflict. It is also about preserving a relationship after the disagreement has been settled.","parentUIDs":[6],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":9}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1350},"ID":8,"ParamActions":[],"TMPFontGUID":null,"Text":"Well done, Adventurer.","parentUIDs":[7],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":10}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1540},"ID":9,"ParamActions":[],"TMPFontGUID":null,"Text":"Your journey through Northern Philippines is not yet complete.","parentUIDs":[8],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":11}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1730},"ID":10,"ParamActions":[],"TMPFontGUID":null,"Text":"Beyond these mountains lies another Indigenous community shaped by a very different environment.","parentUIDs":[9],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1920},"ID":11,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue your journey and discover the life of the Ivatan.","parentUIDs":[10],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":2110},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue","parentUIDs":[11],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"So,
+    the Elder sent you here.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Families
+    may settle many matters among themselves, but disagreements do not always remain
+    within one household or even one community.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"When
+    relationships between communities are affected, people need a way to talk, reach
+    an agreement, and prevent conflict from continuing.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Among
+    the Kalinga, one tradition that has served this purpose is the bodong.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"A
+    peace pact lasts only when people are willing to honor what was agreed upon.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":7}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":970},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"Leaders
+    may help settle a dispute, but the responsibility does not end with them. The
+    communities involved also have to respect the agreement.","parentUIDs":[5],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":8}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1160},"ID":7,"ParamActions":[],"TMPFontGUID":null,"Text":"That
+    is why the bodong is not simply about ending a conflict. It is also about preserving
+    a relationship after the disagreement has been settled.","parentUIDs":[6],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":9}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1350},"ID":8,"ParamActions":[],"TMPFontGUID":null,"Text":"Well
+    done, Adventurer.","parentUIDs":[7],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":10}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1540},"ID":9,"ParamActions":[],"TMPFontGUID":null,"Text":"Your
+    journey through Northern Philippines is not yet complete.","parentUIDs":[8],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":11}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1730},"ID":10,"ParamActions":[],"TMPFontGUID":null,"Text":"Beyond
+    these mountains lies another Indigenous community shaped by a very different
+    environment.","parentUIDs":[9],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1920},"ID":11,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue
+    your journey and discover the life of the Ivatan.","parentUIDs":[10],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community
+    Leader","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: Community Leader
   DefaultSprite: {fileID: 0}
@@ -21107,105 +21425,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1007328568}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1564871128
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 463119843}
-    m_Modifications:
-    - target: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_Name
-      value: stone+circular+platform+3d+model
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 3.0376372
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3.0376382
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 3.0376372
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.99996597
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.008251326
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0.946
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1564871130}
-  m_SourcePrefab: {fileID: 7446590082972375451, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
---- !u!4 &1564871129 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4467138112451190354, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
-  m_PrefabInstance: {fileID: 1564871128}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &1564871130
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1490347305}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 5540059843306572900, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
 --- !u!1 &1583213814
 GameObject:
   m_ObjectHideFlags: 0
@@ -22769,7 +22988,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 6
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":970},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay, I''m ready!","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Adventurer, welcome to Northern Philippines.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Here, you will learn about two Indigenous communities: the Kalinga and the Ivatan.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Each community has developed its own ways of living, working, building, and maintaining traditions within the environment they call home.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"As you continue, pay attention to the land, the people, and the practices that shape everyday community life.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Your first destination is the Kalinga community.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":970},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Okay,
+    I''m ready!","parentUIDs":[5],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Adventurer,
+    welcome to Northern Philippines.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural
+    Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Here,
+    you will learn about two Indigenous communities: the Kalinga and the Ivatan.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural
+    Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Each
+    community has developed its own ways of living, working, building, and maintaining
+    traditions within the environment they call home.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural
+    Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"As
+    you continue, pay attention to the land, the people, and the practices that shape
+    everyday community life.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural
+    Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Your
+    first destination is the Kalinga community.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Cultural
+    Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
   DefaultName: Cultural Guide
   DefaultSprite: {fileID: 0}
@@ -26086,7 +26318,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 8
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":1350},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"Continue","parentUIDs":[7],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"When I was younger, the elders often reminded us that a person never stands alone.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Family ties reach beyond one household. In times of work, celebration, difficulty, or disagreement, relatives may share responsibilities and support one another.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"These relationships have long helped shape how people live together in Kalinga communities.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"The teachings passed down by earlier generations were not only about relationships among people.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":6}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"They also helped explain important moments in life—planting and harvest, illness, death, and the forces of nature that surrounded the community.","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":7}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":970},"ID":6,"ParamActions":[],"TMPFontGUID":null,"Text":"The beliefs and relationships carried by earlier generations help us understand how Kalinga communities viewed responsibility, family, nature, and the world around them.","parentUIDs":[5],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":1160},"ID":7,"ParamActions":[],"TMPFontGUID":null,"Text":"Some practices have continued, while others have changed as communities adapted over time.","parentUIDs":[6],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Community Elder","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
+  json: "{\"Options\":[{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":460,\"yPos\":1350},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Continue\",\"parentUIDs\":[7],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":2}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":20,\"yPos\":20},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"When
+    I was younger, the elders often reminded us that a person never stands alone.\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":210},\"ID\":2,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Family
+    ties reach beyond one household. In times of work, celebration, difficulty, or
+    disagreement, relatives may share responsibilities and support one another.\",\"parentUIDs\":[0],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":4}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":400},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"These
+    relationships have long helped shape how people live together in Kalinga communities.\",\"parentUIDs\":[2],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":5}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":590},\"ID\":4,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"The
+    teachings passed down by earlier generations were not only about relationships
+    among people.\",\"parentUIDs\":[3],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":6}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":780},\"ID\":5,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"They
+    also helped explain important moments in life\u2014planting and harvest, illness,
+    death, and the forces of nature that surrounded the community.\",\"parentUIDs\":[4],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":7}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":970},\"ID\":6,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"The
+    beliefs and relationships carried by earlier generations help us understand how
+    Kalinga communities viewed responsibility, family, nature, and the world around
+    them.\",\"parentUIDs\":[5],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":20,\"yPos\":1160},\"ID\":7,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"Some
+    practices have continued, while others have changed as communities adapted over
+    time.\",\"parentUIDs\":[6],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"Community
+    Elder\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":1}]}"
   saveVersion: 110
   DefaultName: Community Elder
   DefaultSprite: {fileID: 0}
@@ -26597,8 +26849,15 @@ MonoBehaviour:
   hideVisualAfterCollection: 1
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: "Material Culture"
-  informationContent: "Weaving is part of Kalinga material culture and produces clothing that combines practical use with skilled textile work.\n\nOne documented example is the lilaktob or lilagtob, a handwoven wrap-around skirt associated with Kalinga weaving. Its patterned construction demonstrates the knowledge involved in preparing threads, weaving, dyeing, and creating designs."
+  informationTitle: Material Culture
+  informationContent: 'Weaving is part of Kalinga material culture and produces clothing
+    that combines practical use with skilled textile work.
+
+
+    One documented example
+    is the lilaktob or lilagtob, a handwoven wrap-around skirt associated with Kalinga
+    weaving. Its patterned construction demonstrates the knowledge involved in preparing
+    threads, weaving, dyeing, and creating designs.'
   conversation: {fileID: 0}
   stateConversations: []
 --- !u!65 &2046471586
@@ -26755,8 +27014,16 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 20959356}
   cameraEndPoint: {fileID: 1130074675}
   informationPanelManager: {fileID: 296920566}
-  informationTitle: "Land and People"
-  informationContent: "Kalinga communities developed within the rugged mountains and river valleys of the Cordillera in Northern Luzon. The landscape provides land and water needed for farming, settlement, and other activities that support community life.\n\nFor the Kalinga, the land is closely connected to livelihood and social life. Different parts of the environment may serve as residential areas, farms, forests, grazing grounds, and other spaces important to the community."
+  informationTitle: Land and People
+  informationContent: 'Kalinga communities developed within the rugged mountains
+    and river valleys of the Cordillera in Northern Luzon. The landscape provides
+    land and water needed for farming, settlement, and other activities that support
+    community life.
+
+
+    For the Kalinga, the land is closely connected to livelihood
+    and social life. Different parts of the environment may serve as residential
+    areas, farms, forests, grazing grounds, and other spaces important to the community.'
   transitionDuration: 1.5
   observationDuration: 7
   orbitDegrees: 75

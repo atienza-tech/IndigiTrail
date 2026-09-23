@@ -1042,6 +1042,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1930905312}
+    - targetCorrespondingSourceObject: {fileID: -9202605092671148497, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1930905317}
   m_SourcePrefab: {fileID: 7446590082972375451, guid: 5154acb2de9b36a4aad7935cb165ad9b, type: 3}
 --- !u!1001 &69053521
 PrefabInstance:
@@ -26643,12 +26646,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.33868244, y: 0.154635, z: 0.3970158}
-  m_Center: {x: 0.27485123, y: -0.25282413, z: 0.6459712}
+  m_Size: {x: 0.33868244, y: 0.15522736, z: 0.3970158}
+  m_Center: {x: 0.27485123, y: -0.2525298, z: 0.6459712}
 --- !u!65 &1930905314
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26689,8 +26692,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.33868244, y: 0.154635, z: 0.3970158}
-  m_Center: {x: 0.27485123, y: -0.25282413, z: 0.6459712}
+  m_Size: {x: 0.33868244, y: 0.16229719, z: 0.3970158}
+  m_Center: {x: 0.27485123, y: -0.24899472, z: 0.6459712}
 --- !u!65 &1930905316
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26712,6 +26715,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.85350615, y: 0.07045772, z: 0.8420497}
   m_Center: {x: 0.24837537, y: -0.2949124, z: 0.6540756}
+--- !u!65 &1930905317
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1930905311}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.10358008, y: 0.154635, z: 0.097972594}
+  m_Center: {x: 0.26236674, y: -0.25282413, z: 0.63256127}
 --- !u!1001 &1933476587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27463,14 +27487,24 @@ PrefabInstance:
       propertyPath: m_Name
       value: PT_Wooden_Bridge_02
       objectReference: {fileID: 0}
+    - target: {fileID: 6922981246204054587, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 2009224621}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1570551007245605127, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
 --- !u!4 &2009224620 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2758808173843430218, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
+  m_PrefabInstance: {fileID: 2009224619}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2009224621 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3085657497406188208, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
   m_PrefabInstance: {fileID: 2009224619}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2020817105
