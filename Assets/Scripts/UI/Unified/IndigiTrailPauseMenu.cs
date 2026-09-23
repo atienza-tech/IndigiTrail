@@ -529,22 +529,177 @@ public sealed class IndigiTrailPauseMenu : MonoBehaviour
     private GameObject BuildControlsPage()
     {
         GameObject page = CreatePage("Controls Page");
-        AddLabel(page.transform, "CONTROLS", 36f, new Vector2(0f, -22f), new Vector2(630f, 60f), true);
-        string controls =
-            "<color=#C9A35A>W A S D</color>     Move\n" +
-            "<color=#C9A35A>MOUSE</color>       Look\n" +
-            "<color=#C9A35A>HOLD RMB</color>    Temporary mouse look\n" +
-            "<color=#C9A35A>LEFT SHIFT</color> Toggle mouse-look lock\n" +
-            "<color=#C9A35A>Q</color>           Sprint\n" +
-            "<color=#C9A35A>SPACE</color>       Jump\n" +
-            "<color=#C9A35A>E</color>           Interact\n" +
-            "<color=#C9A35A>LEFT CLICK</color>  UI / dialogue\n" +
-            "<color=#C9A35A>ESC</color>         Pause / back";
-        TMP_Text text = AddLabel(page.transform, controls, 22f, new Vector2(0f, -275f), new Vector2(580f, 360f), false);
-        text.alignment = TextAlignmentOptions.MidlineLeft;
-        text.lineSpacing = 18f;
-        AddButton(page.transform, "BACK", new Vector2(0f, -518f), () => ShowPage(0));
+
+        TMP_Text title = AddLabel(
+            page.transform,
+            "CONTROLS",
+            40f,
+            new Vector2(0f, -12f),
+            new Vector2(900f, 60f),
+            true);
+        title.characterSpacing = 2.5f;
+
+        TMP_Text subtitle = AddLabel(
+            page.transform,
+            "QUICK REFERENCE  /  KEYBOARD & MOUSE",
+            15f,
+            new Vector2(0f, -68f),
+            new Vector2(900f, 30f),
+            false);
+        subtitle.color = IndigiTrailUITheme.Muted;
+        subtitle.characterSpacing = 1.4f;
+
+        GameObject movementPanel = CreateControlsSection(
+            page.transform,
+            "MOVEMENT & CAMERA",
+            new Vector2(-305f, -116f),
+            new Vector2(570f, 392f));
+
+        AddControlRow(movementPanel.transform, "WASD", "Move", -62f);
+        AddControlRow(movementPanel.transform, "MOUSE", "Look", -120f);
+        AddControlRow(movementPanel.transform, "HOLD RMB", "Temporary mouse look", -178f);
+        AddControlRow(movementPanel.transform, "LEFT SHIFT", "Toggle mouse-look lock", -236f);
+        AddControlRow(movementPanel.transform, "Q", "Sprint", -294f);
+
+        GameObject actionPanel = CreateControlsSection(
+            page.transform,
+            "GAMEPLAY & MENU",
+            new Vector2(305f, -116f),
+            new Vector2(570f, 392f));
+
+        AddControlRow(actionPanel.transform, "SPACE", "Jump", -62f);
+        AddControlRow(actionPanel.transform, "E", "Interact", -120f);
+        AddControlRow(actionPanel.transform, "LEFT CLICK", "UI / dialogue", -178f);
+        AddControlRow(actionPanel.transform, "ESC", "Pause / back", -236f);
+
+        TMP_Text tip = AddLabel(
+            actionPanel.transform,
+            "TIP  •  Hold RMB for temporary camera control, or use Left Shift to keep mouse-look locked.",
+            13.5f,
+            new Vector2(0f, -316f),
+            new Vector2(500f, 48f),
+            false);
+        tip.color = IndigiTrailUITheme.Muted;
+        tip.enableWordWrapping = true;
+        tip.alignment = TextAlignmentOptions.TopLeft;
+
+        Button backButton = AddButton(
+            page.transform,
+            "BACK",
+            new Vector2(0f, -548f),
+            () => ShowPage(0));
+        RectTransform backRect = backButton.transform as RectTransform;
+        backRect.sizeDelta = new Vector2(260f, 56f);
+
+        TMP_Text escHint = AddLabel(
+            page.transform,
+            "ESC  •  BACK",
+            13f,
+            new Vector2(0f, -612f),
+            new Vector2(300f, 26f),
+            false);
+        escHint.color = IndigiTrailUITheme.Muted;
+        escHint.characterSpacing = 1.2f;
+
         return page;
+    }
+
+    private static GameObject CreateControlsSection(
+        Transform parent,
+        string heading,
+        Vector2 position,
+        Vector2 size)
+    {
+        GameObject panel = CreatePanel(
+            heading + " Panel",
+            parent,
+            new Color32(7, 17, 21, 188));
+
+        RectTransform rect = panel.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+
+        Outline outline = panel.AddComponent<Outline>();
+        outline.effectColor = new Color32(201, 163, 90, 105);
+        outline.effectDistance = new Vector2(1f, -1f);
+        outline.useGraphicAlpha = true;
+
+        TMP_Text sectionTitle = AddLabel(
+            panel.transform,
+            heading,
+            16f,
+            new Vector2(0f, -16f),
+            new Vector2(size.x - 44f, 30f),
+            true);
+        sectionTitle.alignment = TextAlignmentOptions.MidlineLeft;
+        sectionTitle.color = IndigiTrailUITheme.Gold;
+        sectionTitle.characterSpacing = 1.6f;
+
+        GameObject divider = CreatePanel(
+            "Section Divider",
+            panel.transform,
+            new Color32(201, 163, 90, 90));
+        RectTransform dividerRect = divider.GetComponent<RectTransform>();
+        dividerRect.anchorMin = dividerRect.anchorMax = dividerRect.pivot = new Vector2(0.5f, 1f);
+        dividerRect.anchoredPosition = new Vector2(0f, -50f);
+        dividerRect.sizeDelta = new Vector2(size.x - 44f, 1f);
+        divider.GetComponent<Image>().raycastTarget = false;
+
+        return panel;
+    }
+
+    private static void AddControlRow(
+        Transform parent,
+        string key,
+        string action,
+        float y)
+    {
+        GameObject row = CreatePanel(
+            key + " Control Row",
+            parent,
+            new Color32(11, 23, 27, 185));
+
+        RectTransform rowRect = row.GetComponent<RectTransform>();
+        rowRect.anchorMin = rowRect.anchorMax = rowRect.pivot = new Vector2(0.5f, 1f);
+        rowRect.anchoredPosition = new Vector2(0f, y);
+        rowRect.sizeDelta = new Vector2(520f, 50f);
+
+        GameObject keyBadge = CreatePanel(
+            key + " Key",
+            row.transform,
+            new Color32(34, 45, 48, 235));
+        RectTransform keyRect = keyBadge.GetComponent<RectTransform>();
+        keyRect.anchorMin = keyRect.anchorMax = keyRect.pivot = new Vector2(0f, 0.5f);
+        keyRect.anchoredPosition = new Vector2(12f, 0f);
+        keyRect.sizeDelta = new Vector2(150f, 34f);
+
+        Outline keyOutline = keyBadge.AddComponent<Outline>();
+        keyOutline.effectColor = new Color32(201, 163, 90, 125);
+        keyOutline.effectDistance = new Vector2(1f, -1f);
+        keyOutline.useGraphicAlpha = true;
+
+        TMP_Text keyText = AddLabel(
+            keyBadge.transform,
+            key,
+            14.5f,
+            Vector2.zero,
+            keyRect.sizeDelta,
+            true);
+        Stretch(keyText.rectTransform);
+        keyText.alignment = TextAlignmentOptions.Center;
+        keyText.color = IndigiTrailUITheme.Gold;
+        keyText.characterSpacing = 0.8f;
+
+        TMP_Text actionText = AddLabel(
+            row.transform,
+            action,
+            17f,
+            new Vector2(88f, -7f),
+            new Vector2(330f, 36f),
+            false);
+        actionText.alignment = TextAlignmentOptions.MidlineLeft;
+        actionText.color = IndigiTrailUITheme.Ivory;
     }
 
     private GameObject BuildQuitConfirmationPage()

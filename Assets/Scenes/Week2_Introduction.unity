@@ -16308,8 +16308,8 @@ Transform:
   m_GameObject: {fileID: 1174383926}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1137.4242, y: 5.066, z: 511.9164}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1137.4242, y: 4.11, z: 511.9164}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1177876692}
@@ -16543,7 +16543,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &1177876694
 Canvas:
   m_ObjectHideFlags: 0
@@ -18223,8 +18223,8 @@ Transform:
   m_GameObject: {fileID: 1280622382}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1150.0492, y: 5.579483, z: 548.4046}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1150.0492, y: 4.996, z: 548.4046}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 438269212}
@@ -18665,8 +18665,8 @@ Transform:
   m_GameObject: {fileID: 1300565700}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1191.7179, y: 4.3105803, z: 527.6603}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1191.7179, y: 3.531, z: 527.6603}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 373483918}
@@ -20158,8 +20158,8 @@ Transform:
   m_GameObject: {fileID: 1416145807}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1147.7823, y: 4.73, z: 539.8882}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1149.214, y: 4.023, z: 538.386}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1062015611}
@@ -27445,11 +27445,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2758808173843430218, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1118.62
+      value: 1118.9
       objectReference: {fileID: 0}
     - target: {fileID: 2758808173843430218, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.67
+      value: 2.53
       objectReference: {fileID: 0}
     - target: {fileID: 2758808173843430218, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
       propertyPath: m_LocalPosition.z
@@ -27483,14 +27483,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.23
       objectReference: {fileID: 0}
+    - target: {fileID: 3085657497406188208, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3150659591428136679, guid: bd052fa0af4606441b64247c9376489a, type: 3}
     - target: {fileID: 3243314962588885488, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
       propertyPath: m_Name
       value: PT_Wooden_Bridge_02
       objectReference: {fileID: 0}
     - target: {fileID: 6922981246204054587, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
+      propertyPath: m_LODs.Array.data[1].screenRelativeHeight
+      value: 0.01041157
+      objectReference: {fileID: 0}
+    - target: {fileID: 6922981246204054587, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
       propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
       value: 
       objectReference: {fileID: 2009224621}
+    - target: {fileID: 7471486200458557985, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 6930846376202869729, guid: 06585c4a497d08f4591a54ccfdb05bcf, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1570551007245605127, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
@@ -28413,8 +28425,8 @@ Transform:
   m_GameObject: {fileID: 2099205841}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1177.871, y: 4.924, z: 497.2161}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1177.871, y: 4.038, z: 497.2161}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2035914521}
