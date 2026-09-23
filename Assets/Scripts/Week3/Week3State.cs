@@ -23,8 +23,7 @@ public enum Week3State
 
     ReturnToGuide,
 
-    // Appended after Completed to preserve the serialized numeric value of
-    // every existing Week 3-4 state in scene/prefab data.
-    Completed,
-    ChallengeQuiz
+    ChallengeQuiz,
+
+    Completed
 }
