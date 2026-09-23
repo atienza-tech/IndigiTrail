@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2569349}
   - component: {fileID: 2569348}
-  - component: {fileID: 2569350}
   m_Layer: 0
   m_Name: Dialogue_07_CommunityElder_Part2
   m_TagString: Untagged
@@ -195,32 +194,6 @@ Transform:
   - {fileID: 1058955901}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2569350
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2569347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 07 Community Elder Part2
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &19053130
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,7 +631,6 @@ GameObject:
   m_Component:
   - component: {fileID: 26626028}
   - component: {fileID: 26626027}
-  - component: {fileID: 26626029}
   m_Layer: 0
   m_Name: Dialogue_01_Weaver_Introduction
   m_TagString: Untagged
@@ -731,32 +703,6 @@ Transform:
   - {fileID: 2057639355}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &26626029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 26626026}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 01 Weaver Introduction
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &31226358
 GameObject:
   m_ObjectHideFlags: 0
@@ -3277,7 +3223,6 @@ GameObject:
   m_Component:
   - component: {fileID: 246291673}
   - component: {fileID: 246291672}
-  - component: {fileID: 246291674}
   m_Layer: 0
   m_Name: Dialogue_02_CommunityWorker_Request
   m_TagString: Untagged
@@ -3371,32 +3316,6 @@ Transform:
   - {fileID: 579688713}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &246291674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 246291671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 02 Community Worker Request
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &263443356
 GameObject:
   m_ObjectHideFlags: 0
@@ -3593,7 +3512,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 06 Community Elder Part1
+  displayName: Elder
   useGameObjectNameWhenEmpty: 0
   fontAsset: {fileID: 0}
   fontSize: 4
@@ -7101,7 +7020,6 @@ GameObject:
   m_Component:
   - component: {fileID: 539634652}
   - component: {fileID: 539634651}
-  - component: {fileID: 539634653}
   m_Layer: 0
   m_Name: Dialogue_12_Weaver_Final
   m_TagString: Untagged
@@ -7194,32 +7112,6 @@ Transform:
   - {fileID: 89585167}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &539634653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 539634650}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 12 Weaver Final
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!4 &542140796 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4467138112451190354, guid: 71f718eb32a2b1340a702fe88ff15656, type: 3}
@@ -8713,7 +8605,6 @@ GameObject:
   m_Component:
   - component: {fileID: 649892838}
   - component: {fileID: 649892837}
-  - component: {fileID: 649892839}
   m_Layer: 0
   m_Name: Dialogue_08_CommunityElder_Part3
   m_TagString: Untagged
@@ -8781,32 +8672,6 @@ Transform:
   - {fileID: 289193674}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &649892839
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 649892836}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 08 Community Elder Part3
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &662279979
 GameObject:
   m_ObjectHideFlags: 0
@@ -8892,7 +8757,6 @@ GameObject:
   m_Component:
   - component: {fileID: 670462310}
   - component: {fileID: 670462309}
-  - component: {fileID: 670462311}
   m_Layer: 0
   m_Name: Dialogue_10_CommunityLeader_Part1
   m_TagString: Untagged
@@ -8977,32 +8841,6 @@ Transform:
   - {fileID: 871297180}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &670462311
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 670462308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 10 Community Leader Part1
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &686740351
 GameObject:
   m_ObjectHideFlags: 0
@@ -9258,8 +9096,8 @@ Transform:
   m_GameObject: {fileID: 705181210}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 99.33065, y: 3.68982, z: 48.75014}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 99.33065, y: 2.696, z: 48.75014}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 167221124}
@@ -10485,8 +10323,8 @@ Transform:
   m_GameObject: {fileID: 829113943}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 88.426, y: 3.471, z: 70.32405}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 88.426, y: 2.651, z: 70.32405}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1327034227}
@@ -11803,7 +11641,6 @@ GameObject:
   m_Component:
   - component: {fileID: 913874551}
   - component: {fileID: 913874550}
-  - component: {fileID: 913874552}
   m_Layer: 0
   m_Name: Dialogue_06_CommunityElder_Part1
   m_TagString: Untagged
@@ -11894,32 +11731,6 @@ Transform:
   - {fileID: 467549634}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &913874552
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 913874549}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 06 Community Elder Part1
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &928804628
 GameObject:
   m_ObjectHideFlags: 0
@@ -14337,7 +14148,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1138814563}
   - component: {fileID: 1138814562}
-  - component: {fileID: 1138814564}
   m_Layer: 0
   m_Name: Dialogue_03_CommunityWorker_Return_Part1
   m_TagString: Untagged
@@ -14397,32 +14207,6 @@ Transform:
   - {fileID: 961759771}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1138814564
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1138814561}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 03 Community Worker Return Part1
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1144938357
 GameObject:
   m_ObjectHideFlags: 0
@@ -15694,7 +15478,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1222247135}
   - component: {fileID: 1222247136}
-  - component: {fileID: 1222247137}
   m_Layer: 0
   m_Name: Dialogue_09_CulturalObjects_Reflection
   m_TagString: Untagged
@@ -15747,32 +15530,6 @@ MonoBehaviour:
   Event:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1222247137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1222247134}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 09 Cultural Objects Reflection
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!224 &1227890966 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3900108755196472087, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
@@ -15788,7 +15545,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1232204558}
   - component: {fileID: 1232204557}
-  - component: {fileID: 1232204559}
   m_Layer: 0
   m_Name: Dialogue_05_CommunityWorker_Return_Part3
   m_TagString: Untagged
@@ -15850,32 +15606,6 @@ Transform:
   - {fileID: 1438004357}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1232204559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1232204556}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 05 Community Worker Return Part3
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1242587727
 GameObject:
   m_ObjectHideFlags: 0
@@ -16431,7 +16161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 02 Community Worker Request
+  displayName: Worker
   useGameObjectNameWhenEmpty: 0
   fontAsset: {fileID: 0}
   fontSize: 4
@@ -16547,7 +16277,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1265346000}
   - component: {fileID: 1265345999}
-  - component: {fileID: 1265346001}
   m_Layer: 0
   m_Name: Dialogue_11_CommunityLeader_Part2
   m_TagString: Untagged
@@ -16622,32 +16351,6 @@ Transform:
   - {fileID: 2137810104}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1265346001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1265345998}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 11 Community Leader Part2
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1001 &1266472948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18054,8 +17757,8 @@ Transform:
   m_GameObject: {fileID: 1366795014}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 77.064644, y: 3.21, z: 99.27732}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 77.064644, y: 2.37, z: 99.27732}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1310788887}
@@ -18202,7 +17905,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 10 Community Leader Part1
+  displayName: Leader
   useGameObjectNameWhenEmpty: 0
   fontAsset: {fileID: 0}
   fontSize: 4
@@ -20044,8 +19747,8 @@ Transform:
   m_GameObject: {fileID: 1520361973}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 87.88651, y: 9.47, z: 94.65122}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 81.3, y: 2.368, z: 59.6}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1549973629}
@@ -21186,7 +20889,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1631168225}
   - component: {fileID: 1631168224}
-  - component: {fileID: 1631168226}
   m_Layer: 0
   m_Name: Dialogue_04_CommunityWorker_Return_Part2
   m_TagString: Untagged
@@ -21242,32 +20944,6 @@ Transform:
   - {fileID: 1899973537}
   m_Father: {fileID: 1339563329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1631168226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1631168223}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 04 Community Worker Return Part2
-  useGameObjectNameWhenEmpty: 0
-  fontAsset: {fileID: 0}
-  fontSize: 4
-  textColor: {r: 1, g: 1, b: 1, a: 1}
-  autoPlaceAboveModel: 1
-  heightOffset: 0.18
-  worldOffset: {x: 0, y: 0, z: 0}
-  worldScale: 0.1
-  alignment: 514
-  maxVisibleDistance: 0
-  faceCamera: 1
-  flipFacingDirection: 0
-  automaticallyAddedByIndigiTrail: 1
 --- !u!1 &1666725813
 GameObject:
   m_ObjectHideFlags: 0
@@ -23203,8 +22879,8 @@ Transform:
   m_GameObject: {fileID: 1834451014}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 58.845577, y: 4.0765095, z: 73.7052}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 58.845577, y: 2.938, z: 73.7052}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 78606302}
@@ -24546,8 +24222,8 @@ Transform:
   m_GameObject: {fileID: 1964086458}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 101.16027, y: 9.98, z: 35.665043}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 85.18, y: 2.151, z: 36.81}
+  m_LocalScale: {x: 0.15139, y: 0.15139, z: 0.15139}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1814741825}
@@ -26880,7 +26556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: Dialogue 01 Weaver Introduction
+  displayName: Weaver
   useGameObjectNameWhenEmpty: 0
   fontAsset: {fileID: 0}
   fontSize: 4
