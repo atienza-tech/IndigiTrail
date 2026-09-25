@@ -123,6 +123,46 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
     private void Start()
     {
         IndigiTrailAchievementCloudSync.RequestUnlockedAchievements(gameObject.name);
+
+        // Backfill local achievement unlocks to the website/Firestore.
+        // This is important if an achievement was earned while the website
+        // bridge was temporarily missing or not ready.
+        StartCoroutine(SyncLocalUnlocksToCloudAfterDelay());
+    }
+
+    private IEnumerator SyncLocalUnlocksToCloudAfterDelay()
+    {
+        // Give the hosting page/auth/session bridge time to finish initializing.
+        yield return new WaitForSecondsRealtime(1.5f);
+
+        SyncAllLocalUnlocksToCloud();
+    }
+
+    private void SyncAllLocalUnlocksToCloud()
+    {
+        if (unlocked.Count == 0)
+            return;
+
+        string sceneName = SceneManager.GetActiveScene().name;
+
+        for (int i = 0; i < Definitions.Length; i++)
+        {
+            AchievementDefinition definition = Definitions[i];
+
+            if (definition == null ||
+                !unlocked.Contains(definition.id))
+            {
+                continue;
+            }
+
+            // Website persistence is idempotent: if the document already
+            // exists, the website service simply treats it as unlocked.
+            IndigiTrailAchievementCloudSync.QueueUnlock(
+                definition.id,
+                definition.title,
+                definition.description,
+                sceneName);
+        }
     }
 
     public static bool IsUnlocked(string achievementId)
@@ -221,6 +261,10 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
 
         if (changed)
             SaveLocalUnlocks();
+
+        // Cloud may be missing an achievement that exists locally from a
+        // previous session. Re-send all local unlocks so the website catches up.
+        SyncAllLocalUnlocksToCloud();
     }
 
     private static AchievementDefinition GetDefinition(string id)
