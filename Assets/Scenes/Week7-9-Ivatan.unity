@@ -3621,6 +3621,7 @@ MonoBehaviour:
   - {fileID: 2079091956}
   - {fileID: 2079091955}
   - {fileID: 2079091954}
+  - {fileID: 2079091959}
   ContinueFont: {fileID: 0}
   EndConversationFont: {fileID: 0}
   Event:
@@ -16245,7 +16246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd05983615841378fb3a3ca4f718cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCNameTag
-  displayName: ivatanguide@Idle
+  displayName: Guide
   useGameObjectNameWhenEmpty: 0
   fontAsset: {fileID: 0}
   fontSize: 4
@@ -16689,10 +16690,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IvatanExitPlatformReveal
   travelPlatform: {fileID: 1941747721}
-  platformVisual: {fileID: 0}
-  platformCollider: {fileID: 0}
+  platformVisual: {fileID: 1941747722}
+  platformCollider: {fileID: 1671974953}
   travelInteraction: {fileID: 1941747725}
-  gameplayCamera: {fileID: 0}
+  gameplayCamera: {fileID: 996915575}
   cameraDriver: {fileID: 0}
   platformCameraPoint: {fileID: 1778151142}
   informationPanelManager: {fileID: 359296854}
@@ -18396,8 +18397,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1778151141}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.105231404, y: 0.84911644, z: -0.185382, w: -0.48328164}
-  m_LocalPosition: {x: 17.003, y: 4.0317154, z: -69.69}
+  m_LocalRotation: {x: -0.25307995, y: -0.015697777, z: 0.003963489, w: -0.96730995}
+  m_LocalPosition: {x: -1.3317871, y: 3.854704, z: -5.6766663}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21105,6 +21106,7 @@ GameObject:
   - component: {fileID: 2079091956}
   - component: {fileID: 2079091955}
   - component: {fileID: 2079091954}
+  - component: {fileID: 2079091959}
   m_Layer: 0
   m_Name: ConversationEventInfo
   m_TagString: Untagged
@@ -21231,6 +21233,25 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   NodeID: 0
+  TMPFont: {fileID: 0}
+  Icon: {fileID: 0}
+  Audio: {fileID: 0}
+--- !u!114 &2079091959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079091951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00abedce3cdbbba46bf2d86c9518c9f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NodeEventHolder
+  Event:
+    m_PersistentCalls:
+      m_Calls: []
+  NodeID: 3
   TMPFont: {fileID: 0}
   Icon: {fileID: 0}
   Audio: {fileID: 0}
