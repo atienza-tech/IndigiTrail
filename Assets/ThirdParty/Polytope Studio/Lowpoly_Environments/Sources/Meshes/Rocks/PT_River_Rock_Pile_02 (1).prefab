@@ -48,9 +48,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6443237894797004649, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 65d351d321589be40be8052d6b6a5c25, type: 2}
+    - target: {fileID: -2930477614287654763, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 65d351d321589be40be8052d6b6a5c25, type: 2}
     - target: {fileID: 919132149155446097, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
       propertyPath: m_Name
       value: PT_River_Rock_Pile_02 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3845710438872356405, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 65d351d321589be40be8052d6b6a5c25, type: 2}
+    - target: {fileID: 4742473837712756890, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
+      propertyPath: m_LODs.Array.data[2].screenRelativeHeight
+      value: 0.021047752
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -59,9 +75,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6337212876716769404}
-    - targetCorrespondingSourceObject: {fileID: -7362597993360451550, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7418285806969081177}
   m_SourcePrefab: {fileID: 100100000, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
 --- !u!1 &5138398447680904597 stripped
 GameObject:
@@ -89,30 +102,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.789917, y: 0.2060523, z: 0.8394165}
   m_Center: {x: -0.01751709, y: 0.08172965, z: -0.08029175}
---- !u!1 &5934873333358295270 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -7362597993360451550, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
-  m_PrefabInstance: {fileID: 5444337343831826628}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &7418285806969081177
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5934873333358295270}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4743291183649763690, guid: e5e1b3c0d2be60b47981235187af0936, type: 3}
