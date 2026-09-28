@@ -3285,6 +3285,32 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 143871283}
   m_SourcePrefab: {fileID: 100100000, guid: 8973d278752e1ac44a8f392b039ad7dd, type: 3}
+--- !u!1 &201144363 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6524032965717416493, guid: 5ed65bd8909222047bf81a2c8967a745, type: 3}
+  m_PrefabInstance: {fileID: 511590088}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &201144367
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201144363}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1276333, y: 0.830417, z: 1.2418389}
+  m_Center: {x: 0.19544998, y: 0.09866163, z: 0.019651059}
 --- !u!1 &205330095
 GameObject:
   m_ObjectHideFlags: 0
@@ -4253,6 +4279,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7097ba7ba649e1f41bba232312bdcbd8, type: 3}
+--- !u!1 &281351102 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9215527571324863921, guid: 6d4d7829c9db588409d9c0928922d920, type: 3}
+  m_PrefabInstance: {fileID: 289579993}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &281351105
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281351102}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!1001 &284787228
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4595,7 +4648,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9215527571324863921, guid: 6d4d7829c9db588409d9c0928922d920, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 281351105}
   m_SourcePrefab: {fileID: 100100000, guid: 6d4d7829c9db588409d9c0928922d920, type: 3}
 --- !u!1 &297711464
 GameObject:
@@ -7011,11 +7067,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5ed65bd8909222047bf81a2c8967a745, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1163.2915
+      value: 1163.292
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5ed65bd8909222047bf81a2c8967a745, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.884902
+      value: 2.078
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5ed65bd8909222047bf81a2c8967a745, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7056,7 +7112,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6524032965717416493, guid: 5ed65bd8909222047bf81a2c8967a745, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 201144367}
   m_SourcePrefab: {fileID: 100100000, guid: 5ed65bd8909222047bf81a2c8967a745, type: 3}
 --- !u!1 &515705894 stripped
 GameObject:
@@ -27690,7 +27749,7 @@ PrefabInstance:
     - target: {fileID: 3085657497406188208, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 3150659591428136679, guid: bd052fa0af4606441b64247c9376489a, type: 3}
+      objectReference: {fileID: 2100000, guid: 58d53420af384224ea4cfee8973d18cb, type: 2}
     - target: {fileID: 3243314962588885488, guid: 46f8d17b9eeef754ebc1008196f84bdd, type: 3}
       propertyPath: m_Name
       value: PT_Wooden_Bridge_02
