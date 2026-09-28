@@ -7738,6 +7738,220 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 571629248}
   m_CullTransparentMesh: 1
+--- !u!1001 &578069905
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1264178099}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2375537
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2375537
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.2375537
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 19.920645
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 16.907
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 60.569927
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_Name
+      value: Cow (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 217b863186f76ef409c69e16d26060be, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4437452133130248372, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 578069908}
+  m_SourcePrefab: {fileID: 100100000, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+--- !u!4 &578069906 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+  m_PrefabInstance: {fileID: 578069905}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &578069907 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4437452133130248372, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+  m_PrefabInstance: {fileID: 578069905}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &578069908
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578069907}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.02312237, y: 0.078790255, z: 0.044707898}
+  m_Center: {x: -0.00000009181643, y: -0.011516739, z: 0.022429759}
+--- !u!1001 &578517899
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1264178099}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2375537
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2375537
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.2375537
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 99.15221
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.968
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7.3294272
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_Name
+      value: Cow
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 217b863186f76ef409c69e16d26060be, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4437452133130248372, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 578517902}
+  m_SourcePrefab: {fileID: 100100000, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+--- !u!4 &578517900 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+  m_PrefabInstance: {fileID: 578517899}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &578517901 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4437452133130248372, guid: 771d7f3ec2f69e344867c1840aaa1815, type: 3}
+  m_PrefabInstance: {fileID: 578517899}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &578517902
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578517901}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.02312237, y: 0.078790255, z: 0.044707898}
+  m_Center: {x: -0.00000009181643, y: -0.011516739, z: 0.022429759}
 --- !u!1 &589040327
 GameObject:
   m_ObjectHideFlags: 0
@@ -12967,10 +13181,10 @@ MonoBehaviour:
     community responsibilities, land, and customary practices help connect the people
     who belong to it.
 
-    
 
-    Different Kalinga communities may have their own
-    local traditions and histories, which is why Kalinga culture should not be understood
+
+    Different Kalinga communities may have their own local
+    traditions and histories, which is why Kalinga culture should not be understood
     as completely identical from one community to another.'
   transitionDuration: 3
   observationDuration: 12
@@ -13743,7 +13957,7 @@ MonoBehaviour:
   informationContent: 'Materials such as rattan and bamboo can be transformed into
     baskets and other useful objects through careful weaving and construction.
 
-    
+
 
     For
     example, Kalinga women have used a rattan carrying basket called an awit to transport
@@ -15279,12 +15493,11 @@ MonoBehaviour:
     communities. Farming may involve both irrigated rice fields and upland cultivation,
     depending on the landscape and available water.
 
-    
 
-    Agricultural tools
-    are therefore not simply work equipment; they reflect practical knowledge about
-    preparing the land, cultivating crops, and producing food within the mountain
-    environment.'
+
+    Agricultural tools are
+    therefore not simply work equipment; they reflect practical knowledge about preparing
+    the land, cultivating crops, and producing food within the mountain environment.'
   conversation: {fileID: 0}
   stateConversations: []
 --- !u!65 &1214865566
@@ -15886,6 +16099,8 @@ Transform:
   - {fileID: 1350206428}
   - {fileID: 961840707}
   - {fileID: 1355943485}
+  - {fileID: 578517900}
+  - {fileID: 578069906}
   - {fileID: 551602150}
   - {fileID: 162515862}
   - {fileID: 545259317}
@@ -19883,17 +20098,16 @@ MonoBehaviour:
     Kalinga communities. Farming practices vary according to the landscape and availability
     of water.
 
-    
 
-    Payaw refers to wet-rice fields or terraces, while uma
-    refers to upland or swidden fields. These different farming systems show how
-    communities developed ways of producing food according to the conditions of their
-    environment.
 
-    
+    Payaw refers to wet-rice fields or terraces, while uma refers
+    to upland or swidden fields. These different farming systems show how communities
+    developed ways of producing food according to the conditions of their environment.
 
-    Rice remains an important crop, together with other
-    crops cultivated in upland areas.'
+
+
+    Rice
+    remains an important crop, together with other crops cultivated in upland areas.'
   transitionDuration: 3
   observationDuration: 12
   orbitDegrees: 128
@@ -26932,7 +27146,7 @@ MonoBehaviour:
   informationContent: 'Weaving is part of Kalinga material culture and produces clothing
     that combines practical use with skilled textile work.
 
-    
+
 
     One documented
     example is the lilaktob or lilagtob, a handwoven wrap-around skirt associated
@@ -27099,10 +27313,10 @@ MonoBehaviour:
     land and water needed for farming, settlement, and other activities that support
     community life.
 
-    
 
-    For the Kalinga, the land is closely connected to
-    livelihood and social life. Different parts of the environment may serve as residential
+
+    For the Kalinga, the land is closely connected to livelihood
+    and social life. Different parts of the environment may serve as residential
     areas, farms, forests, grazing grounds, and other spaces important to the community.'
   transitionDuration: 3
   observationDuration: 7
