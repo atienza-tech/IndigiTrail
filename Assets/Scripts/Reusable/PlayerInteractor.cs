@@ -74,6 +74,12 @@ public class PlayerInteractor : MonoBehaviour
     private Collider nearestInteractableCollider;
     private string nearestInteractionText;
 
+    // Hold-to-collect state. Only interactables implementing IHoldInteractable
+    // opt into this behavior; NPCs, observations, exits, etc. still use normal Press E.
+    private IInteractable holdInteractionTarget;
+    private float holdInteractionElapsed;
+    private bool waitForHoldRelease;
+
     private IInteractable discoveryInteractable;
     private Collider discoveryCollider;
 
@@ -111,6 +117,12 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Awake()
     {
+        // The Player prefab can be shared across scenes, so its Prompt UI reference
+        // may intentionally be left unassigned. Resolve the scene's InteractionPromptUI
+        // automatically so Hold-E progress feedback works in every week/scene.
+        if (promptUI == null)
+            promptUI = FindFirstObjectByType<InteractionPromptUI>();
+
         ResolveCamera();
         EnsureMarkerUI();
         HideDiscoveryMarkerImmediate();
@@ -132,15 +144,7 @@ public class PlayerInteractor : MonoBehaviour
             ScanInteractables();
         }
 
-        if (Input.GetKeyDown(KeyCode.E) && nearestInteractable != null)
-        {
-            // Character/NPC: face it first, then run the existing interaction.
-            TryFaceCharacterBeforeInteraction(
-                nearestInteractable,
-                nearestInteractableCollider);
-
-            nearestInteractable.Interact();
-        }
+        ProcessInteractionInput();
     }
 
     private void OnEnable()
@@ -275,7 +279,111 @@ public class PlayerInteractor : MonoBehaviour
             return;
         }
 
+        IHoldInteractable holdInteractable =
+            nearestInteractable as IHoldInteractable;
+
+        if (holdInteractable != null &&
+            holdInteractable.RequiresHoldInteraction)
+        {
+            float duration = Mathf.Max(0.05f, holdInteractable.HoldDuration);
+            float progress = ReferenceEquals(holdInteractionTarget, nearestInteractable)
+                ? Mathf.Clamp01(holdInteractionElapsed / duration)
+                : 0f;
+
+            promptUI.ShowHoldPrompt(nearestInteractionText, progress);
+            return;
+        }
+
         promptUI.ShowPrompt(nearestInteractionText);
+    }
+
+    /// <summary>
+    /// Normal interactions still use a single E press. Quest pickup objects that
+    /// implement IHoldInteractable require E to remain held for their configured
+    /// duration. Releasing E early cancels and resets the collection progress.
+    /// </summary>
+    private void ProcessInteractionInput()
+    {
+        if (!Input.GetKey(KeyCode.E))
+            waitForHoldRelease = false;
+
+        if (nearestInteractable == null)
+        {
+            ResetHoldProgress();
+            return;
+        }
+
+        IHoldInteractable holdInteractable =
+            nearestInteractable as IHoldInteractable;
+
+        bool requiresHold =
+            holdInteractable != null &&
+            holdInteractable.RequiresHoldInteraction;
+
+        if (!requiresHold)
+        {
+            ResetHoldProgress();
+
+            if (Input.GetKeyDown(KeyCode.E))
+                ExecuteCurrentInteraction();
+
+            return;
+        }
+
+        if (!ReferenceEquals(holdInteractionTarget, nearestInteractable))
+        {
+            holdInteractionTarget = nearestInteractable;
+            holdInteractionElapsed = 0f;
+        }
+
+        // After one successful hold, require a real key release before another
+        // collectible can start. This prevents chain-collecting by keeping E held.
+        if (waitForHoldRelease)
+        {
+            UpdatePrompt();
+            return;
+        }
+
+        if (!Input.GetKey(KeyCode.E))
+        {
+            if (holdInteractionElapsed > 0f)
+                holdInteractionElapsed = 0f;
+
+            UpdatePrompt();
+            return;
+        }
+
+        float duration = Mathf.Max(0.05f, holdInteractable.HoldDuration);
+        holdInteractionElapsed = Mathf.Min(
+            duration,
+            holdInteractionElapsed + Time.unscaledDeltaTime);
+
+        UpdatePrompt();
+
+        if (holdInteractionElapsed + 0.0001f < duration)
+            return;
+
+        waitForHoldRelease = true;
+        ExecuteCurrentInteraction();
+    }
+
+    private void ExecuteCurrentInteraction()
+    {
+        if (nearestInteractable == null)
+            return;
+
+        // Character/NPC: face it first, then run the existing interaction.
+        TryFaceCharacterBeforeInteraction(
+            nearestInteractable,
+            nearestInteractableCollider);
+
+        nearestInteractable.Interact();
+    }
+
+    private void ResetHoldProgress()
+    {
+        holdInteractionTarget = null;
+        holdInteractionElapsed = 0f;
     }
 
     private bool HasClearLineOfSight(IInteractable interactable, Collider targetCollider)
@@ -987,6 +1095,7 @@ public class PlayerInteractor : MonoBehaviour
         nearestInteractionText = string.Empty;
         discoveryInteractable = null;
         discoveryCollider = null;
+        ResetHoldProgress();
 
         if (promptUI != null)
             promptUI.HidePrompt();

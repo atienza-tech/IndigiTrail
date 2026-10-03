@@ -1583,7 +1583,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1649361158825916, guid: 4500da6a464da55408dd1ff2324163a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1514516056}
   m_SourcePrefab: {fileID: 100100000, guid: 4500da6a464da55408dd1ff2324163a7, type: 3}
 --- !u!1001 &103321368
 PrefabInstance:
@@ -2400,6 +2403,7 @@ MonoBehaviour:
     and critically understand different Indigenous communities. By studying their
     histories, knowledge, practices, and experiences, students can develop a more
     informed and respectful understanding of the diversity of Indigenous Peoples.
+  collectHoldDuration: 1.25
 --- !u!65 &132446360
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4677,8 +4681,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 297711464}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13197626, y: -0.6884204, z: 0.12954311, w: 0.7013403}
-  m_LocalPosition: {x: 1232.5884, y: 22.942326, z: 525.5139}
+  m_LocalRotation: {x: -0.1253354, y: -0.66234964, z: 0.11465489, w: -0.7296837}
+  m_LocalPosition: {x: 1077.1587, y: 12.685563, z: 520.7781}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13437,6 +13441,7 @@ GameObject:
   m_Component:
   - component: {fileID: 993876969}
   - component: {fileID: 993876968}
+  - component: {fileID: 993876970}
   m_Layer: 0
   m_Name: IntroCamera_RUNTIME
   m_TagString: Untagged
@@ -13510,6 +13515,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 467021809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &993876970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 993876967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1007328114 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 287625791958464770, guid: 8973d278752e1ac44a8f392b039ad7dd, type: 3}
@@ -13712,6 +13761,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveManager
   objectivePanel: {fileID: 1615784693}
   objectiveText: {fileID: 1230893667}
+  enableObjectiveNotifications: 1
+  newObjectiveDuration: 1.65
+  completedDuration: 1.05
+  betweenNotificationsDelay: 0.12
+  fadeDuration: 0.18
+  popupSize: {x: 560, y: 96}
+  popupTopOffset: 42
+  popupBackground: {r: 0.025, g: 0.105, b: 0.06, a: 0.94}
+  newObjectiveAccent: {r: 0.96, g: 0.76, b: 0.28, a: 1}
+  completedAccent: {r: 0.36, g: 0.88, b: 0.5, a: 1}
+  titleColor: {r: 0.92, g: 0.95, b: 0.92, a: 1}
+  bodyColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!4 &1022910329
 Transform:
   m_ObjectHideFlags: 0
@@ -16531,11 +16592,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1174383928
 Transform:
   m_ObjectHideFlags: 0
@@ -17907,6 +17977,7 @@ MonoBehaviour:
     including history, language, livelihood, social relationships, beliefs, traditions,
     material culture, and relationships with the environment. It also examines how
     Indigenous communities respond to social, political, and cultural changes.
+  collectHoldDuration: 1.25
 --- !u!65 &1232243959
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18013,6 +18084,7 @@ MonoBehaviour:
     cultures, identities, knowledge, experiences, and ways of life of Indigenous
     Peoples. It looks at Indigenous communities not only in the past, but also as
     living communities whose experiences continue to shape society today.
+  collectHoldDuration: 1.25
 --- !u!65 &1240110761
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18446,11 +18518,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1280622384
 Transform:
   m_ObjectHideFlags: 0
@@ -18888,11 +18969,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1300565702
 Transform:
   m_ObjectHideFlags: 0
@@ -19011,7 +19101,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionPromptUI
   promptPanel: {fileID: 1470499718}
-  promptText: {fileID: 0}
+  promptText: {fileID: 1329403484}
+  improveCollectPromptLayout: 1
+  promptMinWidth: 250
+  promptMaxWidth: 420
+  promptHorizontalPadding: 26
+  promptVerticalPadding: 12
+  promptBackgroundColor: {r: 0.03, g: 0.12, b: 0.07, a: 0.86}
+  promptTextColor: {r: 1, g: 1, b: 1, a: 1}
+  promptAccentColor: {r: 0.97, g: 0.82, b: 0.42, a: 1}
+  promptSecondaryColor: {r: 0.83, g: 0.92, b: 0.85, a: 1}
+  forceBottomCenter: 1
+  bottomCenterOffset: 72
+  showHoldProgressBar: 1
+  holdBarWidth: 220
+  holdBarHeight: 9
+  holdBarGap: 10
+  progressBarExtraYOffset: 8
+  holdBarBackgroundColor: {r: 0.03, g: 0.035, b: 0.03, a: 0.82}
+  holdBarFillColor: {r: 0.96, g: 0.77, b: 0.28, a: 1}
+  holdBarGlowColor: {r: 0.96, g: 0.77, b: 0.28, a: 0.2}
+  showHoldPercentage: 1
+  pulseWhileHolding: 1
+  pulseAmount: 0.08
+  pulseSpeed: 3.5
 --- !u!1001 &1306006174
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19201,8 +19314,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -20407,11 +20520,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1416145809
 Transform:
   m_ObjectHideFlags: 0
@@ -21692,6 +21814,33 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 187916618}
   m_SourcePrefab: {fileID: 100100000, guid: 8973d278752e1ac44a8f392b039ad7dd, type: 3}
+--- !u!1 &1514516055 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1649361158825916, guid: 4500da6a464da55408dd1ff2324163a7, type: 3}
+  m_PrefabInstance: {fileID: 100212495}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1514516056
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514516055}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 54708add4b909204cb861ed2bd2cfcdf, type: 3}
 --- !u!1 &1514754793 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 287625791958464770, guid: 8973d278752e1ac44a8f392b039ad7dd, type: 3}
@@ -24267,6 +24416,7 @@ MonoBehaviour:
     traditional clothing, objects, or customs. Learners must also consider their
     histories, identities, communities, relationships with ancestral territories,
     and the different experiences that make each Indigenous group distinct.
+  collectHoldDuration: 1.25
 --- !u!65 &1735110572
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27884,6 +28034,7 @@ MonoBehaviour:
     histories, and perspectives that are often overlooked or misunderstood. It also
     encourages respect for cultural differences and a better understanding of the
     contributions and experiences of Indigenous communities.
+  collectHoldDuration: 1.25
 --- !u!65 &2023705255
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28674,11 +28825,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &2099205843
 Transform:
   m_ObjectHideFlags: 0

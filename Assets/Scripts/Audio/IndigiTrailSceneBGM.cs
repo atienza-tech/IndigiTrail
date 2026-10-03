@@ -276,17 +276,58 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
     private string ResolveResourcePath(
         Scene scene)
     {
-        string hints =
-            BuildSceneHints(scene);
+        // Prefer the actual scene name before inspecting scene components.
+        // Some scenes contain leftover/shared components from another weekly area
+        // (for example, the Ivatan scene contains Kalinga-named components),
+        // so component-name detection alone can select the wrong soundtrack.
+        string sceneName =
+            scene.name.ToLowerInvariant();
 
-        if (ContainsAny(
-            hints,
-            "kalinga",
-            "kalingaquestmanager"))
+        if (sceneName.Contains("week7-9-ivatan"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Ivatan_CoastalInspired";
+        }
+
+        if (sceneName.Contains("week7-9-kalinga"))
         {
             return
                 "IndigiTrail/BGM/IndigiTrail_Kalinga_GongInspired";
         }
+
+        if (sceneName.Contains("week10-11"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Tagbanua_ForestCoastInspired";
+        }
+
+        if (sceneName.Contains("week13-15-bagobo"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Bagobo_GongPluckInspired";
+        }
+
+        if (sceneName.Contains("week13-15-t-boli") ||
+            sceneName.Contains("week13-15-tboli"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Tboli_PluckedInspired";
+        }
+
+        if (sceneName.Contains("week3-4"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Week3_HighlandJourney";
+        }
+
+        if (sceneName.Contains("week2"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Week2_Discovery";
+        }
+
+        string hints =
+            BuildSceneHints(scene);
 
         if (ContainsAny(
             hints,
@@ -295,6 +336,15 @@ public sealed class IndigiTrailSceneBGM : MonoBehaviour
         {
             return
                 "IndigiTrail/BGM/IndigiTrail_Ivatan_CoastalInspired";
+        }
+
+        if (ContainsAny(
+            hints,
+            "kalinga",
+            "kalingaquestmanager"))
+        {
+            return
+                "IndigiTrail/BGM/IndigiTrail_Kalinga_GongInspired";
         }
 
         if (ContainsAny(
