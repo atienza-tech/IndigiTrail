@@ -130,9 +130,6 @@ public sealed class IndigiTrailUIRuntime : MonoBehaviour
             StyleDialogue(dialogueManager);
             if (dialogueManager.GetComponent<IndigiTrailDialoguePresenter>() == null)
                 dialogueManager.gameObject.AddComponent<IndigiTrailDialoguePresenter>();
-            // Adds clip-based narration without modifying Dialogue Editor or individual NPC quests.
-            if (dialogueManager.GetComponent<IndigiTrailDialogueVoicePlayer>() == null)
-                dialogueManager.gameObject.AddComponent<IndigiTrailDialogueVoicePlayer>();
         }
 
         StarterAssetsInputs[] inputSources = Resources.FindObjectsOfTypeAll<StarterAssetsInputs>();

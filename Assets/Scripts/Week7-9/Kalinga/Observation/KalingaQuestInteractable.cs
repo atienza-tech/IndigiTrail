@@ -12,7 +12,7 @@ public class KalingaStateConversation
 
 [DisallowMultipleComponent]
 public class KalingaQuestInteractable : MonoBehaviour, IInteractable,
-    IHoldInteractable, IIndigiTrailSaveParticipant
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -33,11 +33,6 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable,
 
     [SerializeField]
     private bool hideVisualAfterCollection = true;
-
-
-    [Header("Hold To Collect")]
-    [Tooltip("Seconds the player must hold E for collection-type objects. Non-collection interactions still use a normal E press.")]
-    [SerializeField, Min(0.05f)] private float collectHoldDuration = 1.25f;
 
     [Header("Observation (Optional)")]
     [SerializeField]
@@ -65,12 +60,6 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable,
     public string SaveKey =>
         StableSaveId.ForComponent(this, "week7-9.kalinga.interaction");
     public int SavePriority => 100;
-
-    public bool RequiresHoldInteraction =>
-        interactionType == KalingaInteractionType.CommunityItemProgress;
-
-    public float HoldDuration =>
-        Mathf.Max(0.05f, collectHoldDuration);
 
     public string GetInteractionText()
     {

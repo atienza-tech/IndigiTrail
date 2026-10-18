@@ -12,7 +12,7 @@ public class TboliStateConversation
 
 [DisallowMultipleComponent]
 public class TboliQuestInteractable : MonoBehaviour, IInteractable,
-    IHoldInteractable, IIndigiTrailSaveParticipant
+    IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -32,11 +32,6 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable,
     [SerializeField] private GameObject collectibleVisual;
 
     [SerializeField] private bool hideVisualAfterCollection = true;
-
-
-    [Header("Hold To Collect")]
-    [Tooltip("Seconds the player must hold E for collection-type objects. Non-collection interactions still use a normal E press.")]
-    [SerializeField, Min(0.05f)] private float collectHoldDuration = 1.25f;
 
     [Header("Observation (Optional)")]
     [SerializeField] private TboliObservationTarget observationTarget;
@@ -63,12 +58,6 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable,
     public string SaveKey =>
         StableSaveId.ForComponent(this, "week13-15.tboli.interaction");
     public int SavePriority => 100;
-
-    public bool RequiresHoldInteraction =>
-        interactionType == TboliInteractionType.MaterialProgress;
-
-    public float HoldDuration =>
-        Mathf.Max(0.05f, collectHoldDuration);
 
     public string GetInteractionText()
     {
@@ -290,10 +279,15 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable,
         interactionInProgress = false;
         ExecuteInteraction();
 
-        // Completed starts the cinematic exit reveal, which controls when
-        // movement is restored. All other states resume after dialogue fades.
-        if (TboliQuestManager.Instance.CurrentState == TboliState.Completed)
+        // The final Weaver interaction now transitions directly into the
+        // modal Week 13-15 Final Assessment. Keep gameplay paused while the
+        // manager waits for Dialogue Editor to fully close and opens the quiz.
+        // Completed still hands control to the exit reveal sequence.
+        if (TboliQuestManager.Instance.CurrentState == TboliState.FinalAssessment ||
+            TboliQuestManager.Instance.CurrentState == TboliState.Completed)
+        {
             return;
+        }
 
         StartCoroutine(ResumeAfterConversationCloses());
     }
