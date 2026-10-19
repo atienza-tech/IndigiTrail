@@ -11,6 +11,22 @@ public sealed class MapIndigenousPeoplesBoard : MonoBehaviour, IInteractable
     [SerializeField] private MapIndigenousPeoplesSideQuest sideQuest;
     [SerializeField] private TMP_Text boardStatusText;
 
+    private bool lastKnownUnlocked;
+    private bool hasCheckedUnlock;
+
+    // Refresh once when main objectives become complete or when a save loads.
+    private void Update()
+    {
+        bool unlocked = IndigiTrailSideQuestUnlockGate.IsUnlocked(
+            IndigiTrailSideQuestUnlockGate.Portal.Week34Ifugao);
+        if (hasCheckedUnlock && lastKnownUnlocked == unlocked)
+            return;
+
+        hasCheckedUnlock = true;
+        lastKnownUnlocked = unlocked;
+        RefreshVisual();
+    }
+
     private void Awake()
     {
         if (sideQuest == null)
@@ -21,6 +37,10 @@ public sealed class MapIndigenousPeoplesBoard : MonoBehaviour, IInteractable
 
     public string GetInteractionText()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week34Ifugao))
+            return string.Empty;
+
         if (sideQuest == null)
             return string.Empty;
 
@@ -34,6 +54,10 @@ public sealed class MapIndigenousPeoplesBoard : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week34Ifugao))
+            return;
+
         if (sideQuest == null || sideQuest.IsCompleted)
             return;
 
@@ -55,6 +79,11 @@ public sealed class MapIndigenousPeoplesBoard : MonoBehaviour, IInteractable
         {
             boardStatusText.text =
                 "SIDE QUEST COMPLETED ✓";
+        }
+        else if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                     IndigiTrailSideQuestUnlockGate.Portal.Week34Ifugao))
+        {
+            boardStatusText.text = "SIDE QUEST LOCKED";
         }
         else if (sideQuest.AttemptUsed)
         {

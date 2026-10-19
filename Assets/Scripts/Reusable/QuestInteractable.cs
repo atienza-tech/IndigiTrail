@@ -61,6 +61,10 @@ public class QuestInteractable : MonoBehaviour, IInteractable,
     [SerializeField, TextArea(5, 12)]
     private string informationBody;
 
+    [Header("Optional Illustration (Week 3-4 Maps)")]
+    [Tooltip("An optional image shown beside the existing information text. Leave empty for text-only boards.")]
+    [SerializeField] private Sprite informationImage;
+
 
     // Prevents Maps and Community Members from being counted twice.
     private bool interactionCompleted;
@@ -250,7 +254,8 @@ public class QuestInteractable : MonoBehaviour, IInteractable,
                     QuestInformationBoardUI.Instance.Show(
                         informationTitle,
                         informationBody,
-                        OnInformationBoardClosed);
+                        OnInformationBoardClosed,
+                        informationImage);
 
                 if (boardOpened)
                     return;

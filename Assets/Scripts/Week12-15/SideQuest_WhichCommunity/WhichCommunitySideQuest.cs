@@ -214,6 +214,10 @@ public sealed class WhichCommunitySideQuest : MonoBehaviour, IIndigiTrailSavePar
 
     public void InteractWithBoard()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1315Tboli))
+            return;
+
         MergeGlobalState();
         RecalculateCurrentRound();
 
@@ -251,6 +255,10 @@ public sealed class WhichCommunitySideQuest : MonoBehaviour, IIndigiTrailSavePar
 
     public void StartActivity()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1315Tboli))
+            return;
+
         if (completed)
             return;
 

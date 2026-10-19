@@ -14,7 +14,7 @@ using UnityEngine.SceneManagement;
 public static class IndigiTrailDemoTools
 {
     // One-line master switch for the temporary demo controls.
-    public const bool Enabled = true;
+    public const bool Enabled = false;
 
     public const string HomeHubSceneName = "HomeHub";
 

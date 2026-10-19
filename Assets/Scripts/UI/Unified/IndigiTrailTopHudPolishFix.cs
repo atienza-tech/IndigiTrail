@@ -56,7 +56,7 @@ public sealed class IndigiTrailTopHudPolishFix : MonoBehaviour
         }
 
         Debug.LogWarning(
-            "[IndigiTrail] Knowledge Tablets tracker was not found. No HUD layout was changed.",
+            "[IndigiTrail] Cultural Relics tracker was not found. No HUD layout was changed.",
             this);
 
         enabled = false;
@@ -210,7 +210,8 @@ public sealed class IndigiTrailTopHudPolishFix : MonoBehaviour
                 .Trim()
                 .ToLowerInvariant();
 
-            if (normalized.Contains("knowledge tablet"))
+            if (normalized.Contains("knowledge tablet") ||
+                normalized.Contains("cultural relic"))
                 return text;
         }
 

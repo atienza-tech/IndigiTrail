@@ -83,7 +83,7 @@ public class TabletCollectionManager : MonoBehaviour
         collectedTablets++;
 
         Debug.Log("========== TABLET COLLECTED ==========");
-        Debug.Log($"Tablet Name: {tabletName}");
+        Debug.Log($"Relic: {tabletName}");
         Debug.Log($"Collected: {collectedTablets}/{totalTablets}");
 
         if (TabletProgressUI.Instance != null)
@@ -103,7 +103,7 @@ public class TabletCollectionManager : MonoBehaviour
 
         if (collectedTablets >= totalTablets)
         {
-            Debug.Log("All Knowledge Tablets Collected!");
+            Debug.Log("All Cultural Relics Examined!");
 
             Week2Manager week2Manager = FindFirstObjectByType<Week2Manager>();
 

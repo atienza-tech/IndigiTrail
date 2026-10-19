@@ -251,13 +251,32 @@ public class ObjectiveManager : MonoBehaviour
         }
 
         popupTitleText.text = title;
-        popupBodyText.text = body;
+        // Rich-text <align=left> tags must not override centered popup text.
+        // Remove alignment instructions only in the visual notification;
+        // the original objective string and quest state are unchanged.
+        popupBodyText.text = Regex.Replace(
+            body ?? string.Empty,
+            @"</?align(?:\s*=\s*[^>]*)?>",
+            string.Empty,
+            RegexOptions.IgnoreCase);
+
+        // INDIGITRAIL_OBJECTIVE_POPUP_ALIGNMENT_V1
+        // Always reapply alignment after the message changes. TMP can reuse a
+        // layout from the previous objective when text lengths differ.
+        LockPopupTextAlignment();
 
         if (popupAccentImage != null)
             popupAccentImage.color = accent;
 
         popupRoot.gameObject.SetActive(true);
         popupRoot.SetAsLastSibling();
+
+        // Resolve the text layout before the first visible fade frame.
+        popupCanvasGroup.alpha = 0f;
+        LockPopupTextAlignment();
+        Canvas.ForceUpdateCanvases();
+        popupTitleText.ForceMeshUpdate();
+        popupBodyText.ForceMeshUpdate();
 
         Vector2 finalPosition =
             new Vector2(0f, -popupTopOffset);
@@ -549,6 +568,61 @@ public class ObjectiveManager : MonoBehaviour
 
         if (popupBodyText != null)
             popupBodyText.color = bodyColor;
+
+        LockPopupTextAlignment();
+    }
+
+    /// <summary>
+    /// Fixes the same text geometry for both NEW OBJECTIVE and OBJECTIVE
+    /// COMPLETED, in every scene that uses ObjectiveManager. Never adjusts
+    /// the screen position/fade motion of the popup itself.
+    /// </summary>
+    private void LockPopupTextAlignment()
+    {
+        if (popupTitleText != null)
+        {
+            RectTransform titleRect = popupTitleText.rectTransform;
+            titleRect.anchorMin = new Vector2(0f, 1f);
+            titleRect.anchorMax = new Vector2(1f, 1f);
+            titleRect.pivot = new Vector2(0.5f, 1f);
+            titleRect.anchoredPosition = new Vector2(0f, -13f);
+            titleRect.sizeDelta = new Vector2(-36f, 24f);
+
+            popupTitleText.horizontalAlignment = HorizontalAlignmentOptions.Center;
+            popupTitleText.verticalAlignment = VerticalAlignmentOptions.Middle;
+            popupTitleText.margin = Vector4.zero;
+        }
+
+        if (popupBodyText != null)
+        {
+            RectTransform bodyRect = popupBodyText.rectTransform;
+            bodyRect.anchorMin = new Vector2(0f, 0f);
+            bodyRect.anchorMax = new Vector2(1f, 1f);
+            bodyRect.offsetMin = new Vector2(28f, 13f);
+            bodyRect.offsetMax = new Vector2(-28f, -38f);
+
+            popupBodyText.horizontalAlignment = HorizontalAlignmentOptions.Center;
+            popupBodyText.verticalAlignment = VerticalAlignmentOptions.Middle;
+            popupBodyText.margin = Vector4.zero;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        // Only correct a runtime override while a notification is visible.
+        // Avoid writing to RectTransforms on every frame unnecessarily.
+        if (popupRoot == null || !popupRoot.gameObject.activeInHierarchy)
+            return;
+
+        if ((popupTitleText != null &&
+             (popupTitleText.horizontalAlignment != HorizontalAlignmentOptions.Center ||
+              popupTitleText.verticalAlignment != VerticalAlignmentOptions.Middle)) ||
+            (popupBodyText != null &&
+             (popupBodyText.horizontalAlignment != HorizontalAlignmentOptions.Center ||
+              popupBodyText.verticalAlignment != VerticalAlignmentOptions.Middle)))
+        {
+            LockPopupTextAlignment();
+        }
     }
 
     private void NotifyIfChanged(string objective)

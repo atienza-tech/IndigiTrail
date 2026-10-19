@@ -337,7 +337,7 @@ if (PlayerFaceConversationTarget.Instance != null)
 
         if (ObjectiveManager.Instance != null)
         {
-            ObjectiveManager.Instance.SetObjective("Collect the 5 Knowledge Tablets");
+            ObjectiveManager.Instance.SetObjective("Examine the 5 Cultural Relics");
         }
 
         if (tabletsRoot != null)
@@ -647,7 +647,7 @@ if (MemoryCardInteraction.Instance != null)
                     else
                     {
                         ObjectiveManager.Instance.SetObjective(
-                            "Collect the 5 Knowledge Tablets");
+                            "Examine the 5 Cultural Relics");
                     }
                     break;
                 case Week2State.TabletsCompleted:

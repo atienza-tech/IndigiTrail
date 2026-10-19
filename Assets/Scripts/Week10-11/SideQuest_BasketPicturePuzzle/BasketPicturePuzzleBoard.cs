@@ -23,6 +23,22 @@ public sealed class BasketPicturePuzzleBoard : MonoBehaviour, IInteractable
         RefreshVisual();
     }
 
+    private bool lastKnownUnlocked;
+    private bool hasCheckedUnlock;
+
+    // Refresh once when main objectives become complete or when a save loads.
+    private void Update()
+    {
+        bool unlocked = IndigiTrailSideQuestUnlockGate.IsUnlocked(
+            IndigiTrailSideQuestUnlockGate.Portal.Week1011Tagbanua);
+        if (hasCheckedUnlock && lastKnownUnlocked == unlocked)
+            return;
+
+        hasCheckedUnlock = true;
+        lastKnownUnlocked = unlocked;
+        RefreshVisual();
+    }
+
     private void Awake()
     {
         if (sideQuest == null)
@@ -33,6 +49,10 @@ public sealed class BasketPicturePuzzleBoard : MonoBehaviour, IInteractable
 
     public string GetInteractionText()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1011Tagbanua))
+            return string.Empty;
+
         if (sideQuest == null || sideQuest.IsCompleted)
             return string.Empty;
 
@@ -41,6 +61,10 @@ public sealed class BasketPicturePuzzleBoard : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1011Tagbanua))
+            return;
+
         if (sideQuest == null || sideQuest.IsCompleted)
             return;
 
@@ -61,6 +85,9 @@ public sealed class BasketPicturePuzzleBoard : MonoBehaviour, IInteractable
             boardStatusText.text = "AVAILABLE";
         else if (isCompleted)
             boardStatusText.text = "COMPLETED";
+        else if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                     IndigiTrailSideQuestUnlockGate.Portal.Week1011Tagbanua))
+            boardStatusText.text = "LOCKED";
         else if (sideQuest.AttemptUsed)
             boardStatusText.text = "IN PROGRESS";
         else

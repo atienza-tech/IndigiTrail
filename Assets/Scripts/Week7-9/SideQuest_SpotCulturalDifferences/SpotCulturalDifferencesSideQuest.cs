@@ -221,6 +221,10 @@ public sealed class SpotCulturalDifferencesSideQuest :
 
     public void InteractWithBoard()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week79Kalinga))
+            return;
+
         MergeGlobalState();
 
         if (IsFinished)
@@ -245,6 +249,10 @@ public sealed class SpotCulturalDifferencesSideQuest :
 
     public void StartActivity()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week79Kalinga))
+            return;
+
         if (IsFinished)
             return;
 

@@ -46,6 +46,13 @@ public sealed class HomeHubPortalManager : MonoBehaviour
         "{\"moduleKey\":\"weeks_13_15_southern\",\"status\":\"locked\"}" +
         "]}";
 
+    [Header("Editor Portal Progress Preview")]
+    [Tooltip("Editor only: simulate all instructor portals released and use " +
+             "the current local save to unlock portals sequentially. " +
+             "WebGL keeps the instructor + cloud progress rules.")]
+    [SerializeField] private bool previewSequentialProgressInEditor = true;
+
+    // INDIGITRAIL_SEQUENTIAL_PORTALS_PATCH_V1
     public bool HasReceivedPortalData { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(
@@ -65,6 +72,21 @@ public sealed class HomeHubPortalManager : MonoBehaviour
 
         // Returning to the HomeHub should immediately restore the last portal
         // access sent by the website instead of reverting everything to locked.
+#if UNITY_EDITOR
+        if (previewSequentialProgressInEditor)
+        {
+            foreach (HomeHubPortal portal in portals)
+            {
+                if (portal != null)
+                    portal.SetUnlocked(
+                        HomeHubSequentialProgress.IsUnlockedInEditor(portal.ModuleKey));
+            }
+            HasReceivedPortalData = true;
+            Debug.Log("[HomeHub] Editor sequential portal preview applied.");
+            return;
+        }
+#endif
+
         if (TryApplyCachedPortalAccess())
             return;
 
