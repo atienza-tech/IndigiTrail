@@ -12,7 +12,7 @@ public class BagoboStateConversation
 
 [DisallowMultipleComponent]
 public class BagoboQuestInteractable : MonoBehaviour, IInteractable,
-    IIndigiTrailSaveParticipant
+    IHoldInteractable, IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -32,6 +32,11 @@ public class BagoboQuestInteractable : MonoBehaviour, IInteractable,
     [SerializeField] private GameObject collectibleVisual;
 
     [SerializeField] private bool hideVisualAfterCollection = true;
+
+
+    [Header("Hold To Collect")]
+    [Tooltip("Seconds the player must hold E for collection-type objects. Non-collection interactions still use a normal E press.")]
+    [SerializeField, Min(0.05f)] private float collectHoldDuration = 1.25f;
 
     [Header("Observation (Optional)")]
     [SerializeField] private BagoboObservationTarget observationTarget;
@@ -58,6 +63,12 @@ public class BagoboQuestInteractable : MonoBehaviour, IInteractable,
     public string SaveKey =>
         StableSaveId.ForComponent(this, "week13-15.bagobo.interaction");
     public int SavePriority => 100;
+
+    public bool RequiresHoldInteraction =>
+        interactionType == BagoboInteractionType.FarmingMaterialProgress;
+
+    public float HoldDuration =>
+        Mathf.Max(0.05f, collectHoldDuration);
 
     public string GetInteractionText()
     {

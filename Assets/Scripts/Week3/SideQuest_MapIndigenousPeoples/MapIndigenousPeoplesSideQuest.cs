@@ -154,6 +154,10 @@ public sealed class MapIndigenousPeoplesSideQuest :
 
     public void InteractWithBoard()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week34Ifugao))
+            return;
+
         if (completed)
             return;
 
@@ -167,6 +171,10 @@ public sealed class MapIndigenousPeoplesSideQuest :
 
     public void StartActivity()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week34Ifugao))
+            return;
+
         if (completed)
             return;
 

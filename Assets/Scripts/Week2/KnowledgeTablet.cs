@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class KnowledgeTablet : MonoBehaviour, IInteractable
+public class KnowledgeTablet : MonoBehaviour, IInteractable, IHoldInteractable
 {
     [Header("Tablet")]
     [SerializeField] private string tabletTitle;
@@ -8,10 +8,30 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
     [TextArea(4, 10)]
     [SerializeField] private string tabletDescription;
 
+    [Header("Cultural Relic Display (leave legacy tablet fields unchanged)")]
+    [Tooltip("Learner-facing exhibit title. The old tabletTitle remains the persistent save identity.")]
+    [SerializeField] private string relicDisplayTitle;
+
+    [Tooltip("Learner-facing explanation. Preserve the same Indigenous Studies learning objective.")]
+    [TextArea(4, 12)]
+    [SerializeField] private string relicDisplayDescription;
+
+    public string RelicDisplayTitle =>
+        string.IsNullOrWhiteSpace(relicDisplayTitle) ? tabletTitle : relicDisplayTitle;
+
+    public string RelicDisplayDescription =>
+        string.IsNullOrWhiteSpace(relicDisplayDescription) ? tabletDescription : relicDisplayDescription;
+
+    [Header("Hold To Collect")]
+    [Tooltip("How long the player must hold E before examining this cultural relic replica.")]
+    [SerializeField, Min(0.05f)] private float collectHoldDuration = 1.25f;
+
     private bool collected = false;
 
     public bool IsCollected => collected;
     public string TabletTitle => tabletTitle;
+    public bool RequiresHoldInteraction => true;
+    public float HoldDuration => Mathf.Max(0.05f, collectHoldDuration);
 
     public string PersistentSaveId =>
         !string.IsNullOrWhiteSpace(tabletTitle)
@@ -31,8 +51,8 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
 
         TabletUIManager.Instance.OpenTablet(
             this,
-            tabletTitle,
-            tabletDescription
+            RelicDisplayTitle,
+            RelicDisplayDescription
         );
     }
 
@@ -45,7 +65,7 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
 
         if (TabletCollectionManager.Instance != null)
         {
-            TabletCollectionManager.Instance.CollectTablet(this, tabletTitle);
+            TabletCollectionManager.Instance.CollectTablet(this, RelicDisplayTitle);
         }
         else
         {
@@ -74,7 +94,7 @@ public class KnowledgeTablet : MonoBehaviour, IInteractable
     public string GetInteractionText()
     {
         return CanInteract()
-            ? "Collect Knowledge Tablet"
+            ? "Examine Cultural Relic"
             : string.Empty;
     }
 

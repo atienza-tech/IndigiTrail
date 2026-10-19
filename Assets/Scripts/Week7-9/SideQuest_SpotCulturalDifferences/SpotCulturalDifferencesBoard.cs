@@ -11,6 +11,22 @@ public sealed class SpotCulturalDifferencesBoard : MonoBehaviour, IInteractable
     [SerializeField] private SpotCulturalDifferencesSideQuest sideQuest;
     [SerializeField] private TMP_Text boardStatusText;
 
+    private bool lastKnownUnlocked;
+    private bool hasCheckedUnlock;
+
+    // Refresh once when main objectives become complete or when a save loads.
+    private void Update()
+    {
+        bool unlocked = IndigiTrailSideQuestUnlockGate.IsUnlocked(
+            IndigiTrailSideQuestUnlockGate.Portal.Week79Kalinga);
+        if (hasCheckedUnlock && lastKnownUnlocked == unlocked)
+            return;
+
+        hasCheckedUnlock = true;
+        lastKnownUnlocked = unlocked;
+        RefreshVisual();
+    }
+
     private void Awake()
     {
         if (sideQuest == null)
@@ -21,6 +37,10 @@ public sealed class SpotCulturalDifferencesBoard : MonoBehaviour, IInteractable
 
     public string GetInteractionText()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week79Kalinga))
+            return string.Empty;
+
         if (sideQuest == null || sideQuest.IsFinished)
             return string.Empty;
 
@@ -29,6 +49,10 @@ public sealed class SpotCulturalDifferencesBoard : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week79Kalinga))
+            return;
+
         if (sideQuest == null || sideQuest.IsFinished)
             return;
 
@@ -53,6 +77,11 @@ public sealed class SpotCulturalDifferencesBoard : MonoBehaviour, IInteractable
         else if (sideQuest.AttemptsExhausted)
         {
             boardStatusText.text = "SIDE QUEST FINISHED";
+        }
+        else if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                     IndigiTrailSideQuestUnlockGate.Portal.Week79Kalinga))
+        {
+            boardStatusText.text = "SIDE QUEST LOCKED";
         }
         else if (sideQuest.AttemptUsed)
         {

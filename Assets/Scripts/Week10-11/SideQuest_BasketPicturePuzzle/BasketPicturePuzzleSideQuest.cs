@@ -236,6 +236,10 @@ public sealed class BasketPicturePuzzleSideQuest :
 
     public void InteractWithBoard()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1011Tagbanua))
+            return;
+
         MergeGlobalState();
 
         if (completed)
@@ -260,6 +264,10 @@ public sealed class BasketPicturePuzzleSideQuest :
 
     public void StartActivity()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1011Tagbanua))
+            return;
+
         if (completed)
             return;
 

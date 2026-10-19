@@ -89,6 +89,9 @@ public sealed class KnowledgeTabletProgressAlignmentFix : MonoBehaviour
 
         return normalized.IndexOf(
                    "KNOWLEDGE TABLET",
+                   StringComparison.OrdinalIgnoreCase) >= 0 ||
+               normalized.IndexOf(
+                   "CULTURAL RELIC",
                    StringComparison.OrdinalIgnoreCase) >= 0;
     }
 

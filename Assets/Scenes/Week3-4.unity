@@ -1258,88 +1258,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.0225396, y: 1.277569, z: 0.30080536}
   m_Center: {x: -0.013259172, y: 0.6387845, z: 0.15491413}
---- !u!21 &71586871
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: M_MapIndigenousPeoples_Board_Runtime
-  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _BumpMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailAlbedoMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailNormalMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _EmissionMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MetallicGlossMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OcclusionMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ParallaxMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _BumpScale: 1
-    - _Cutoff: 0.5
-    - _DetailNormalMapScale: 1
-    - _DstBlend: 0
-    - _GlossMapScale: 1
-    - _Glossiness: 0.5
-    - _GlossyReflections: 1
-    - _Metallic: 0
-    - _Mode: 0
-    - _OcclusionStrength: 1
-    - _Parallax: 0.02
-    - _SmoothnessTextureChannel: 0
-    - _SpecularHighlights: 1
-    - _SrcBlend: 1
-    - _UVSec: 0
-    - _ZWrite: 1
-    m_Colors:
-    - _Color: {r: 0.1, g: 0.17, b: 0.14, a: 1}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1001 &73527571
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1707,6 +1625,108 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveManager
   objectivePanel: {fileID: 1610949464}
   objectiveText: {fileID: 1862363094}
+  enableObjectiveNotifications: 1
+  newObjectiveDuration: 1.65
+  completedDuration: 1.05
+  betweenNotificationsDelay: 0.12
+  fadeDuration: 0.18
+  popupSize: {x: 560, y: 96}
+  popupTopOffset: 42
+  popupBackground: {r: 0.025, g: 0.105, b: 0.06, a: 0.94}
+  newObjectiveAccent: {r: 0.96, g: 0.76, b: 0.28, a: 1}
+  completedAccent: {r: 0.36, g: 0.88, b: 0.5, a: 1}
+  titleColor: {r: 0.92, g: 0.95, b: 0.92, a: 1}
+  bodyColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!1 &96876741
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 96876742}
+  - component: {fileID: 96876744}
+  - component: {fileID: 96876743}
+  m_Layer: 0
+  m_Name: Week34_MapSurface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &96876742
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 96876741}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0.003, y: 0.2559, z: 0.21}
+  m_LocalScale: {x: 0.18635152, y: 0.10079117, z: 0.6425915}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1532935113}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!23 &96876743
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 96876741}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 269f12943771ff34f8a273d60db338da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &96876744
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 96876741}
+  m_Mesh: {fileID: 4300000, guid: 4ab503f43eb282f47b124fa0497828fa, type: 2}
 --- !u!1 &102430287
 GameObject:
   m_ObjectHideFlags: 0
@@ -2651,11 +2671,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &176841202
 Transform:
   m_ObjectHideFlags: 0
@@ -5300,6 +5329,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &282089887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6315,8 +6345,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 361018289}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1142.36, y: 5.37, z: 523.65}
+  m_LocalRotation: {x: 0, y: -0.8526401, z: 0, w: 0.5224987}
+  m_LocalPosition: {x: 1158.53, y: 5.37, z: 511.59}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6324,7 +6354,7 @@ Transform:
   - {fileID: 1330132408}
   - {fileID: 921837865}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -117, z: 0}
 --- !u!1 &362528626
 GameObject:
   m_ObjectHideFlags: 0
@@ -6827,6 +6857,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!1 &380518166
 GameObject:
   m_ObjectHideFlags: 0
@@ -6947,11 +6978,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &386874417
 Transform:
   m_ObjectHideFlags: 0
@@ -10032,6 +10072,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &603383772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10129,6 +10170,96 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -9202605092671148497, guid: 886da403f9e7048438adaba3daf811dd, type: 3}
   m_PrefabInstance: {fileID: 2030245979}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &647368055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 647368056}
+  - component: {fileID: 647368058}
+  - component: {fileID: 647368057}
+  m_Layer: 0
+  m_Name: Week34_MapSurface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &647368056
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647368055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.0037, y: 0.2537, z: -0.22}
+  m_LocalScale: {x: 0.18635152, y: 0.10079117, z: 0.6425915}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1984600195}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &647368057
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647368055}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 64cd5146ff961ac459d16de56f06f247, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &647368058
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647368055}
+  m_Mesh: {fileID: 4300000, guid: 4ab503f43eb282f47b124fa0497828fa, type: 2}
 --- !u!1001 &647846894
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10343,6 +10474,96 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658522976}
   m_CullTransparentMesh: 1
+--- !u!1 &661654327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 661654328}
+  - component: {fileID: 661654330}
+  - component: {fileID: 661654329}
+  m_Layer: 0
+  m_Name: Week34_MapSurface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &661654328
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661654327}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0021, y: 0.2554, z: -0.059}
+  m_LocalScale: {x: 0.18635152, y: 0.10079117, z: 0.6425915}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2095876116}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &661654329
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661654327}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 169802f7ba7edeb4d8b022a8cbcda65c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &661654330
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661654327}
+  m_Mesh: {fileID: 4300000, guid: 4ab503f43eb282f47b124fa0497828fa, type: 2}
 --- !u!1001 &666511193
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10549,11 +10770,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &672022452
 Transform:
   m_ObjectHideFlags: 0
@@ -10775,6 +11005,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &673364326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12385,8 +12616,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 778867511}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0009531743, y: 0.99972284, z: -0.023398587, w: -0.002443314}
-  m_LocalPosition: {x: -0.013747196, y: 0.24821608, z: 2.762778}
+  m_LocalRotation: {x: 0.07158828, y: 0.013884411, z: -0.0037003916, w: 0.9973308}
+  m_LocalPosition: {x: -0.012068077, y: 0.26872346, z: -4.4657516}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12477,6 +12708,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &779143456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16016,6 +16248,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractionPromptUI
   promptPanel: {fileID: 1561331259}
   promptText: {fileID: 1889271102}
+  improveCollectPromptLayout: 1
+  promptMinWidth: 250
+  promptMaxWidth: 420
+  promptHorizontalPadding: 26
+  promptVerticalPadding: 12
+  promptBackgroundColor: {r: 0.03, g: 0.12, b: 0.07, a: 0.86}
+  promptTextColor: {r: 1, g: 1, b: 1, a: 1}
+  promptAccentColor: {r: 0.97, g: 0.82, b: 0.42, a: 1}
+  promptSecondaryColor: {r: 0.83, g: 0.92, b: 0.85, a: 1}
+  forceBottomCenter: 1
+  bottomCenterOffset: 72
+  showHoldProgressBar: 1
+  holdBarWidth: 220
+  holdBarHeight: 9
+  holdBarGap: 18
+  progressBarExtraYOffset: 8
+  holdBarBackgroundColor: {r: 0.03, g: 0.035, b: 0.03, a: 0.82}
+  holdBarFillColor: {r: 0.96, g: 0.77, b: 0.28, a: 1}
+  holdBarGlowColor: {r: 0.96, g: 0.77, b: 0.28, a: 0.2}
+  showHoldPercentage: 1
+  pulseWhileHolding: 1
+  pulseAmount: 0.08
+  pulseSpeed: 3.5
 --- !u!1 &968109427
 GameObject:
   m_ObjectHideFlags: 0
@@ -16771,6 +17026,9 @@ MonoBehaviour:
   titleText: {fileID: 1902188461}
   bodyText: {fileID: 1397716409}
   closeButton: {fileID: 676533697}
+  illustrationImage: {fileID: 0}
+  illustrationWidthFraction: 0.43
+  illustrationHeightFraction: 0.94
 --- !u!1 &1012740687
 GameObject:
   m_ObjectHideFlags: 0
@@ -17097,6 +17355,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &1023300509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17460,13 +17719,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1045757616}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.25, z: 0}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 1.25, z: -0.238}
   m_LocalScale: {x: 3.8, y: 2.5, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 361018293}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!23 &1045757618
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17492,7 +17751,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 71586871}
+  - {fileID: 2100000, guid: c4fed51940fdea34c984be0b1a040c1e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -19714,8 +19973,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1154171356}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0007198939, y: -0.9997445, z: 0.02100789, w: -0.008324891}
-  m_LocalPosition: {x: -0.0053763352, y: 0.25631565, z: 3.0283585}
+  m_LocalRotation: {x: -0.053615965, y: -0.015555814, z: 0.0037559373, w: -0.9984335}
+  m_LocalPosition: {x: -0.018581644, y: 0.2815365, z: -4.6149344}
   m_LocalScale: {x: 1.1721474, y: 0.8105194, z: 0.32989493}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19940,6 +20199,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &1160042572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21005,16 +21265,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
   CurrentIDCounter: 13
-  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":460,"yPos":970},"ID":12,"ParamActions":[],"TMPFontGUID":null,"Text":"End","parentUIDs":[4],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":true,"xPos":20,"yPos":20},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome
-    back, adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":210},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"You
+  json: '{"Options":[{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":748,"yPos":972},"ID":12,"ParamActions":[],"TMPFontGUID":null,"Text":"End","parentUIDs":[4],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":1}],"EditorInfo":{"isRoot":true,"xPos":308,"yPos":22},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome
+    back, adventurer.","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":308,"yPos":212},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"You
     have already learned the foundations of Indigenous Studies and why understanding
-    Indigenous Peoples is important.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":400},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"This
+    Indigenous Peoples is important.","parentUIDs":[0],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":false,"xPos":308,"yPos":402},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"This
     time, you will learn more about the Ifugao, one of the Indigenous Peoples of
-    the Cordillera in Northern Luzon.","parentUIDs":[1],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":590},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Their
+    the Cordillera in Northern Luzon.","parentUIDs":[1],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":308,"yPos":592},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Their
     communities have developed distinct knowledge and practices connected to their
     environment, rice culture, traditions, and everyday life. These can help us understand
     how an Indigenous community maintains its identity while carrying knowledge from
-    one generation to the next.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":12}],"EditorInfo":{"isRoot":false,"xPos":20,"yPos":780},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Follow
+    one generation to the next.","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":12}],"EditorInfo":{"isRoot":false,"xPos":308,"yPos":782},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"Follow
     the trail and meet the members of the community. Listen to what they have to
     share and observe the places and objects they introduce to you.","parentUIDs":[3],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Guide","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":1}]}'
   saveVersion: 110
@@ -21533,8 +21793,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1249541874}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.051214017, y: 0.945084, z: -0.2111559, w: -0.24414472}
-  m_LocalPosition: {x: 1183.5573, y: 31.765125, z: 583.5816}
+  m_LocalRotation: {x: -0.110444024, y: -0.015820354, z: 0.002339743, w: -0.99375373}
+  m_LocalPosition: {x: 1127.0415, y: 14.498596, z: 447.63336}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22622,6 +22882,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &1307943430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23001,7 +23262,7 @@ MonoBehaviour:
   NodeID: 0
   TMPFont: {fileID: 0}
   Icon: {fileID: 0}
-  Audio: {fileID: 0}
+  Audio: {fileID: 8300000, guid: fcd20767b2938d64eaba8a270d4220fd, type: 3}
 --- !u!114 &1315157961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23553,7 +23814,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &1330132410
 Canvas:
   m_ObjectHideFlags: 0
@@ -25597,6 +25858,7 @@ Transform:
   - {fileID: 1610743519}
   - {fileID: 1533374912}
   - {fileID: 1161694566}
+  - {fileID: 96876742}
   m_Father: {fileID: 1153867186}
   m_LocalEulerAnglesHint: {x: 0, y: 5.3, z: 0}
 --- !u!65 &1532935115
@@ -25643,14 +25905,13 @@ MonoBehaviour:
   informationBody: 'The Visayas is also home to Indigenous communities.
 
 
-
     Examples
     include the Ati and Tumandok.
 
 
-
     Like other Indigenous Peoples, these communities
     maintain their own histories, identities, traditions, and cultural practices.'
+  informationImage: {fileID: 21300000, guid: 9c49485fce393694cab4af8896387cf6, type: 3}
 --- !u!114 &1532935117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25667,8 +25928,8 @@ MonoBehaviour:
   focusPoint: {fileID: 1533374912}
   cameraStartPoint: {fileID: 1161694566}
   cameraEndPoint: {fileID: 0}
-  transitionDuration: 1
-  observationDuration: 3
+  transitionDuration: 3
+  observationDuration: 0.05
   orbitDegrees: 360
   movementCurve:
     serializedVersion: 2
@@ -28059,11 +28320,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1692343442
 Transform:
   m_ObjectHideFlags: 0
@@ -28390,6 +28660,7 @@ MonoBehaviour:
 
     These
     differences show the cultural diversity that exists among Indigenous Peoples.'
+  informationImage: {fileID: 0}
 --- !u!114 &1711155541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28569,6 +28840,7 @@ MonoBehaviour:
     Other Indigenous communities
     may have different relationships with their ancestral territories based on their
     own histories, cultures, environments, and ways of life.'
+  informationImage: {fileID: 0}
 --- !u!65 &1719040752
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -32480,6 +32752,7 @@ MonoBehaviour:
   showInformationBoardAfterObservation: 0
   informationTitle: 
   informationBody: 
+  informationImage: {fileID: 0}
 --- !u!114 &1910426943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33371,11 +33644,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1949504681
 Transform:
   m_ObjectHideFlags: 0
@@ -34449,6 +34731,7 @@ Transform:
   - {fileID: 1229026996}
   - {fileID: 453830331}
   - {fileID: 778867512}
+  - {fileID: 647368056}
   m_Father: {fileID: 1153867186}
   m_LocalEulerAnglesHint: {x: 0, y: 23.6, z: 0}
 --- !u!65 &1984600197
@@ -34495,14 +34778,13 @@ MonoBehaviour:
   informationBody: 'Luzon is home to various Indigenous communities.
 
 
-
     Examples
     include the Ifugao, Kalinga, and Aeta.
 
 
-
     Each community has its own histories,
     identities, traditions, and cultural practices.'
+  informationImage: {fileID: 21300000, guid: 3ced205e9a5771a49b0bc443245be7c3, type: 3}
 --- !u!114 &1984600199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34519,8 +34801,8 @@ MonoBehaviour:
   focusPoint: {fileID: 453830331}
   cameraStartPoint: {fileID: 778867512}
   cameraEndPoint: {fileID: 0}
-  transitionDuration: 1
-  observationDuration: 4
+  transitionDuration: 3
+  observationDuration: 0.05
   orbitDegrees: 360
   movementCurve:
     serializedVersion: 2
@@ -34939,6 +35221,7 @@ MonoBehaviour:
     example of historical continuity, which refers to how Indigenous Peoples maintain
     connections with their ancestors, histories, traditions, and communities through
     time.'
+  informationImage: {fileID: 0}
 --- !u!65 &2030245982
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35630,6 +35913,7 @@ Transform:
   - {fileID: 250367380}
   - {fileID: 1082577600}
   - {fileID: 1154171357}
+  - {fileID: 661654328}
   m_Father: {fileID: 1153867186}
   m_LocalEulerAnglesHint: {x: 0, y: 150.2, z: 0}
 --- !u!65 &2095876118
@@ -35676,14 +35960,13 @@ MonoBehaviour:
   informationBody: 'Mindanao is home to diverse Indigenous communities.
 
 
-
     Examples
     include the Manobo, T''boli, and Bagobo.
 
 
-
-    These communities have their
-    own distinct histories, cultures, identities, and traditions.'
+    These communities have their own
+    distinct histories, cultures, identities, and traditions.'
+  informationImage: {fileID: 21300000, guid: cd6fb9f792204f34992ec7d27ea409f4, type: 3}
 --- !u!114 &2095876120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35700,8 +35983,8 @@ MonoBehaviour:
   focusPoint: {fileID: 1082577600}
   cameraStartPoint: {fileID: 1154171357}
   cameraEndPoint: {fileID: 0}
-  transitionDuration: 1
-  observationDuration: 3
+  transitionDuration: 3
+  observationDuration: 0.05
   orbitDegrees: 360
   movementCurve:
     serializedVersion: 2
@@ -36211,11 +36494,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &2141350032
 Transform:
   m_ObjectHideFlags: 0

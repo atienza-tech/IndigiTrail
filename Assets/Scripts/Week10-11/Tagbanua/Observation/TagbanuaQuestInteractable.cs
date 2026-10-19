@@ -12,7 +12,7 @@ public class TagbanuaStateConversation
 
 [DisallowMultipleComponent]
 public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
-    IIndigiTrailSaveParticipant
+    IHoldInteractable, IIndigiTrailSaveParticipant
 {
     [Header("Interaction")]
     [SerializeField] private string interactionText = "Interact";
@@ -32,6 +32,11 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
     [SerializeField] private GameObject collectibleVisual;
 
     [SerializeField] private bool hideVisualAfterCollection = true;
+
+
+    [Header("Hold To Collect")]
+    [Tooltip("Seconds the player must hold E for collection-type objects. Non-collection interactions still use a normal E press.")]
+    [SerializeField, Min(0.05f)] private float collectHoldDuration = 1.25f;
 
     [Header("Observation (Optional)")]
     [SerializeField] private TagbanuaObservationTarget observationTarget;
@@ -58,6 +63,12 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
     public string SaveKey =>
         StableSaveId.ForComponent(this, "week10-11.tagbanua.interaction");
     public int SavePriority => 100;
+
+    public bool RequiresHoldInteraction =>
+        interactionType == TagbanuaInteractionType.FarmingToolProgress;
+
+    public float HoldDuration =>
+        Mathf.Max(0.05f, collectHoldDuration);
 
     public string GetInteractionText()
     {
@@ -279,16 +290,13 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
         interactionInProgress = false;
         ExecuteInteraction();
 
-        // The final Craftsperson interaction now transitions into the modal
-        // Week 10-11 Challenge Quiz. Keep gameplay paused while the quest
-        // manager waits for Dialogue Editor to fully close and opens the quiz.
-        // Completed still hands control to the exit reveal sequence.
+        // Completed starts the cinematic exit reveal, which controls when
+        // movement is restored. All other states resume after dialogue fades.
         if (TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.ChallengeQuiz ||
-            TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.Completed)
-        {
-            return;
-        }
-
+    TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.Completed)
+{
+    return;
+}
         StartCoroutine(ResumeAfterConversationCloses());
     }
 

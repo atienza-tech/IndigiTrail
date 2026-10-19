@@ -20,6 +20,22 @@ public sealed class WhichCommunityBoard : MonoBehaviour, IInteractable
         RefreshVisual();
     }
 
+    private bool lastKnownUnlocked;
+    private bool hasCheckedUnlock;
+
+    // Refresh once when main objectives become complete or when a save loads.
+    private void Update()
+    {
+        bool unlocked = IndigiTrailSideQuestUnlockGate.IsUnlocked(
+            IndigiTrailSideQuestUnlockGate.Portal.Week1315Tboli);
+        if (hasCheckedUnlock && lastKnownUnlocked == unlocked)
+            return;
+
+        hasCheckedUnlock = true;
+        lastKnownUnlocked = unlocked;
+        RefreshVisual();
+    }
+
     private void Awake()
     {
         if (sideQuest == null)
@@ -29,6 +45,10 @@ public sealed class WhichCommunityBoard : MonoBehaviour, IInteractable
 
     public string GetInteractionText()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1315Tboli))
+            return string.Empty;
+
         if (sideQuest == null)
             sideQuest = GetComponent<WhichCommunitySideQuest>();
 
@@ -45,6 +65,10 @@ public sealed class WhichCommunityBoard : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                IndigiTrailSideQuestUnlockGate.Portal.Week1315Tboli))
+            return;
+
         if (sideQuest == null)
             sideQuest = GetComponent<WhichCommunitySideQuest>();
 
@@ -65,6 +89,9 @@ public sealed class WhichCommunityBoard : MonoBehaviour, IInteractable
                 boardStatusText.text = "AVAILABLE";
             else if (sideQuest.IsCompleted)
                 boardStatusText.text = "COMPLETED";
+            else if (!IndigiTrailSideQuestUnlockGate.IsUnlocked(
+                         IndigiTrailSideQuestUnlockGate.Portal.Week1315Tboli))
+                boardStatusText.text = "LOCKED";
             else if (sideQuest.AttemptUsed)
                 boardStatusText.text = "IN PROGRESS";
             else
