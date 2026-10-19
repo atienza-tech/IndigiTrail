@@ -292,9 +292,11 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable,
 
         // Completed starts the cinematic exit reveal, which controls when
         // movement is restored. All other states resume after dialogue fades.
-        if (TboliQuestManager.Instance.CurrentState == TboliState.Completed)
-            return;
-
+        if (TboliQuestManager.Instance.CurrentState == TboliState.FinalAssessment ||
+    TboliQuestManager.Instance.CurrentState == TboliState.Completed)
+{
+    return;
+}
         StartCoroutine(ResumeAfterConversationCloses());
     }
 

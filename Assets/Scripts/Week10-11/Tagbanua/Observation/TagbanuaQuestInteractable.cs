@@ -292,9 +292,11 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
 
         // Completed starts the cinematic exit reveal, which controls when
         // movement is restored. All other states resume after dialogue fades.
-        if (TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.Completed)
-            return;
-
+        if (TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.ChallengeQuiz ||
+    TagbanuaQuestManager.Instance.CurrentState == TagbanuaState.Completed)
+{
+    return;
+}
         StartCoroutine(ResumeAfterConversationCloses());
     }
 
