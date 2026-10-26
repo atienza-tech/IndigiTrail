@@ -82,6 +82,10 @@ public class TabletCollectionManager : MonoBehaviour
 
         collectedTablets++;
 
+        // Unlock only after the sequence manager accepts this specific relic.
+        if (collectedTablet != null)
+            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.ReportWeek2RelicCollected(collectedTablets);
+
         Debug.Log("========== TABLET COLLECTED ==========");
         Debug.Log($"Relic: {tabletName}");
         Debug.Log($"Collected: {collectedTablets}/{totalTablets}");

@@ -361,6 +361,8 @@ public class QuestInteractable : MonoBehaviour, IInteractable,
         if (Week3Manager.Instance == null)
             return;
 
+        string heritageStateAtCompletion = Week3Manager.Instance.CurrentState.ToString();
+
         switch (interactionType)
         {
             case QuestInteractionType.AdvanceQuest:
@@ -393,7 +395,12 @@ public class QuestInteractable : MonoBehaviour, IInteractable,
 
                 break;
         }
-    }
+    
+        // Phase 3: progress is already accepted; record only mapped discoveries.
+        if (interactionType != QuestInteractionType.None)
+            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
+                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
+}
 
 
     // =========================================================

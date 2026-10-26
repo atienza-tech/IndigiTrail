@@ -95,6 +95,9 @@ public sealed class BasketPicturePuzzleSideQuest :
     private float activeTimingStart = -1f;
 
     private bool modalOpen;
+
+    // The introduction, active challenge and results all block reviewer access.
+    public bool IsHeritageJournalBlocked => isActiveAndEnabled && modalOpen;
     private bool activityActive;
     private Coroutine panelAnimationRoutine;
     private Coroutine feedbackRoutine;
@@ -752,6 +755,8 @@ public sealed class BasketPicturePuzzleSideQuest :
         if (modalOpen)
             return;
 
+        // Restore journal-held input BEFORE the side quest acquires control.
+        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
         modalOpen = true;
         SuspendUiInputSafely();
 

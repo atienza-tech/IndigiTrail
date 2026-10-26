@@ -237,6 +237,8 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable,
         if (TboliQuestManager.Instance == null)
             return;
 
+        string heritageStateAtCompletion = TboliQuestManager.Instance.CurrentState.ToString();
+
         switch (interactionType)
         {
             case TboliInteractionType.AdvanceQuest:
@@ -265,7 +267,12 @@ public class TboliQuestInteractable : MonoBehaviour, IInteractable,
             case TboliInteractionType.None:
                 break;
         }
-    }
+    
+        // Phase 3: progress is already accepted; record only mapped discoveries.
+        if (interactionType != TboliInteractionType.None)
+            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
+                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
+}
 
     private void HideCollectibleVisual()
     {

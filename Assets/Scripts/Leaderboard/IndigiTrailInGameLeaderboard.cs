@@ -69,6 +69,9 @@ public sealed class IndigiTrailInGameLeaderboard : MonoBehaviour
     private RectTransform hudButtonRect;
 
     private bool isOpen;
+
+    // Prevent overlapping two full-screen gameplay modals.
+    public bool IsHeritageJournalBlocked => isOpen;
     private Coroutine drawerRoutine;
 
     private readonly List<BehaviourState> gameplayStates =
@@ -466,7 +469,7 @@ public sealed class IndigiTrailInGameLeaderboard : MonoBehaviour
 
     private void OpenLeaderboard()
     {
-        if (isOpen)
+        if (isOpen || IndigiTrail.Heritage.HeritageJournalUI.IsAnyOpen)
             return;
 
         isOpen = true;

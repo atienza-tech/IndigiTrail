@@ -59,6 +59,9 @@ public sealed class MapIndigenousPeoplesSideQuest :
     private int correctMask;
 
     private bool modalOpen;
+
+    // The introduction, active challenge and results all block reviewer access.
+    public bool IsHeritageJournalBlocked => isActiveAndEnabled && modalOpen;
     private bool resolvingCard;
     private Coroutine feedbackRoutine;
 
@@ -453,6 +456,8 @@ public sealed class MapIndigenousPeoplesSideQuest :
         if (modalOpen)
             return;
 
+        // Restore journal-held input BEFORE the side quest acquires control.
+        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
         modalOpen = true;
 
         SuspendGameplaySafely();

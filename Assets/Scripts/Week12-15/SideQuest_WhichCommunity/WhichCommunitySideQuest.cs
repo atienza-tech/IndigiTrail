@@ -78,6 +78,9 @@ public sealed class WhichCommunitySideQuest : MonoBehaviour, IIndigiTrailSavePar
     private int correctMask;
     private int currentRound;
     private bool modalOpen;
+
+    // The introduction, active challenge and results all block reviewer access.
+    public bool IsHeritageJournalBlocked => isActiveAndEnabled && modalOpen;
     private bool activityActive;
     private bool acceptingAnswer;
     private bool completionAcknowledged;
@@ -606,6 +609,8 @@ public sealed class WhichCommunitySideQuest : MonoBehaviour, IIndigiTrailSavePar
         if (modalOpen)
             return;
 
+        // Restore journal-held input BEFORE the side quest acquires control.
+        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
         modalOpen = true;
         SuspendUiInputSafely();
 

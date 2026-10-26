@@ -1,0 +1,146 @@
+--- a/Assets/Scripts/Quiz/IndigiTrailChallengeQuizManager.cs
++++ b/Assets/Scripts/Quiz/IndigiTrailChallengeQuizManager.cs
+@@ -55,6 +55,9 @@
+     private TMP_Text resultBodyText;
+     private Button resultContinueButton;
+     private Coroutine openRoutine;
++    private GameObject incompleteAnswerNotice;
++    private TMP_Text incompleteAnswerNoticeText;
++    private Coroutine incompleteAnswerNoticeRoutine;
+ 
+     public string SaveKey =>
+         definition != null && !string.IsNullOrWhiteSpace(definition.saveKey)
+@@ -131,6 +134,7 @@
+         }
+ 
+         EnsureInterface();
++        HideIncompleteAnswerNotice();
+ 
+         if (!attemptStarted)
+             BeginNewAttempt();
+@@ -274,8 +278,91 @@
+         BuildScrollArea(window);
+         BuildFooter(window);
+         BuildResultPanel(window);
++        BuildIncompleteAnswerNotice(window);
+ 
+         modalRoot.SetActive(false);
++    }
++
++    // Warning overlay shown only when the player presses SUBMIT with missing answers.
++    // It is non-blocking and automatically disappears; the quiz timer keeps running.
++    private void BuildIncompleteAnswerNotice(RectTransform parent)
++    {
++        incompleteAnswerNotice = CreateImageObject(
++            "IncompleteAnswerNotice",
++            parent,
++            new Color(0.22f, 0.07f, 0.08f, 0.97f));
++
++        RectTransform rect = incompleteAnswerNotice.GetComponent<RectTransform>();
++        rect.anchorMin = new Vector2(0.5f, 0.5f);
++        rect.anchorMax = new Vector2(0.5f, 0.5f);
++        rect.pivot = new Vector2(0.5f, 0.5f);
++        rect.anchoredPosition = new Vector2(0f, 0f);
++        rect.sizeDelta = new Vector2(840f, 174f);
++
++        // The popup does not capture input, so the learner may keep answering.
++        incompleteAnswerNotice.GetComponent<Image>().raycastTarget = false;
++        AddOutline(incompleteAnswerNotice, IndigiTrailUITheme.Error, 2f);
++
++        incompleteAnswerNoticeText = CreateText(
++            "IncompleteAnswerNoticeText",
++            incompleteAnswerNotice.transform,
++            string.Empty,
++            26f,
++            true,
++            TextAlignmentOptions.Center);
++        incompleteAnswerNoticeText.color = Color.white;
++        incompleteAnswerNoticeText.margin = new Vector4(28f, 16f, 28f, 16f);
++        StretchToParent(incompleteAnswerNoticeText.rectTransform);
++        incompleteAnswerNotice.SetActive(false);
++    }
++
++    private void ShowIncompleteAnswerNotice(int answered, int total)
++    {
++        if (incompleteAnswerNotice == null || incompleteAnswerNoticeText == null)
++            return;
++
++        int missing = Mathf.Max(0, total - answered);
++        var missingNumbers = new List<string>();
++        for (int i = 0; i < runtimeQuestions.Count; i++)
++        {
++            if (!selectedAnswers.ContainsKey(runtimeQuestions[i].source.id))
++                missingNumbers.Add((i + 1).ToString());
++        }
++
++        string suffix = missing == 1 ? "question" : "questions";
++        incompleteAnswerNoticeText.text =
++            $"<b>INCOMPLETE QUIZ</b>\n" +
++            $"Please answer all items before submitting. " +
++            $"{missing} {suffix} left.\n" +
++            $"Unanswered: {string.Join(", ", missingNumbers)}";
++
++        incompleteAnswerNotice.SetActive(true);
++        incompleteAnswerNotice.transform.SetAsLastSibling();
++
++        if (incompleteAnswerNoticeRoutine != null)
++            StopCoroutine(incompleteAnswerNoticeRoutine);
++
++        incompleteAnswerNoticeRoutine = StartCoroutine(AutoHideIncompleteAnswerNotice());
++    }
++
++    private IEnumerator AutoHideIncompleteAnswerNotice()
++    {
++        yield return new WaitForSecondsRealtime(2.8f);
++        incompleteAnswerNoticeRoutine = null;
++        if (incompleteAnswerNotice != null)
++            incompleteAnswerNotice.SetActive(false);
++    }
++
++    private void HideIncompleteAnswerNotice()
++    {
++        if (incompleteAnswerNoticeRoutine != null)
++        {
++            StopCoroutine(incompleteAnswerNoticeRoutine);
++            incompleteAnswerNoticeRoutine = null;
++        }
++
++        if (incompleteAnswerNotice != null)
++            incompleteAnswerNotice.SetActive(false);
+     }
+ 
+     private void BuildHeader(RectTransform parent)
+@@ -836,13 +923,15 @@
+         int required = runtimeQuestions.Count;
+         int answered = runtimeQuestions.Count(q => selectedAnswers.ContainsKey(q.source.id));
+         bool ready = required > 0 && answered == required && !submitted;
+-        submitButton.interactable = ready;
++        // Keep SUBMIT clickable so an incomplete attempt can show a warning.
++        // SubmitInternal still enforces completion before recording a score.
++        submitButton.interactable = required > 0 && attemptStarted && !submitted;
+ 
+         if (statusText != null)
+         {
+             statusText.text = ready
+                 ? "All items answered. Review your choices, then submit when ready."
+-                : $"Answer all {required} items to enable submission. Unanswered items are marked incorrect if time expires.";
++                : $"{required - answered} unanswered item(s). Please complete all {required} items before submitting. Time expiry still auto-submits.";
+             statusText.color = ready
+                 ? IndigiTrailUITheme.Gold
+                 : IndigiTrailUITheme.Muted;
+@@ -899,6 +988,7 @@
+             if (answered < runtimeQuestions.Count)
+             {
+                 IndigiTrailUIAudio.Play(IndigiTrailUISound.Error);
++                ShowIncompleteAnswerNotice(answered, runtimeQuestions.Count);
+                 return;
+             }
+         }
+@@ -927,6 +1017,7 @@
+ 
+     private void ShowResultPanel(bool resetScroll)
+     {
++        HideIncompleteAnswerNotice();
+         scrollRect.gameObject.SetActive(false);
+         if (footerPanel != null)
+             footerPanel.gameObject.SetActive(false);
