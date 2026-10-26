@@ -259,6 +259,8 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable,
         if (KalingaQuestManager.Instance == null)
             return;
 
+        string heritageStateAtCompletion = KalingaQuestManager.Instance.CurrentState.ToString();
+
         switch (interactionType)
         {
             case KalingaInteractionType.AdvanceQuest:
@@ -284,7 +286,12 @@ public class KalingaQuestInteractable : MonoBehaviour, IInteractable,
             case KalingaInteractionType.None:
                 break;
         }
-    }
+    
+        // Phase 3: progress is already accepted; record only mapped discoveries.
+        if (interactionType != KalingaInteractionType.None)
+            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
+                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
+}
 
     private void HideCollectibleVisual()
     {

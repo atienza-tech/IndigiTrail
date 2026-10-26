@@ -1,0 +1,466 @@
+diff --git a/Assets/Scripts/Reusable/QuestInteractable.cs b/Assets/Scripts/Reusable/QuestInteractable.cs
+--- a/Assets/Scripts/Reusable/QuestInteractable.cs
++++ b/Assets/Scripts/Reusable/QuestInteractable.cs
+@@ -361,6 +361,8 @@
+         if (Week3Manager.Instance == null)
+             return;
+ 
++        string heritageStateAtCompletion = Week3Manager.Instance.CurrentState.ToString();
++
+         switch (interactionType)
+         {
+             case QuestInteractionType.AdvanceQuest:
+@@ -393,7 +395,12 @@
+ 
+                 break;
+         }
+-    }
++    
++        // Phase 3: progress is already accepted; record only mapped discoveries.
++        if (interactionType != QuestInteractionType.None)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
++                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
++}
+ 
+ 
+     // =========================================================
+diff --git a/Assets/Scripts/Week7-9/Kalinga/Observation/KalingaQuestInteractable.cs b/Assets/Scripts/Week7-9/Kalinga/Observation/KalingaQuestInteractable.cs
+--- a/Assets/Scripts/Week7-9/Kalinga/Observation/KalingaQuestInteractable.cs
++++ b/Assets/Scripts/Week7-9/Kalinga/Observation/KalingaQuestInteractable.cs
+@@ -259,6 +259,8 @@
+         if (KalingaQuestManager.Instance == null)
+             return;
+ 
++        string heritageStateAtCompletion = KalingaQuestManager.Instance.CurrentState.ToString();
++
+         switch (interactionType)
+         {
+             case KalingaInteractionType.AdvanceQuest:
+@@ -284,7 +286,12 @@
+             case KalingaInteractionType.None:
+                 break;
+         }
+-    }
++    
++        // Phase 3: progress is already accepted; record only mapped discoveries.
++        if (interactionType != KalingaInteractionType.None)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
++                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
++}
+ 
+     private void HideCollectibleVisual()
+     {
+diff --git a/Assets/Scripts/Week7-9/Ivatan/Observation/IvatanQuestInteractable.cs b/Assets/Scripts/Week7-9/Ivatan/Observation/IvatanQuestInteractable.cs
+--- a/Assets/Scripts/Week7-9/Ivatan/Observation/IvatanQuestInteractable.cs
++++ b/Assets/Scripts/Week7-9/Ivatan/Observation/IvatanQuestInteractable.cs
+@@ -244,6 +244,8 @@
+         if (IvatanQuestManager.Instance == null)
+             return;
+ 
++        string heritageStateAtCompletion = IvatanQuestManager.Instance.CurrentState.ToString();
++
+         switch (interactionType)
+         {
+             case IvatanInteractionType.AdvanceQuest:
+@@ -269,7 +271,12 @@
+             case IvatanInteractionType.None:
+                 break;
+         }
+-    }
++    
++        // Phase 3: progress is already accepted; record only mapped discoveries.
++        if (interactionType != IvatanInteractionType.None)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
++                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
++}
+ 
+     private void HideCollectibleVisual()
+     {
+diff --git a/Assets/Scripts/Week10-11/Tagbanua/Observation/TagbanuaQuestInteractable.cs b/Assets/Scripts/Week10-11/Tagbanua/Observation/TagbanuaQuestInteractable.cs
+--- a/Assets/Scripts/Week10-11/Tagbanua/Observation/TagbanuaQuestInteractable.cs
++++ b/Assets/Scripts/Week10-11/Tagbanua/Observation/TagbanuaQuestInteractable.cs
+@@ -237,6 +237,8 @@
+         if (TagbanuaQuestManager.Instance == null)
+             return;
+ 
++        string heritageStateAtCompletion = TagbanuaQuestManager.Instance.CurrentState.ToString();
++
+         switch (interactionType)
+         {
+             case TagbanuaInteractionType.AdvanceQuest:
+@@ -265,7 +267,12 @@
+             case TagbanuaInteractionType.None:
+                 break;
+         }
+-    }
++    
++        // Phase 3: progress is already accepted; record only mapped discoveries.
++        if (interactionType != TagbanuaInteractionType.None)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
++                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
++}
+ 
+     private void HideCollectibleVisual()
+     {
+diff --git a/Assets/Scripts/Week13-15/Bagobo/Observation/BagoboQuestInteractable.cs b/Assets/Scripts/Week13-15/Bagobo/Observation/BagoboQuestInteractable.cs
+--- a/Assets/Scripts/Week13-15/Bagobo/Observation/BagoboQuestInteractable.cs
++++ b/Assets/Scripts/Week13-15/Bagobo/Observation/BagoboQuestInteractable.cs
+@@ -237,6 +237,8 @@
+         if (BagoboQuestManager.Instance == null)
+             return;
+ 
++        string heritageStateAtCompletion = BagoboQuestManager.Instance.CurrentState.ToString();
++
+         switch (interactionType)
+         {
+             case BagoboInteractionType.AdvanceQuest:
+@@ -264,7 +266,12 @@
+             case BagoboInteractionType.None:
+                 break;
+         }
+-    }
++    
++        // Phase 3: progress is already accepted; record only mapped discoveries.
++        if (interactionType != BagoboInteractionType.None)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
++                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
++}
+ 
+     private void HideCollectibleVisual()
+     {
+diff --git a/Assets/Scripts/Week13-15/Tboli/Observation/TboliQuestInteractable.cs b/Assets/Scripts/Week13-15/Tboli/Observation/TboliQuestInteractable.cs
+--- a/Assets/Scripts/Week13-15/Tboli/Observation/TboliQuestInteractable.cs
++++ b/Assets/Scripts/Week13-15/Tboli/Observation/TboliQuestInteractable.cs
+@@ -237,6 +237,8 @@
+         if (TboliQuestManager.Instance == null)
+             return;
+ 
++        string heritageStateAtCompletion = TboliQuestManager.Instance.CurrentState.ToString();
++
+         switch (interactionType)
+         {
+             case TboliInteractionType.AdvanceQuest:
+@@ -265,7 +267,12 @@
+             case TboliInteractionType.None:
+                 break;
+         }
+-    }
++    
++        // Phase 3: progress is already accepted; record only mapped discoveries.
++        if (interactionType != TboliInteractionType.None)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
++                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
++}
+ 
+     private void HideCollectibleVisual()
+     {
+diff --git a/Assets/Scripts/Week2/TabletCollectionManager.cs b/Assets/Scripts/Week2/TabletCollectionManager.cs
+--- a/Assets/Scripts/Week2/TabletCollectionManager.cs
++++ b/Assets/Scripts/Week2/TabletCollectionManager.cs
+@@ -82,6 +82,10 @@
+ 
+         collectedTablets++;
+ 
++        // Unlock only after the sequence manager accepts this specific relic.
++        if (collectedTablet != null)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.ReportWeek2RelicCollected(collectedTablets);
++
+         Debug.Log("========== TABLET COLLECTED ==========");
+         Debug.Log($"Relic: {tabletName}");
+         Debug.Log($"Collected: {collectedTablets}/{totalTablets}");
+diff --git a/Assets/Scripts/Week2/MemoryCardManager.cs b/Assets/Scripts/Week2/MemoryCardManager.cs
+--- a/Assets/Scripts/Week2/MemoryCardManager.cs
++++ b/Assets/Scripts/Week2/MemoryCardManager.cs
+@@ -605,6 +605,11 @@
+ 
+     private void OnActivityCompleted()
+     {
++        // Memory progress is committed only for a successful regular attempt.
++        // Do not unlock reviewer pages from failed or tester-mode matches.
++        if (!testerMode && pairsMatched == totalPairs && totalPairs == 5)
++            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.ReportWeek2MemoryCompleted();
++
+         SetAllCardInput(false);
+         timerRunning = false;
+         timerPaused = false;
+diff --git a/Assets/Scripts/HeritageJournal/HeritageJournalDiscoveryRouter.cs b/Assets/Scripts/HeritageJournal/HeritageJournalDiscoveryRouter.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Scripts/HeritageJournal/HeritageJournalDiscoveryRouter.cs
+@@ -0,0 +1,176 @@
++using System;
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace IndigiTrail.Heritage
++{
++    /// <summary>
++    /// Phase 3: strict routing of ACTUAL completed learning interactions.
++    /// Scene + GameObject name + pre-transition state + interaction type must match;
++    /// mapped Ifugao exhibits additionally match their exact information-board title.
++    /// Safe by default: unknown or renamed objects do not unlock content.
++    /// This phase deliberately does NOT write to PlayerPrefs or Firebase.
++    /// </summary>
++    public static class HeritageJournalDiscoveryRouter
++    {
++        [Serializable]
++        private sealed class Binding
++        {
++            public readonly string Scene;
++            public readonly string Actor;
++            public readonly string State;
++            public readonly string InteractionType;
++            public readonly string InformationTitle;
++            public readonly string[] EntryIds;
++
++            public Binding(string scene, string actor, string state, string type,
++                string title, string[] entryIds)
++            {
++                Scene = scene;
++                Actor = actor;
++                State = state;
++                InteractionType = type;
++                InformationTitle = title;
++                EntryIds = entryIds;
++            }
++        }
++
++        private static readonly Binding[] Rules =
++        {
++            new Binding("Week3-4", "", "ObserveHouse", "AdvanceQuest", "Historical Continuity", new [] { "HJ-IF-01" }),
++            new Binding("Week3-4", "", "ObserveCloth", "AdvanceQuest", "Distinct Culture and Traditions", new [] { "HJ-IF-02" }),
++            new Binding("Week3-4", "", "ObserveRiceTerraces", "AdvanceQuest", "Connection to Ancestral Lands", new [] { "HJ-IF-03" }),
++            new Binding("Week3-4", "", "ObserveMaps", "MapProgress", "Indigenous Peoples in Luzon", new [] { "HJ-IF-04" }),
++            new Binding("Week3-4", "", "ObserveMaps", "MapProgress", "Indigenous Peoples in the Visayas", new [] { "HJ-IF-05" }),
++            new Binding("Week3-4", "", "ObserveMaps", "MapProgress", "Indigenous Peoples in Mindanao", new [] { "HJ-IF-06" }),
++            new Binding("Week3-4", "Community Member NPC", "TalkToCommunityMembers", "CommunityMemberProgress", "", new [] { "HJ-IF-07" }),
++            new Binding("Week3-4", "Community Member NPC2", "TalkToCommunityMembers", "CommunityMemberProgress", "", new [] { "HJ-IF-08" }),
++            new Binding("Week3-4", "Community Member NPC3", "TalkToCommunityMembers", "CommunityMemberProgress", "", new [] { "HJ-IF-09" }),
++            new Binding("Week7-9-Kalinga", "MountainLandscapeObservation", "ExploreLocations", "LocationProgress", "", new [] { "HJ-KA-01" }),
++            new Binding("Week7-9-Kalinga", "KalingaSettlementObservation", "ExploreLocations", "LocationProgress", "", new [] { "HJ-KA-02" }),
++            new Binding("Week7-9-Kalinga", "AgriculturalAreaObservation", "ExploreLocations", "LocationProgress", "", new [] { "HJ-KA-03" }),
++            new Binding("Week7-9-Kalinga", "AgriculturalToolItem", "CollectCommunityItems", "CommunityItemProgress", "", new [] { "HJ-KA-04" }),
++            new Binding("Week7-9-Kalinga", "WovenMaterial", "CollectCommunityItems", "CommunityItemProgress", "", new [] { "HJ-KA-05" }),
++            new Binding("Week7-9-Kalinga", "CraftingMaterial", "CollectCommunityItems", "CommunityItemProgress", "", new [] { "HJ-KA-06" }),
++            new Binding("Week7-9-Kalinga", "Community Elder NPC", "TalkToCommunityElder", "AdvanceQuest", "", new [] { "HJ-KA-07", "HJ-KA-08" }),
++            new Binding("Week7-9-Kalinga", "Community Leader NPC", "TalkToCommunityLeader", "AdvanceQuest", "", new [] { "HJ-KA-09" }),
++            new Binding("Week7-9-Ivatan", "CoastalLandscapePoint", "ExploreLocations", "LocationProgress", "", new [] { "HJ-IV-01" }),
++            new Binding("Week7-9-Ivatan", "AgriculturalAreaPoint", "ExploreLocations", "LocationProgress", "", new [] { "HJ-IV-02" }),
++            new Binding("Week7-9-Ivatan", "TraditionalSettlementPoint", "ExploreLocations", "LocationProgress", "", new [] { "HJ-IV-03" }),
++            new Binding("Week7-9-Ivatan", "StoneWallsPoint", "ObserveHouseFeatures", "HouseFeatureProgress", "", new [] { "HJ-IV-04" }),
++            new Binding("Week7-9-Ivatan", "RoofPoint", "ObserveHouseFeatures", "HouseFeatureProgress", "", new [] { "HJ-IV-05" }),
++            new Binding("Week7-9-Ivatan", "HouseStructurePoint", "ObserveHouseFeatures", "HouseFeatureProgress", "", new [] { "HJ-IV-06" }),
++            new Binding("Week7-9-Ivatan", "Island Worker", "ReturnToIslandWorker", "AdvanceQuest", "", new [] { "HJ-IV-07" }),
++            new Binding("Week7-9-Ivatan", "Community Elder", "TalkToCommunityElder", "AdvanceQuest", "", new [] { "HJ-IV-08", "HJ-IV-09" }),
++            new Binding("Week7-9-Ivatan", "Community Leader", "TalkToCommunityLeader", "AdvanceQuest", "", new [] { "HJ-IV-10", "HJ-IV-11" }),
++            new Binding("Week10-11", "ForestOverlook_LandAndPeople", "ObserveForestOverlook", "ForestOverlookProgress", "", new [] { "HJ-TG-01" }),
++            new Binding("Week10-11", "NPC_02_Farmer", "ReturnToFarmer", "AdvanceQuest", "", new [] { "HJ-TG-02" }),
++            new Binding("Week10-11", "NPC_04_Resident", "GiveSuppliesToResident", "AdvanceQuest", "", new [] { "HJ-TG-03" }),
++            new Binding("Week10-11", "CulturalObject_01_HouseholdObject", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-TG-04" }),
++            new Binding("Week10-11", "CulturalObject_02_WovenBasket", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-TG-05" }),
++            new Binding("Week10-11", "CulturalObject_03_CraftedMaterial", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-TG-06" }),
++            new Binding("Week10-11", "NPC_06_KeeperOfTraditions", "TalkToKeeperOfTraditions", "AdvanceQuest", "", new [] { "HJ-TG-07" }),
++            new Binding("Week10-11", "NPC_07_CommunityLeader", "TalkToCommunityLeader", "AdvanceQuest", "", new [] { "HJ-TG-08" }),
++            new Binding("Week10-11", "NPC_01_Craftsperson", "ReturnMaterialsToCraftsperson", "AdvanceQuest", "", new [] { "HJ-TG-09" }),
++            new Binding("Week13-15-Bagobo", "Quest1_LandscapeObservationPoint", "ObserveLandscape", "LandscapeObservation", "", new [] { "HJ-BG-01" }),
++            new Binding("Week13-15-Bagobo", "NPC_02_Farmer", "ReturnToFarmer", "AdvanceQuest", "", new [] { "HJ-BG-02" }),
++            new Binding("Week13-15-Bagobo", "CulturalObject_01_Materials", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-BG-03" }),
++            new Binding("Week13-15-Bagobo", "CulturalObject_02_Craftsmanship", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-BG-04" }),
++            new Binding("Week13-15-Bagobo", "CulturalObject_03_Meaning", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-BG-05" }),
++            new Binding("Week13-15-Bagobo", "NPC_04_CommunityElder", "TalkToCommunityElder", "AdvanceQuest", "", new [] { "HJ-BG-06", "HJ-BG-07" }),
++            new Binding("Week13-15-Bagobo", "NPC_05_CommunityLeader", "TalkToCommunityLeader", "AdvanceQuest", "", new [] { "HJ-BG-08" }),
++            new Binding("Week13-15-T-boli", "ImportantLocation_01_TboliPeople", "DiscoverImportantLocations", "LocationProgress", "", new [] { "HJ-TB-01" }),
++            new Binding("Week13-15-T-boli", "ImportantLocation_02_LandAndEnvironment", "DiscoverImportantLocations", "LocationProgress", "", new [] { "HJ-TB-02" }),
++            new Binding("Week13-15-T-boli", "ImportantLocation_03_CommunityAndEnvironment", "DiscoverImportantLocations", "LocationProgress", "", new [] { "HJ-TB-03" }),
++            new Binding("Week13-15-T-boli", "NPC_02_CommunityWorker", "ReturnToCommunityWorker", "AdvanceQuest", "", new [] { "HJ-TB-04" }),
++            new Binding("Week13-15-T-boli", "NPC_03_CommunityElder", "TalkToCommunityElder", "AdvanceQuest", "", new [] { "HJ-TB-06", "HJ-TB-07" }),
++            new Binding("Week13-15-T-boli", "CulturalObject_01_AbacaFiber", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-TB-08" }),
++            new Binding("Week13-15-T-boli", "CulturalObject_02_TnalakWeaving", "ObserveCulturalObjects", "CulturalObjectProgress", "", new [] { "HJ-TB-09" }),
++            new Binding("Week13-15-T-boli", "NPC_04_CommunityLeader", "TalkToCommunityLeader", "AdvanceQuest", "", new [] { "HJ-TB-10" }),
++        };
++
++        private static bool Equal(string a, string b)
++        {
++            return string.Equals((a ?? string.Empty).Trim(),
++                (b ?? string.Empty).Trim(), StringComparison.Ordinal);
++        }
++
++        private static bool Matches(Binding rule, string scene, string actor,
++            string state, string type, string title)
++        {
++            return Equal(rule.Scene, scene) &&
++                   (rule.Actor.Length == 0 || Equal(rule.Actor, actor)) &&
++                   Equal(rule.State, state) && Equal(rule.InteractionType, type) &&
++                   (rule.InformationTitle.Length == 0 || Equal(rule.InformationTitle, title));
++        }
++
++        public static void Report(MonoBehaviour source, string preTransitionState,
++            string interactionType, string informationTitle)
++        {
++            if (source == null || source.gameObject == null)
++                return;
++
++            string scene = source.gameObject.scene.name;
++            string actor = source.gameObject.name;
++            for (int i = 0; i < Rules.Length; ++i)
++            {
++                Binding rule = Rules[i];
++                if (!Matches(rule, scene, actor, preTransitionState,
++                    interactionType, informationTitle)) continue;
++
++                HeritageJournalManager journal = HeritageJournalManager.Instance;
++                if (journal == null) return;
++                for (int j = 0; j < rule.EntryIds.Length; ++j)
++                    journal.TryUnlock(rule.EntryIds[j]);
++            }
++        }
++
++        /// <summary>
++        /// Called after the original sequential relic manager ACCEPTS its next relic.
++        /// The legacy relic titles and save identifiers are not modified.
++        /// </summary>
++        public static void ReportWeek2RelicCollected(int acceptedSequenceNumber)
++        {
++            if (acceptedSequenceNumber < 1 || acceptedSequenceNumber > 5) return;
++            HeritageJournalManager journal = HeritageJournalManager.Instance;
++            if (journal != null) journal.TryUnlock("HJ-W2-" + acceptedSequenceNumber.ToString("00"));
++        }
++
++        /// <summary>
++        /// All five pairs unlock together only after successful completion;
++        /// failed timed attempts and tester-only runs do not earn progress.
++        /// </summary>
++        public static void ReportWeek2MemoryCompleted()
++        {
++            HeritageJournalManager journal = HeritageJournalManager.Instance;
++            if (journal == null) return;
++            for (int pairIndex = 6; pairIndex <= 10; ++pairIndex)
++                journal.TryUnlock("HJ-W2-" + pairIndex.ToString("00"));
++        }
++
++        /// <summary>Validator-only introspection. Does not unlock or alter saved data.</summary>
++        public static IReadOnlyList<string> GetMappedEntryIds()
++        {
++            var ids = new List<string>();
++            for (int n = 1; n <= 10; ++n)
++                ids.Add("HJ-W2-" + n.ToString("00"));
++            foreach (Binding rule in Rules)
++                ids.AddRange(rule.EntryIds);
++            return ids.AsReadOnly();
++        }
++
++        /// <summary>Non-mutating single-rule match for validation.</summary>
++        public static IReadOnlyList<string> Preview(string scene, string actor,
++            string preTransitionState, string interactionType, string informationTitle)
++        {
++            var matched = new List<string>();
++            foreach (Binding rule in Rules)
++            {
++                if (Matches(rule, scene, actor, preTransitionState,
++                    interactionType, informationTitle))
++                    matched.AddRange(rule.EntryIds);
++            }
++            return matched.AsReadOnly();
++        }
++    }
++}
+diff --git a/Assets/Editor/HeritageJournal/HeritageJournalPhase3Validator.cs b/Assets/Editor/HeritageJournal/HeritageJournalPhase3Validator.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Editor/HeritageJournal/HeritageJournalPhase3Validator.cs
+@@ -0,0 +1,63 @@
++using System;
++using System.Collections.Generic;
++using UnityEditor;
++using UnityEngine;
++using IndigiTrail.Heritage;
++
++public static class HeritageJournalPhase3Validator
++{
++    [MenuItem("IndigiTrail/Heritage Journal/Phase 3/Validate Discovery Mappings")]
++    public static void Validate()
++    {
++        var encountered = new HashSet<string>(StringComparer.Ordinal);
++        var issues = new List<string>();
++        foreach (string id in HeritageJournalDiscoveryRouter.GetMappedEntryIds())
++        {
++            if (!HeritageJournalCatalog.Contains(id))
++                issues.Add("Unknown journal entry ID: " + id);
++            if (!encountered.Add(id))
++                issues.Add("Duplicate mapping for journal entry: " + id);
++        }
++
++        foreach (HeritageJournalEntry entry in HeritageJournalCatalog.Entries)
++        {
++            if (!encountered.Contains(entry.Id) && entry.Id != "HJ-TB-05")
++                issues.Add("Unexpected missing journal entry: " + entry.Id);
++        }
++
++        var sample = HeritageJournalDiscoveryRouter.Preview("Week3-4", "MapBoarder",
++            "ObserveMaps", "MapProgress", "Indigenous Peoples in Luzon");
++        if (sample.Count != 1 || sample[0] != "HJ-IF-04")
++            issues.Add("Ifugao map specificity regression.");
++
++        var wrongScene = HeritageJournalDiscoveryRouter.Preview("Week10-11", "MapBoarder",
++            "ObserveMaps", "MapProgress", "Indigenous Peoples in Luzon");
++        if (wrongScene.Count != 0)
++            issues.Add("Scene isolation regression.");
++
++        var wrongState = HeritageJournalDiscoveryRouter.Preview("Week7-9-Kalinga", "AgriculturalToolItem",
++            "ExploreLocations", "CommunityItemProgress", "Agricultural Tool");
++        if (wrongState.Count != 0)
++            issues.Add("Quest-state validation regression.");
++
++        if (encountered.Contains("HJ-TB-05"))
++            issues.Add("HJ-TB-05 must remain pending until the T'nalak content is corrected.");
++
++        if (encountered.Count != 65)
++            issues.Add("Expected exactly 65 configured entry IDs, got " + encountered.Count + ".");
++
++        if (issues.Count == 0)
++        {
++            const string ok = "PASS: 65/66 mapped. HJ-TB-05 intentionally pending. " +
++                "No scenes, saves or Firebase data modified.";
++            Debug.Log("[Heritage Journal Phase 3] " + ok);
++            EditorUtility.DisplayDialog("Heritage Journal Phase 3", ok, "OK");
++        }
++        else
++        {
++            string message = string.Join("\n", issues.ToArray());
++            Debug.LogError("[Heritage Journal Phase 3] " + message);
++            EditorUtility.DisplayDialog("Heritage Journal Phase 3 - FAILED", message, "OK");
++        }
++    }
++}
+diff --git a/Assets/Scripts/HeritageJournal/HeritageJournalDiscoveryRouter.cs.meta b/Assets/Scripts/HeritageJournal/HeritageJournalDiscoveryRouter.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Scripts/HeritageJournal/HeritageJournalDiscoveryRouter.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: b9e25e5db986430e9722d8e86287cb7d
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Editor/HeritageJournal/HeritageJournalPhase3Validator.cs.meta b/Assets/Editor/HeritageJournal/HeritageJournalPhase3Validator.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Editor/HeritageJournal/HeritageJournalPhase3Validator.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: dd09d9de4cf8419a9a94774969dd5e47
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 

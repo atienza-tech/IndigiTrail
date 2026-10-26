@@ -66,6 +66,19 @@ public sealed class HomeHubPortalManager : MonoBehaviour
         cachedAccountId = null;
     }
 
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern void IndigiTrailNotifyHomeHubReady();
+#endif
+
+    private void Start()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        IndigiTrailNotifyHomeHubReady();
+#endif
+    }
+
     private void Awake()
     {
         FindPortalsIfNeeded();

@@ -1,0 +1,485 @@
+diff --git a/Assets/Editor/HeritageJournal/HeritageJournalPhase4Validator.cs b/Assets/Editor/HeritageJournal/HeritageJournalPhase4Validator.cs
+new file mode 100644
+index 0000000..dee10bf
+--- /dev/null
++++ b/Assets/Editor/HeritageJournal/HeritageJournalPhase4Validator.cs
+@@ -0,0 +1,47 @@
++#if UNITY_EDITOR
++using System;
++using IndigiTrail.Heritage;
++using UnityEditor;
++using UnityEngine;
++
++internal static class HeritageJournalPhase4Validator
++{
++    [MenuItem("IndigiTrail/Heritage Journal/Phase 4/Validate Activity Locks")]
++    private static void Validate()
++    {
++        Type[] providers =
++        {
++            typeof(IndigiTrailChallengeQuizManager),
++            typeof(MemoryCardManager),
++            typeof(MapIndigenousPeoplesSideQuest),
++            typeof(SpotCulturalDifferencesSideQuest),
++            typeof(BasketPicturePuzzleSideQuest),
++            typeof(WhichCommunitySideQuest),
++            typeof(IndigiTrailInGameLeaderboard)
++        };
++        foreach (Type type in providers)
++        {
++            var prop = type.GetProperty("IsHeritageJournalBlocked");
++            if (prop == null || prop.PropertyType != typeof(bool))
++            {
++                EditorUtility.DisplayDialog("Heritage Journal Phase 4",
++                    "FAIL: Missing read-only activity state on " + type.Name, "OK");
++                return;
++            }
++        }
++        var close = typeof(HeritageJournalUI).GetMethod("CloseIfOpenForActivity");
++        if (close == null || !close.IsStatic)
++        {
++            EditorUtility.DisplayDialog("Heritage Journal Phase 4",
++                "FAIL: Journal close-before-activity hook missing", "OK");
++            return;
++        }
++        Debug.Log("[Heritage Journal Phase 4] PASS: Seven activity-state providers, " +
++                  "central access gate, and pre-activity close hook compiled. " +
++                  "Validate quiz and minigame behavior in Play Mode.");
++        EditorUtility.DisplayDialog("Heritage Journal Phase 4",
++            "PASS: Activity-state providers and journal close hook compiled. " +
++            "Now test active quizzes, memory cards, side quests and UI layout in Play Mode.", "OK");
++    }
++}
++#endif
+diff --git a/Assets/Editor/HeritageJournal/HeritageJournalPhase4Validator.cs.meta b/Assets/Editor/HeritageJournal/HeritageJournalPhase4Validator.cs.meta
+new file mode 100644
+index 0000000..9eae957
+--- /dev/null
++++ b/Assets/Editor/HeritageJournal/HeritageJournalPhase4Validator.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: a4c64a713c2342f589d2c746ef60e36a
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+diff --git a/Assets/Scripts/HeritageJournal/HeritageJournalActivityGate.cs b/Assets/Scripts/HeritageJournal/HeritageJournalActivityGate.cs
+new file mode 100644
+index 0000000..46c11e4
+--- /dev/null
++++ b/Assets/Scripts/HeritageJournal/HeritageJournalActivityGate.cs
+@@ -0,0 +1,70 @@
++using DialogueEditor;
++using IndigiTrail.Cinematics;
++using UnityEngine;
++
++namespace IndigiTrail.Heritage
++{
++    /// <summary>
++    /// Read-only access policy for the Heritage Journal.
++    /// Active learning modal and assessment state is checked at open time and
++    /// while the journal is visible. Do not use Time.timeScale as a quiz flag.
++    /// </summary>
++    public static class HeritageJournalActivityGate
++    {
++        private static readonly string[] KnownBlockingPanels =
++        {
++            "ChallengeResultPanel", "MemoryCardPanel", "InformationPanel",
++            "KalingaInformationPanel", "IvatanInformationPanel",
++            "TagbanuaInformationPanel", "BagoboInformationPanel",
++            "TboliInformationPanel", "InformationBoardPanel", "TabletPanel",
++            "InstructionPanel", "CompletionPanel", "PreTestPanel",
++            "PostTestPanel", "FinalAssessmentPanel", "MemoryInformationPopup",
++            "KnowledgeTabletPanel", "TermCardPanel", "TermCardLibraryPanel"
++        };
++
++        public static bool IsBlocked()
++        {
++            if (IndigiTrailPauseMenu.IsMenuOpen) return true;
++            if (SceneEntryCutsceneController.IsPlaying) return true;
++
++            ConversationManager conversation = ConversationManager.Instance;
++            if (conversation != null && conversation.IsConversationActive) return true;
++
++            var quiz = Object.FindFirstObjectByType<IndigiTrailChallengeQuizManager>(
++                FindObjectsInactive.Include);
++            if (quiz != null && quiz.IsHeritageJournalBlocked) return true;
++
++            var memory = Object.FindFirstObjectByType<MemoryCardManager>(
++                FindObjectsInactive.Include);
++            if (memory != null && memory.IsHeritageJournalBlocked) return true;
++
++            var map = Object.FindFirstObjectByType<MapIndigenousPeoplesSideQuest>(
++                FindObjectsInactive.Include);
++            if (map != null && map.IsHeritageJournalBlocked) return true;
++
++            var spot = Object.FindFirstObjectByType<SpotCulturalDifferencesSideQuest>(
++                FindObjectsInactive.Include);
++            if (spot != null && spot.IsHeritageJournalBlocked) return true;
++
++            var puzzle = Object.FindFirstObjectByType<BasketPicturePuzzleSideQuest>(
++                FindObjectsInactive.Include);
++            if (puzzle != null && puzzle.IsHeritageJournalBlocked) return true;
++
++            var which = Object.FindFirstObjectByType<WhichCommunitySideQuest>(
++                FindObjectsInactive.Include);
++            if (which != null && which.IsHeritageJournalBlocked) return true;
++
++            var leaderboard = Object.FindFirstObjectByType<IndigiTrailInGameLeaderboard>(
++                FindObjectsInactive.Include);
++            if (leaderboard != null && leaderboard.IsHeritageJournalBlocked) return true;
++
++            // Secondary protection for miscellaneous educational information UIs.
++            for (int i = 0; i < KnownBlockingPanels.Length; i++)
++            {
++                GameObject panel = GameObject.Find(KnownBlockingPanels[i]);
++                if (panel != null && panel.activeInHierarchy) return true;
++            }
++            return false;
++        }
++    }
++}
+diff --git a/Assets/Scripts/HeritageJournal/HeritageJournalActivityGate.cs.meta b/Assets/Scripts/HeritageJournal/HeritageJournalActivityGate.cs.meta
+new file mode 100644
+index 0000000..0446a8f
+--- /dev/null
++++ b/Assets/Scripts/HeritageJournal/HeritageJournalActivityGate.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: 1e49bd69d3fc49ef9b0a0ba07dab5632
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+diff --git a/Assets/Scripts/HeritageJournal/HeritageJournalUI.cs b/Assets/Scripts/HeritageJournal/HeritageJournalUI.cs
+index b69f0a4..43a0efc 100644
+--- a/Assets/Scripts/HeritageJournal/HeritageJournalUI.cs
++++ b/Assets/Scripts/HeritageJournal/HeritageJournalUI.cs
+@@ -49,14 +49,6 @@ namespace IndigiTrail.Heritage
+                 "Week13-15-T-boli"
+             };
+ 
+-        private static readonly string[] KnownBlockingPanels =
+-        {
+-            "ChallengeResultPanel", "MemoryCardPanel", "InformationPanel",
+-            "KalingaInformationPanel", "IvatanInformationPanel", "InformationBoardPanel",
+-            "TabletPanel", "InstructionPanel", "CompletionPanel",
+-            "PreTestPanel", "PostTestPanel", "FinalAssessmentPanel"
+-        };
+-
+         private static readonly Color32 Navy = new Color32(9, 24, 25, 255);
+         private static readonly Color32 DarkGreen = new Color32(17, 43, 39, 255);
+         private static readonly Color32 DeepGreen = new Color32(24, 58, 49, 255);
+@@ -165,8 +157,6 @@ namespace IndigiTrail.Heritage
+             if (hudButtonObject != null) hudButtonObject.SetActive(currentSceneSupported);
+             if (overlay != null) overlay.SetActive(false);
+             nextGuardCheck = 0f;
+-            if (currentSceneSupported && scene.name == "Week2_Introduction")
+-                StartCoroutine(KeepCulturalRelicTrackerClear());
+         }
+ 
+         private void Update()
+@@ -195,9 +185,12 @@ namespace IndigiTrail.Heritage
+             if (Time.unscaledTime >= nextGuardCheck)
+             {
+                 nextGuardCheck = Time.unscaledTime + 0.2f;
+-                if (opened && HasBlockingActivity()) Close(false);
++                // The activity controllers close the journal synchronously at launch.
++                // This 0.2-second fallback handles externally activated modals/cutscenes.
++                bool blocked = HasBlockingActivity();
++                if (opened && blocked) Close(false);
+                 if (hudButton != null && !opened)
+-                    hudButton.targetGraphic.color = HasBlockingActivity() ?
++                    hudButton.targetGraphic.color = blocked ?
+                         new Color32(66, 78, 80, 224) : IndigiTrailUITheme.PanelSoft;
+             }
+ 
+@@ -230,15 +223,20 @@ namespace IndigiTrail.Heritage
+ 
+         private bool HasBlockingActivity()
+         {
+-            if (IndigiTrailPauseMenu.IsMenuOpen) return true;
+-            ConversationManager conversation = ConversationManager.Instance;
+-            if (conversation != null && conversation.IsConversationActive) return true;
+-            for (int i = 0; i < KnownBlockingPanels.Length; i++)
+-            {
+-                GameObject modal = GameObject.Find(KnownBlockingPanels[i]);
+-                if (modal != null && modal.activeInHierarchy) return true;
+-            }
+-            return false;
++            return HeritageJournalActivityGate.IsBlocked();
++        }
++
++        /// <summary>
++        /// Called by activity controllers BEFORE they suspend player input.
++        /// Ensures the journal restores only its own input/cursor changes first.
++        /// </summary>
++        public static void CloseIfOpenForActivity()
++        {
++            if (!IsAnyOpen) return;
++            HeritageJournalManager manager = HeritageJournalManager.Instance;
++            if (manager == null) return;
++            HeritageJournalUI ui = manager.GetComponent<HeritageJournalUI>();
++            if (ui != null) ui.Close(false);
+         }
+ 
+         public void TryOpen()
+@@ -468,10 +466,11 @@ namespace IndigiTrail.Heritage
+                 IndigiTrailUITheme.PanelSoft, TryOpen);
+             hudButtonObject = hudButton.gameObject;
+             RectTransform hud = hudButton.transform as RectTransform;
+-            // Aligned with the Pause HUD button (-42,-42); 12 px gap to its left.
+-            // Below text intentionally omitted: icon-only button, 64x64.
++            // Same right alignment as the Leaderboard HUD (-42,-118),
++            // placed directly below it with a 12-unit gap (64-unit buttons).
++            // Keep this icon-only; do not reposition the Cultural Relics tracker.
+             hud.anchorMin = hud.anchorMax = hud.pivot = new Vector2(1f, 1f);
+-            hud.anchoredPosition = new Vector2(-118f, -42f);
++            hud.anchoredPosition = new Vector2(-42f, -194f);
+             hud.sizeDelta = new Vector2(64f, 64f);
+             IndigiTrailUITheme.StyleButton(hudButton);
+             Image hudBackground = hudButton.GetComponent<Image>();
+@@ -657,58 +656,6 @@ namespace IndigiTrail.Heritage
+             overlay.SetActive(false);
+         }
+ 
+-        // The existing Week 2 HUD has a Cultural Relics counter immediately left of Pause.
+-        // Give the new button its own space without replacing the tracker script or scene.
+-        // Wait until the existing TopHudPolishFix finishes its one-time layout pass.
+-        private System.Collections.IEnumerator KeepCulturalRelicTrackerClear()
+-        {
+-            for (int frame = 0; frame < 8; frame++) yield return null;
+-            for (int attempt = 0; attempt < 50; attempt++)
+-            {
+-                if (SceneManager.GetActiveScene().name != "Week2_Introduction") yield break;
+-                if (TryMoveCulturalRelicTracker()) yield break;
+-                yield return null;
+-            }
+-        }
+-
+-        private bool TryMoveCulturalRelicTracker()
+-        {
+-            TMP_Text[] texts = FindObjectsByType<TMP_Text>(FindObjectsSortMode.None);
+-            foreach (TMP_Text title in texts)
+-            {
+-                if (title == null || title.transform.IsChildOf(canvas.transform)) continue;
+-                string value = (title.text ?? string.Empty).ToLowerInvariant();
+-                if (!value.Contains("cultural relic") && !value.Contains("knowledge tablet")) continue;
+-                Transform node = title.transform.parent;
+-                for (int i = 0; i < 5 && node != null; i++, node = node.parent)
+-                {
+-                    RectTransform panel = node as RectTransform;
+-                    if (panel == null) continue;
+-                    bool hasCounter = false;
+-                    foreach (TMP_Text t in panel.GetComponentsInChildren<TMP_Text>(true))
+-                    {
+-                        if (t != title && t != null && (t.text ?? "").Contains("/"))
+-                        {
+-                            hasCounter = true;
+-                            break;
+-                        }
+-                    }
+-                    if (!hasCounter) continue;
+-                    // The tracker is top-right anchored; shift only its right edge
+-                    // to the left of the 64px journal button and retain its Y position.
+-                    if (panel.anchorMin.x > 0.99f && panel.anchorMax.x > 0.99f &&
+-                        panel.pivot.x > 0.99f)
+-                    {
+-                        Vector2 p = panel.anchoredPosition;
+-                        p.x = Mathf.Min(p.x, -166f);
+-                        panel.anchoredPosition = p;
+-                    }
+-                    return true;
+-                }
+-            }
+-            return false;
+-        }
+-
+         private static void MakeBookGlyph(Transform parent)
+         {
+             GameObject left = CreateImage("Book Left Page", parent, Paper);
+diff --git a/Assets/Scripts/Leaderboard/IndigiTrailInGameLeaderboard.cs b/Assets/Scripts/Leaderboard/IndigiTrailInGameLeaderboard.cs
+index 2ccbba2..cbb0e6f 100644
+--- a/Assets/Scripts/Leaderboard/IndigiTrailInGameLeaderboard.cs
++++ b/Assets/Scripts/Leaderboard/IndigiTrailInGameLeaderboard.cs
+@@ -69,6 +69,9 @@ public sealed class IndigiTrailInGameLeaderboard : MonoBehaviour
+     private RectTransform hudButtonRect;
+ 
+     private bool isOpen;
++
++    // Prevent overlapping two full-screen gameplay modals.
++    public bool IsHeritageJournalBlocked => isOpen;
+     private Coroutine drawerRoutine;
+ 
+     private readonly List<BehaviourState> gameplayStates =
+@@ -466,7 +469,7 @@ public sealed class IndigiTrailInGameLeaderboard : MonoBehaviour
+ 
+     private void OpenLeaderboard()
+     {
+-        if (isOpen)
++        if (isOpen || IndigiTrail.Heritage.HeritageJournalUI.IsAnyOpen)
+             return;
+ 
+         isOpen = true;
+diff --git a/Assets/Scripts/Quiz/IndigiTrailChallengeQuizManager.cs b/Assets/Scripts/Quiz/IndigiTrailChallengeQuizManager.cs
+index 4562b2e..424fb72 100644
+--- a/Assets/Scripts/Quiz/IndigiTrailChallengeQuizManager.cs
++++ b/Assets/Scripts/Quiz/IndigiTrailChallengeQuizManager.cs
+@@ -66,6 +66,10 @@ public sealed class IndigiTrailChallengeQuizManager : MonoBehaviour,
+ 
+     public int SavePriority => 50;
+ 
++    // Phase 4: quiz AND result screens remain unavailable to the journal.
++    public bool IsHeritageJournalBlocked =>
++        modalRoot != null && modalRoot.activeInHierarchy;
++
+     public bool IsSubmitted => submitted;
+     public int Score => score;
+     public int TotalQuestions => definition != null && definition.sets != null && definition.sets.Length > 0
+@@ -133,6 +137,8 @@ public sealed class IndigiTrailChallengeQuizManager : MonoBehaviour,
+             return;
+         }
+ 
++        // Close the journal before any assessment starts changing player input.
++        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
+         EnsureInterface();
+         HideIncompleteAnswerNotice();
+ 
+diff --git a/Assets/Scripts/Week10-11/SideQuest_BasketPicturePuzzle/BasketPicturePuzzleSideQuest.cs b/Assets/Scripts/Week10-11/SideQuest_BasketPicturePuzzle/BasketPicturePuzzleSideQuest.cs
+index e9e669a..686a21a 100644
+--- a/Assets/Scripts/Week10-11/SideQuest_BasketPicturePuzzle/BasketPicturePuzzleSideQuest.cs
++++ b/Assets/Scripts/Week10-11/SideQuest_BasketPicturePuzzle/BasketPicturePuzzleSideQuest.cs
+@@ -95,6 +95,9 @@ public sealed class BasketPicturePuzzleSideQuest :
+     private float activeTimingStart = -1f;
+ 
+     private bool modalOpen;
++
++    // The introduction, active challenge and results all block reviewer access.
++    public bool IsHeritageJournalBlocked => isActiveAndEnabled && modalOpen;
+     private bool activityActive;
+     private Coroutine panelAnimationRoutine;
+     private Coroutine feedbackRoutine;
+@@ -752,6 +755,8 @@ public sealed class BasketPicturePuzzleSideQuest :
+         if (modalOpen)
+             return;
+ 
++        // Restore journal-held input BEFORE the side quest acquires control.
++        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
+         modalOpen = true;
+         SuspendUiInputSafely();
+ 
+diff --git a/Assets/Scripts/Week12-15/SideQuest_WhichCommunity/WhichCommunitySideQuest.cs b/Assets/Scripts/Week12-15/SideQuest_WhichCommunity/WhichCommunitySideQuest.cs
+index 72975bb..a93fb91 100644
+--- a/Assets/Scripts/Week12-15/SideQuest_WhichCommunity/WhichCommunitySideQuest.cs
++++ b/Assets/Scripts/Week12-15/SideQuest_WhichCommunity/WhichCommunitySideQuest.cs
+@@ -78,6 +78,9 @@ public sealed class WhichCommunitySideQuest : MonoBehaviour, IIndigiTrailSavePar
+     private int correctMask;
+     private int currentRound;
+     private bool modalOpen;
++
++    // The introduction, active challenge and results all block reviewer access.
++    public bool IsHeritageJournalBlocked => isActiveAndEnabled && modalOpen;
+     private bool activityActive;
+     private bool acceptingAnswer;
+     private bool completionAcknowledged;
+@@ -606,6 +609,8 @@ public sealed class WhichCommunitySideQuest : MonoBehaviour, IIndigiTrailSavePar
+         if (modalOpen)
+             return;
+ 
++        // Restore journal-held input BEFORE the side quest acquires control.
++        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
+         modalOpen = true;
+         SuspendUiInputSafely();
+ 
+diff --git a/Assets/Scripts/Week2/MemoryCardManager.cs b/Assets/Scripts/Week2/MemoryCardManager.cs
+index e6291e1..6a58a61 100644
+--- a/Assets/Scripts/Week2/MemoryCardManager.cs
++++ b/Assets/Scripts/Week2/MemoryCardManager.cs
+@@ -188,6 +188,7 @@ public class MemoryCardManager : MonoBehaviour
+     [ContextMenu("TEST: Start Memory Game")]
+     public void StartTesterActivity()
+     {
++        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
+         testerMatchedPairIds.Clear();
+ 
+         if (memoryCardPanel != null)
+@@ -221,10 +222,14 @@ public class MemoryCardManager : MonoBehaviour
+             Week2Manager.Instance.ResumeGameplay();
+     }
+ 
++    public bool IsHeritageJournalBlocked =>
++        isActiveAndEnabled && state != ActivityState.Closed;
++
+     public bool IsTesterMode => testerMode;
+ 
+     private void StartActivityInternal(bool asTester)
+     {
++        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
+         StopAllCoroutines();
+ 
+         if (!asTester)
+@@ -609,7 +614,7 @@ public class MemoryCardManager : MonoBehaviour
+         // Do not unlock reviewer pages from failed or tester-mode matches.
+         if (!testerMode && pairsMatched == totalPairs && totalPairs == 5)
+             IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.ReportWeek2MemoryCompleted();
+-
++
+         SetAllCardInput(false);
+         timerRunning = false;
+         timerPaused = false;
+diff --git a/Assets/Scripts/Week3/SideQuest_MapIndigenousPeoples/MapIndigenousPeoplesSideQuest.cs b/Assets/Scripts/Week3/SideQuest_MapIndigenousPeoples/MapIndigenousPeoplesSideQuest.cs
+index a740785..bc86fa7 100644
+--- a/Assets/Scripts/Week3/SideQuest_MapIndigenousPeoples/MapIndigenousPeoplesSideQuest.cs
++++ b/Assets/Scripts/Week3/SideQuest_MapIndigenousPeoples/MapIndigenousPeoplesSideQuest.cs
+@@ -59,6 +59,9 @@ public sealed class MapIndigenousPeoplesSideQuest :
+     private int correctMask;
+ 
+     private bool modalOpen;
++
++    // The introduction, active challenge and results all block reviewer access.
++    public bool IsHeritageJournalBlocked => isActiveAndEnabled && modalOpen;
+     private bool resolvingCard;
+     private Coroutine feedbackRoutine;
+ 
+@@ -453,6 +456,8 @@ public sealed class MapIndigenousPeoplesSideQuest :
+         if (modalOpen)
+             return;
+ 
++        // Restore journal-held input BEFORE the side quest acquires control.
++        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
+         modalOpen = true;
+ 
+         SuspendGameplaySafely();
+diff --git a/Assets/Scripts/Week7-9/SideQuest_SpotCulturalDifferences/SpotCulturalDifferencesSideQuest.cs b/Assets/Scripts/Week7-9/SideQuest_SpotCulturalDifferences/SpotCulturalDifferencesSideQuest.cs
+index 6b0e320..33554ad 100644
+--- a/Assets/Scripts/Week7-9/SideQuest_SpotCulturalDifferences/SpotCulturalDifferencesSideQuest.cs
++++ b/Assets/Scripts/Week7-9/SideQuest_SpotCulturalDifferences/SpotCulturalDifferencesSideQuest.cs
+@@ -105,6 +105,9 @@ public sealed class SpotCulturalDifferencesSideQuest :
+     private int clickAttemptsUsed;
+ 
+     private bool modalOpen;
++
++    // The introduction, active challenge and results all block reviewer access.
++    public bool IsHeritageJournalBlocked => isActiveAndEnabled && modalOpen;
+     private bool activityActive;
+     private Coroutine feedbackRoutine;
+     private Coroutine panelAnimationRoutine;
+@@ -762,6 +765,8 @@ public sealed class SpotCulturalDifferencesSideQuest :
+         if (modalOpen)
+             return;
+ 
++        // Restore journal-held input BEFORE the side quest acquires control.
++        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
+         modalOpen = true;
+         SuspendUiInputSafely();
+ 

@@ -188,6 +188,7 @@ public class MemoryCardManager : MonoBehaviour
     [ContextMenu("TEST: Start Memory Game")]
     public void StartTesterActivity()
     {
+        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
         testerMatchedPairIds.Clear();
 
         if (memoryCardPanel != null)
@@ -221,10 +222,14 @@ public class MemoryCardManager : MonoBehaviour
             Week2Manager.Instance.ResumeGameplay();
     }
 
+    public bool IsHeritageJournalBlocked =>
+        isActiveAndEnabled && state != ActivityState.Closed;
+
     public bool IsTesterMode => testerMode;
 
     private void StartActivityInternal(bool asTester)
     {
+        IndigiTrail.Heritage.HeritageJournalUI.CloseIfOpenForActivity();
         StopAllCoroutines();
 
         if (!asTester)
@@ -605,6 +610,11 @@ public class MemoryCardManager : MonoBehaviour
 
     private void OnActivityCompleted()
     {
+        // Memory progress is committed only for a successful regular attempt.
+        // Do not unlock reviewer pages from failed or tester-mode matches.
+        if (!testerMode && pairsMatched == totalPairs && totalPairs == 5)
+            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.ReportWeek2MemoryCompleted();
+
         SetAllCardInput(false);
         timerRunning = false;
         timerPaused = false;

@@ -91,15 +91,31 @@ public static class HomeHubSequentialProgress
     /// </summary>
     public static bool IsUnlockedInEditor(string moduleKey)
     {
-        switch (moduleKey)
+        string[] order =
         {
-            case "week_1_orientation": return true;
-            case "week_2_introduction": return WeekCompleted("week_1_orientation");
-            case "weeks_3_4_identity": return WeekCompleted("week_2_introduction");
-            case "weeks_7_9_northern": return WeekCompleted("weeks_3_4_identity");
-            case "weeks_10_11_central": return WeekCompleted("weeks_7_9_northern");
-            case "weeks_13_15_southern": return WeekCompleted("weeks_10_11_central");
-            default: return false;
+            "week_1_orientation",
+            "week_2_introduction",
+            "weeks_3_4_identity",
+            "weeks_7_9_northern",
+            "weeks_10_11_central",
+            "weeks_13_15_southern"
+        };
+
+        int requestedIndex = Array.IndexOf(order, moduleKey);
+
+        if (requestedIndex < 0)
+            return false;
+
+        int furthestCompletedIndex = -1;
+
+        for (int i = 0; i < order.Length; i++)
+        {
+            if (WeekCompleted(order[i]))
+                furthestCompletedIndex = i;
         }
+
+        // Keep previous portals accessible and unlock
+        // only the next portal after the latest completed week.
+        return requestedIndex <= furthestCompletedIndex + 1;
     }
 }

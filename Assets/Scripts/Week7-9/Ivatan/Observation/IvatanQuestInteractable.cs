@@ -244,6 +244,8 @@ public class IvatanQuestInteractable : MonoBehaviour, IInteractable,
         if (IvatanQuestManager.Instance == null)
             return;
 
+        string heritageStateAtCompletion = IvatanQuestManager.Instance.CurrentState.ToString();
+
         switch (interactionType)
         {
             case IvatanInteractionType.AdvanceQuest:
@@ -269,7 +271,12 @@ public class IvatanQuestInteractable : MonoBehaviour, IInteractable,
             case IvatanInteractionType.None:
                 break;
         }
-    }
+    
+        // Phase 3: progress is already accepted; record only mapped discoveries.
+        if (interactionType != IvatanInteractionType.None)
+            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
+                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
+}
 
     private void HideCollectibleVisual()
     {

@@ -237,6 +237,8 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
         if (TagbanuaQuestManager.Instance == null)
             return;
 
+        string heritageStateAtCompletion = TagbanuaQuestManager.Instance.CurrentState.ToString();
+
         switch (interactionType)
         {
             case TagbanuaInteractionType.AdvanceQuest:
@@ -265,7 +267,12 @@ public class TagbanuaQuestInteractable : MonoBehaviour, IInteractable,
             case TagbanuaInteractionType.None:
                 break;
         }
-    }
+    
+        // Phase 3: progress is already accepted; record only mapped discoveries.
+        if (interactionType != TagbanuaInteractionType.None)
+            IndigiTrail.Heritage.HeritageJournalDiscoveryRouter.Report(
+                this, heritageStateAtCompletion, interactionType.ToString(), informationTitle);
+}
 
     private void HideCollectibleVisual()
     {
