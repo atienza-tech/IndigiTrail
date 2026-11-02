@@ -9398,6 +9398,7 @@ GameObject:
   - component: {fileID: 1174383930}
   - component: {fileID: 1174383929}
   - component: {fileID: 1174383927}
+  - component: {fileID: 1174383931}
   m_Layer: 0
   m_Name: TermCard_04_Katutubo
   m_TagString: Untagged
@@ -9508,6 +9509,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1174383931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174383926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
+  hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1001 &1177211331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10880,6 +10899,7 @@ GameObject:
   - component: {fileID: 1280622386}
   - component: {fileID: 1280622385}
   - component: {fileID: 1280622383}
+  - component: {fileID: 1280622387}
   m_Layer: 0
   m_Name: TermCard_05_Indigenous Cultural Communities (ICCs)
   m_TagString: Untagged
@@ -10991,6 +11011,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1280622387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280622382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
+  hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &1300565700
 GameObject:
   m_ObjectHideFlags: 0
@@ -11003,6 +11041,7 @@ GameObject:
   - component: {fileID: 1300565704}
   - component: {fileID: 1300565703}
   - component: {fileID: 1300565701}
+  - component: {fileID: 1300565705}
   m_Layer: 0
   m_Name: TermCard_02_Indigenous People (IPs)
   m_TagString: Untagged
@@ -11116,6 +11155,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1300565705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300565700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
+  hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &1303582890
 GameObject:
   m_ObjectHideFlags: 0
@@ -11721,6 +11778,7 @@ GameObject:
   - component: {fileID: 1416145811}
   - component: {fileID: 1416145810}
   - component: {fileID: 1416145808}
+  - component: {fileID: 1416145812}
   m_Layer: 0
   m_Name: TermCard_01_Indigenous
   m_TagString: Untagged
@@ -11833,6 +11891,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1416145812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416145807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
+  hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &1429423289
 GameObject:
   m_ObjectHideFlags: 0
@@ -15692,6 +15768,7 @@ GameObject:
   - component: {fileID: 2099205845}
   - component: {fileID: 2099205844}
   - component: {fileID: 2099205842}
+  - component: {fileID: 2099205846}
   m_Layer: 0
   m_Name: TermCard_03_Tribal People
   m_TagString: Untagged
@@ -15803,6 +15880,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2099205846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099205841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
+  hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &2104866361
 GameObject:
   m_ObjectHideFlags: 0

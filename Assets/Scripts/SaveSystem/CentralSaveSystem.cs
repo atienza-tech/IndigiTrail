@@ -32,6 +32,7 @@ public sealed class CentralSaveSystem : MonoBehaviour
         public string requestId;
         public string sceneKey;
         public string payloadJson;
+        public int resetEpoch;
         public string reason;
     }
 
@@ -106,6 +107,14 @@ public sealed class CentralSaveSystem : MonoBehaviour
     private bool cloudSaveInFlight;
     private SaveJob inFlightJob;
     private int nextRequestNumber;
+    private int activeResetEpoch;
+    private bool resetEpochVerified;
+
+    [Serializable]
+    private sealed class ResetEpochLoadResponse
+    {
+        public int resetEpoch;
+    }
 
     // Prevents the spawn position and the camera's damped catch-up from ever
     // being rendered while an account snapshot is being restored.
@@ -133,7 +142,8 @@ public sealed class CentralSaveSystem : MonoBehaviour
         string receiverName,
         string requestId,
         string sceneKey,
-        string payloadJson);
+        string payloadJson,
+        int resetEpoch);
 #endif
 
     [RuntimeInitializeOnLoadMethod(
@@ -192,6 +202,11 @@ public sealed class CentralSaveSystem : MonoBehaviour
         trackedSceneKey = GetSceneKey(scene);
         currentSceneReady = false;
         autosaveRequested = false;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        resetEpochVerified = false;
+#else
+        resetEpochVerified = true;
+#endif
         participants.Clear();
 
         sceneLoadGeneration++;
@@ -296,15 +311,26 @@ public sealed class CentralSaveSystem : MonoBehaviour
             }
 #endif
 
-            string localPayloadJson = ReadLocalRecoveryCopy(
-                accountId,
-                trackedSceneKey);
+            // Local recovery must never load until the website has verified
+            // the current server-side reset epoch. Fail closed if offline.
+            if (resetEpochVerified)
+            {
+                string localPayloadJson = ReadLocalRecoveryCopy(
+                    accountId,
+                    trackedSceneKey,
+                    activeResetEpoch);
 
-            // Local recovery is written before every remote request. If the
-            // last remote write failed, this copy can be newer than cloud.
-            payloadJson = SelectNewestPayload(
-                cloudPayloadJson,
-                localPayloadJson);
+                // Only backups from the current epoch can be compared.
+                payloadJson = SelectNewestPayload(
+                    cloudPayloadJson,
+                    localPayloadJson);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "[CentralSave] Reset epoch unavailable; local recovery " +
+                    "and cloud writes are disabled until relaunch.");
+            }
         }
         else
         {
@@ -402,7 +428,8 @@ public sealed class CentralSaveSystem : MonoBehaviour
     public void SaveCurrentSceneImmediately(string reason)
     {
         if (!currentSceneReady || !HasAuthenticatedAccount ||
-            !trackedScene.IsValid() || !ShouldPersistScene(trackedScene))
+            !resetEpochVerified || !trackedScene.IsValid() ||
+            !ShouldPersistScene(trackedScene))
         {
             return;
         }
@@ -417,13 +444,14 @@ public sealed class CentralSaveSystem : MonoBehaviour
         if (string.IsNullOrWhiteSpace(payloadJson))
             return;
 
-        WriteLocalRecoveryCopy(accountId, trackedSceneKey, payloadJson);
+        WriteLocalRecoveryCopy(accountId, trackedSceneKey, activeResetEpoch, payloadJson);
 
         var job = new SaveJob
         {
             requestId = (++nextRequestNumber).ToString(),
             sceneKey = trackedSceneKey,
             payloadJson = payloadJson,
+            resetEpoch = activeResetEpoch,
             reason = reason
         };
 
@@ -478,7 +506,8 @@ public sealed class CentralSaveSystem : MonoBehaviour
                 gameObject.name,
                 inFlightJob.requestId,
                 inFlightJob.sceneKey,
-                inFlightJob.payloadJson);
+                inFlightJob.payloadJson,
+                inFlightJob.resetEpoch);
         }
         catch (Exception exception)
         {
@@ -551,6 +580,15 @@ public sealed class CentralSaveSystem : MonoBehaviour
             return;
         }
 
+        if (response != null && response.success)
+        {
+            ResetEpochLoadResponse epochReply =
+                ParseJson<ResetEpochLoadResponse>(responseJson);
+            activeResetEpoch = epochReply != null
+                ? Math.Max(0, epochReply.resetEpoch)
+                : 0;
+            resetEpochVerified = true;
+        }
         pendingLoadResponse = response;
         loadResponseReceived = true;
     }
@@ -623,6 +661,7 @@ public sealed class CentralSaveSystem : MonoBehaviour
         accountContextReady = true;
         accountContextFailed = false;
         accountRequestInFlight = false;
+        resetEpochVerified = true; // Editor-only, no server reset control.
         IndigiTrailLeaderboardPoints.OnAuthenticatedAccountReady();
 #endif
     }
@@ -1193,14 +1232,21 @@ public sealed class CentralSaveSystem : MonoBehaviour
 
     private static string GetLocalRecoveryKey(
         string userAccountId,
-        string sceneKey)
+        string sceneKey,
+        int resetEpoch)
     {
-        return "IndigiTrail.AccountSave." + userAccountId + "." + sceneKey;
+        // Epoch zero preserves existing saves. Every teacher reset moves to
+        // a new namespace so no old PlayerPrefs can be restored.
+        string baseKey = "IndigiTrail.AccountSave." + userAccountId + "." + sceneKey;
+        return resetEpoch == 0
+            ? baseKey
+            : baseKey + ".reset." + resetEpoch;
     }
 
     private static void WriteLocalRecoveryCopy(
         string userAccountId,
         string sceneKey,
+        int resetEpoch,
         string payloadJson)
     {
         if (string.IsNullOrWhiteSpace(userAccountId) ||
@@ -1210,14 +1256,15 @@ public sealed class CentralSaveSystem : MonoBehaviour
         }
 
         PlayerPrefs.SetString(
-            GetLocalRecoveryKey(userAccountId, sceneKey),
+            GetLocalRecoveryKey(userAccountId, sceneKey, resetEpoch),
             payloadJson);
         PlayerPrefs.Save();
     }
 
     private static string ReadLocalRecoveryCopy(
         string userAccountId,
-        string sceneKey)
+        string sceneKey,
+        int resetEpoch)
     {
         if (string.IsNullOrWhiteSpace(userAccountId) ||
             string.IsNullOrWhiteSpace(sceneKey))
@@ -1226,7 +1273,7 @@ public sealed class CentralSaveSystem : MonoBehaviour
         }
 
         return PlayerPrefs.GetString(
-            GetLocalRecoveryKey(userAccountId, sceneKey),
+            GetLocalRecoveryKey(userAccountId, sceneKey, resetEpoch),
             string.Empty);
     }
 }

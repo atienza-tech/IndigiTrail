@@ -257,6 +257,7 @@ mergeInto(LibraryManager.library, {
               found: found,
               sceneKey: sceneKey,
               payloadJson: payloadJson,
+              resetEpoch: Number(result && result.resetEpoch) || 0,
               error: ""
             }
           );
@@ -294,7 +295,8 @@ mergeInto(LibraryManager.library, {
     receiverNamePointer,
     requestIdPointer,
     sceneKeyPointer,
-    payloadJsonPointer
+    payloadJsonPointer,
+    resetEpoch
   ) {
     var receiverName = UTF8ToString(receiverNamePointer);
     var requestId = UTF8ToString(requestIdPointer);
@@ -317,7 +319,7 @@ mergeInto(LibraryManager.library, {
     }
 
     try {
-      Promise.resolve(bridge.saveSceneProgress(sceneKey, payloadJson))
+      Promise.resolve(bridge.saveSceneProgress(sceneKey, payloadJson, resetEpoch))
         .then(function () {
           IndigiTrailSaveBridgeUtils.send(
             receiverName,

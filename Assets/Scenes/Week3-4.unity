@@ -2638,6 +2638,7 @@ GameObject:
   - component: {fileID: 176841204}
   - component: {fileID: 176841203}
   - component: {fileID: 176841201}
+  - component: {fileID: 176841205}
   m_Layer: 0
   m_Name: TermCard_03_Hudhud
   m_TagString: Untagged
@@ -2749,6 +2750,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &176841205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176841200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &178310213
 GameObject:
   m_ObjectHideFlags: 0
@@ -5405,7 +5424,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TERM CARDS
+  m_text: CULTURAL RELICS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6945,6 +6964,7 @@ GameObject:
   - component: {fileID: 386874419}
   - component: {fileID: 386874418}
   - component: {fileID: 386874416}
+  - component: {fileID: 386874420}
   m_Layer: 0
   m_Name: "TermCard_01_IPRA \u2013 Indigenous Peoples\u2019 Rights Act of 199"
   m_TagString: Untagged
@@ -7056,6 +7076,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &386874420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386874415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &389707997
 GameObject:
   m_ObjectHideFlags: 0
@@ -10737,6 +10775,7 @@ GameObject:
   - component: {fileID: 672022454}
   - component: {fileID: 672022453}
   - component: {fileID: 672022451}
+  - component: {fileID: 672022455}
   m_Layer: 0
   m_Name: TermCard_05_Baki
   m_TagString: Untagged
@@ -10848,6 +10887,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &672022455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672022450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1001 &673256144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19448,7 +19505,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TERM CARDS
+  m_text: CULTURAL RELICS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -28287,6 +28344,7 @@ GameObject:
   - component: {fileID: 1692343444}
   - component: {fileID: 1692343443}
   - component: {fileID: 1692343441}
+  - component: {fileID: 1692343445}
   m_Layer: 0
   m_Name: TermCard_02_Mumbaki
   m_TagString: Untagged
@@ -28398,6 +28456,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1692343445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692343440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &1708861410
 GameObject:
   m_ObjectHideFlags: 0
@@ -33611,6 +33687,7 @@ GameObject:
   - component: {fileID: 1949504683}
   - component: {fileID: 1949504682}
   - component: {fileID: 1949504680}
+  - component: {fileID: 1949504684}
   m_Layer: 0
   m_Name: TermCard_04_Bulul
   m_TagString: Untagged
@@ -33722,6 +33799,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1949504684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1949504679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &1957986546
 GameObject:
   m_ObjectHideFlags: 0
@@ -36461,6 +36556,7 @@ GameObject:
   - component: {fileID: 2141350034}
   - component: {fileID: 2141350033}
   - component: {fileID: 2141350031}
+  - component: {fileID: 2141350035}
   m_Layer: 0
   m_Name: "TermCard_06_Fa\u2019alis"
   m_TagString: Untagged
@@ -36572,6 +36668,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2141350035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141350030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
