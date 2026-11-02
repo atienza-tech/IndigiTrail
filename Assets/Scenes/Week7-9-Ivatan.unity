@@ -611,7 +611,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TERM CARDS
+  m_text: CULTURAL RELICS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1302,6 +1302,7 @@ MonoBehaviour:
   interactionType: 3
   collectibleVisual: {fileID: 1374164794}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -2288,6 +2289,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractionPromptUI
   promptPanel: {fileID: 335994607}
   promptText: {fileID: 840400911}
+  improveCollectPromptLayout: 1
+  promptMinWidth: 250
+  promptMaxWidth: 420
+  promptHorizontalPadding: 26
+  promptVerticalPadding: 12
+  promptBackgroundColor: {r: 0.03, g: 0.12, b: 0.07, a: 0.86}
+  promptTextColor: {r: 1, g: 1, b: 1, a: 1}
+  promptAccentColor: {r: 0.97, g: 0.82, b: 0.42, a: 1}
+  promptSecondaryColor: {r: 0.83, g: 0.92, b: 0.85, a: 1}
+  forceBottomCenter: 1
+  bottomCenterOffset: 72
+  showHoldProgressBar: 1
+  holdBarWidth: 240
+  holdBarHeight: 12
+  holdBarGap: 18
+  progressBarExtraYOffset: 8
+  holdBarBackgroundColor: {r: 0.035, g: 0.04, b: 0.035, a: 0.94}
+  holdBarFillColor: {r: 1, g: 0.73, b: 0.2, a: 1}
+  holdBarGlowColor: {r: 1, g: 0.73, b: 0.2, a: 0.28}
+  showHoldPercentage: 1
+  pulseWhileHolding: 1
+  pulseAmount: 0.08
+  pulseSpeed: 3.5
 --- !u!114 &203263449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2302,6 +2326,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveManager
   objectivePanel: {fileID: 1993622904}
   objectiveText: {fileID: 382146892}
+  enableObjectiveNotifications: 1
+  newObjectiveDuration: 1.65
+  completedDuration: 1.05
+  betweenNotificationsDelay: 0.12
+  fadeDuration: 0.18
+  popupSize: {x: 560, y: 96}
+  popupTopOffset: 42
+  popupBackground: {r: 0.025, g: 0.105, b: 0.06, a: 0.94}
+  newObjectiveAccent: {r: 0.96, g: 0.76, b: 0.28, a: 1}
+  completedAccent: {r: 0.36, g: 0.88, b: 0.5, a: 1}
+  titleColor: {r: 0.92, g: 0.95, b: 0.92, a: 1}
+  bodyColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &203263450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3083,6 +3119,7 @@ MonoBehaviour:
   interactionType: 0
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -3231,6 +3268,7 @@ MonoBehaviour:
   interactionType: 1
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 255751113}
   informationPanelManager: {fileID: 359296854}
   informationTitle: Life and Environment
@@ -3783,6 +3821,7 @@ GameObject:
   - component: {fileID: 309422777}
   - component: {fileID: 309422776}
   - component: {fileID: 309422774}
+  - component: {fileID: 309422778}
   m_Layer: 0
   m_Name: TermCard_01_Vakul
   m_TagString: Untagged
@@ -3816,11 +3855,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &309422775
 Transform:
   m_ObjectHideFlags: 0
@@ -3885,6 +3933,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &309422778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309422773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &326171870
 GameObject:
   m_ObjectHideFlags: 0
@@ -3937,6 +4003,7 @@ MonoBehaviour:
   interactionType: 3
   collectibleVisual: {fileID: 1359464636}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -4259,6 +4326,7 @@ GameObject:
   - component: {fileID: 353041258}
   - component: {fileID: 353041257}
   - component: {fileID: 353041255}
+  - component: {fileID: 353041259}
   m_Layer: 0
   m_Name: TermCard_06_Kulay
   m_TagString: Untagged
@@ -4292,11 +4360,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &353041256
 Transform:
   m_ObjectHideFlags: 0
@@ -4361,6 +4438,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &353041259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 353041254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &359296852
 GameObject:
   m_ObjectHideFlags: 0
@@ -5808,6 +5903,7 @@ MonoBehaviour:
   interactionType: 0
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -6882,7 +6978,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TERM CARDS
+  m_text: CULTURAL RELICS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6974,6 +7070,7 @@ GameObject:
   - component: {fileID: 586966063}
   - component: {fileID: 586966062}
   - component: {fileID: 586966060}
+  - component: {fileID: 586966064}
   m_Layer: 0
   m_Name: TermCard_04_Kalusan
   m_TagString: Untagged
@@ -7007,11 +7104,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &586966061
 Transform:
   m_ObjectHideFlags: 0
@@ -7076,6 +7182,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &586966064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586966059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &589984584
 GameObject:
   m_ObjectHideFlags: 0
@@ -8203,6 +8327,7 @@ MonoBehaviour:
   interactionType: 1
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 711533750}
   informationPanelManager: {fileID: 359296854}
   informationTitle: Life and Environment
@@ -9089,6 +9214,7 @@ MonoBehaviour:
   interactionType: 2
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 790532912}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -11386,6 +11512,7 @@ MonoBehaviour:
   interactionType: 0
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -13224,6 +13351,7 @@ GameObject:
   - component: {fileID: 1294150349}
   - component: {fileID: 1294150348}
   - component: {fileID: 1294150346}
+  - component: {fileID: 1294150350}
   m_Layer: 0
   m_Name: TermCard_02_Kanayi
   m_TagString: Untagged
@@ -13257,11 +13385,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1294150347
 Transform:
   m_ObjectHideFlags: 0
@@ -13326,6 +13463,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1294150350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1294150345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &1312045405
 GameObject:
   m_ObjectHideFlags: 0
@@ -14203,6 +14358,7 @@ MonoBehaviour:
   interactionType: 3
   collectibleVisual: {fileID: 1213477253}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -14671,6 +14827,7 @@ MonoBehaviour:
   interactionType: 1
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 1391191096}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -14966,6 +15123,7 @@ MonoBehaviour:
   interactionType: 2
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 1406980141}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -15076,6 +15234,7 @@ GameObject:
   - component: {fileID: 1412548304}
   - component: {fileID: 1412548303}
   - component: {fileID: 1412548301}
+  - component: {fileID: 1412548305}
   m_Layer: 0
   m_Name: TermCard_03_Laji
   m_TagString: Untagged
@@ -15109,11 +15268,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1412548302
 Transform:
   m_ObjectHideFlags: 0
@@ -15178,6 +15346,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1412548305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412548300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1001 &1417370404
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16236,6 +16422,7 @@ GameObject:
   - component: {fileID: 1564832558}
   - component: {fileID: 1564832557}
   - component: {fileID: 1564832555}
+  - component: {fileID: 1564832559}
   m_Layer: 0
   m_Name: TermCard_05_Tataya
   m_TagString: Untagged
@@ -16268,11 +16455,20 @@ MonoBehaviour:
   scalePulse: 0.025
   collectDuration: 0.32
   enableGlow: 1
-  glowColor: {r: 0.95, g: 0.7, b: 0.26, a: 1}
-  glowMinAlpha: 0.07
-  glowMaxAlpha: 0.22
-  glowPulseSpeed: 1.8
-  glowPulseScale: 1.055
+  glowColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  glowMinAlpha: 0.28
+  glowMaxAlpha: 0.72
+  glowPulseSpeed: 1.25
+  glowPulseScale: 1.1
+  glowCoreExpansion: 20
+  glowInnerExpansion: 48
+  glowOuterExpansion: 125
+  glowStrength: 2.4
+  affectEnvironment: 1
+  environmentLightIntensity: 2.2
+  environmentLightRange: 3.5
+  pulseEnvironmentLight: 1
+  glowSettingsVersion: 3
 --- !u!4 &1564832556
 Transform:
   m_ObjectHideFlags: 0
@@ -16337,6 +16533,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 1.55, z: 0.32}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1564832559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564832554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
+  culturalModelPrefab: {fileID: 0}
+  exhibitHeading: CULTURAL EXHIBIT
+  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelLocalOffset: {x: 0, y: 0.58, z: 0}
+  modelSizeMultiplier: 1
+  hideOriginalFloatingCard: 1
 --- !u!1 &1575545099
 GameObject:
   m_ObjectHideFlags: 0
@@ -18146,6 +18360,7 @@ MonoBehaviour:
   interactionType: 0
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 359296854}
   informationTitle: 
@@ -18769,6 +18984,7 @@ MonoBehaviour:
   interactionType: 2
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 1808101381}
   informationPanelManager: {fileID: 0}
   informationTitle: 
@@ -21775,6 +21991,7 @@ MonoBehaviour:
   interactionType: 0
   collectibleVisual: {fileID: 0}
   hideVisualAfterCollection: 1
+  collectHoldDuration: 1.25
   observationTarget: {fileID: 0}
   informationPanelManager: {fileID: 0}
   informationTitle: 

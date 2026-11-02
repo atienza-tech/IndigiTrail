@@ -96,6 +96,11 @@ public sealed class IndigiTrailTermCardCollectionManager :
     private float lastHoverSfxAt = -10f;
 
     private RectTransform readingPanelRect;
+    // Presentation-only controls; no change to the collection data model.
+    private TMP_Text relicFixedCountV25;
+    private Image relicDetailImageV25;
+    private ScrollRect relicDetailScrollV25;
+    private RectTransform relicDetailContentV25;
     private CanvasGroup readingCanvasGroup;
     private CanvasGroup libraryCanvasGroup;
     private Vector3 readingPanelBaseScale = Vector3.one;
@@ -173,6 +178,23 @@ public sealed class IndigiTrailTermCardCollectionManager :
         RefreshPresentation(false);
         RebuildLibraryCards();
         QueueAlreadyCollectedCardsForCloudSync();
+    }
+
+    private void LateUpdate()
+    {
+        // Reassert if an older layout helper replaces the counter reference.
+        if (!libraryOpen || libraryOverlay == null || !libraryOverlay.activeInHierarchy)
+            return;
+        if (stableRelicCountV31 == null ||
+            libraryProgressText != stableRelicCountV31 ||
+            stableRelicCountV31.transform.parent != libraryPanelRect)
+            EnforceStableRelicCountV31();
+        else
+        {
+            string count = "COLLECTED  " + CollectedCount + " / " + TotalCards;
+            if (stableRelicCountV31.text != count)
+                stableRelicCountV31.text = count;
+        }
     }
 
     private void Update()
@@ -358,11 +380,140 @@ public sealed class IndigiTrailTermCardCollectionManager :
         {
             readingOverlay.transform.SetAsLastSibling();
             readingOverlay.SetActive(true);
+            EnsureRelicDetailV25(card);
             StartOpeningAnimation();
         }
 
         ScheduleOpenSfx();
         EnterUiCursorMode();
+    }
+
+    // Creates a centered cultural relic preview above a mouse-wheel scrollable
+    // description. The original TMP title and definition are reused, so their
+    // content, click-to-read behavior, and localization remain authoritative.
+    private void EnsureRelicDetailV25(IndigiTrailTermCardCollectible card)
+    {
+        if (card == null || readingOverlay == null || definitionText == null) return;
+        if (readingPanelRect == null)
+            CacheReadingAnimationTargets();
+        if (readingPanelRect == null) return;
+
+        if (relicDetailImageV25 == null)
+        {
+            Transform previous = readingPanelRect.Find("RelicDetailImageV25");
+            if (previous != null) relicDetailImageV25 = previous.GetComponent<Image>();
+        }
+        if (relicDetailImageV25 == null)
+        {
+            GameObject imageObject = CreateRuntimeImage(
+                readingPanelRect, "RelicDetailImageV25", Color.white, false);
+            relicDetailImageV25 = imageObject.GetComponent<Image>();
+        }
+        if (relicDetailImageV25 != null)
+        {
+            RectTransform imageRect = relicDetailImageV25.rectTransform;
+            imageRect.anchorMin = new Vector2(0.21f, 0.425f);
+            imageRect.anchorMax = new Vector2(0.79f, 0.790f);
+            imageRect.offsetMin = Vector2.zero;
+            imageRect.offsetMax = Vector2.zero;
+            imageRect.localScale = Vector3.one;
+            relicDetailImageV25.type = Image.Type.Simple;
+            relicDetailImageV25.preserveAspect = true;
+            relicDetailImageV25.raycastTarget = false;
+            string path = IndigiTrailCulturalRelicExhibit.GetArtResourcePath(
+                gameObject.scene.name, card.CardId);
+            Sprite sprite = Resources.Load<Sprite>(path);
+            sprite = WithoutEmbeddedWeek2CaptionV30(sprite, card.CardId);
+            relicDetailImageV25.sprite = sprite;
+            relicDetailImageV25.enabled = sprite != null;
+            if (sprite == null)
+                Debug.LogWarning("[Relic Detail v2.5] Sprite not found: " + path, this);
+        }
+
+        if (relicDetailScrollV25 == null)
+        {
+            Transform existing = readingPanelRect.Find("RelicDescriptionScrollV25");
+            if (existing != null)
+                relicDetailScrollV25 = existing.GetComponent<ScrollRect>();
+        }
+        if (relicDetailScrollV25 == null)
+        {
+            GameObject scrollObject = new GameObject(
+                "RelicDescriptionScrollV25",
+                typeof(RectTransform), typeof(Image), typeof(ScrollRect));
+            scrollObject.transform.SetParent(readingPanelRect, false);
+            relicDetailScrollV25 = scrollObject.GetComponent<ScrollRect>();
+            Image scrollBackground = scrollObject.GetComponent<Image>();
+            scrollBackground.color = new Color(0f, 0f, 0f, 0.025f);
+            scrollBackground.raycastTarget = true;
+
+            GameObject viewportObject = new GameObject(
+                "Viewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D));
+            viewportObject.transform.SetParent(scrollObject.transform, false);
+            RectTransform viewportRect = viewportObject.GetComponent<RectTransform>();
+            StretchRuntime(viewportRect);
+            Image viewportImage = viewportObject.GetComponent<Image>();
+            viewportImage.color = new Color(0f, 0f, 0f, 0.001f);
+            viewportImage.raycastTarget = true;
+
+            GameObject contentObject = new GameObject("Content", typeof(RectTransform));
+            contentObject.transform.SetParent(viewportObject.transform, false);
+            relicDetailContentV25 = contentObject.GetComponent<RectTransform>();
+            relicDetailContentV25.anchorMin = new Vector2(0f, 1f);
+            relicDetailContentV25.anchorMax = new Vector2(1f, 1f);
+            relicDetailContentV25.pivot = new Vector2(0.5f, 1f);
+            relicDetailContentV25.anchoredPosition = Vector2.zero;
+
+            relicDetailScrollV25.viewport = viewportRect;
+            relicDetailScrollV25.content = relicDetailContentV25;
+            relicDetailScrollV25.horizontal = false;
+            relicDetailScrollV25.vertical = true;
+            relicDetailScrollV25.movementType = ScrollRect.MovementType.Clamped;
+            relicDetailScrollV25.inertia = true;
+            relicDetailScrollV25.scrollSensitivity = 28f;
+        }
+
+        RectTransform scrollRect = relicDetailScrollV25.GetComponent<RectTransform>();
+        scrollRect.anchorMin = new Vector2(0.085f, 0.055f);
+        scrollRect.anchorMax = new Vector2(0.915f, 0.410f);
+        scrollRect.offsetMin = Vector2.zero;
+        scrollRect.offsetMax = Vector2.zero;
+        scrollRect.localScale = Vector3.one;
+        if (relicDetailContentV25 == null)
+            relicDetailContentV25 = relicDetailScrollV25.content;
+        if (relicDetailContentV25 == null) return;
+
+        if (definitionText.transform.parent != relicDetailContentV25)
+            definitionText.transform.SetParent(relicDetailContentV25, false);
+        definitionText.enableWordWrapping = true;
+        definitionText.overflowMode = TextOverflowModes.Overflow;
+        definitionText.alignment = TextAlignmentOptions.TopLeft;
+        definitionText.fontSize = Mathf.Min(23f, definitionText.fontSize);
+        definitionText.raycastTarget = false;
+        definitionText.margin = new Vector4(10f, 8f, 10f, 8f);
+
+        // Compute text height using the actual popup width; with short text the
+        // ScrollRect stays stationary, while lengthy text can scroll naturally.
+        Canvas.ForceUpdateCanvases();
+        float panelWidth = Mathf.Max(600f, readingPanelRect.rect.width);
+        float panelHeight = Mathf.Max(350f, readingPanelRect.rect.height);
+        float textWidth = Mathf.Max(240f, panelWidth * 0.830f - 28f);
+        float viewportHeight = Mathf.Max(105f, panelHeight * 0.355f);
+        float preferredHeight = definitionText.GetPreferredValues(
+            definitionText.text, textWidth, Mathf.Infinity).y;
+        float height = Mathf.Max(viewportHeight, preferredHeight + 24f);
+        relicDetailContentV25.sizeDelta = new Vector2(0f, height);
+
+        RectTransform textRect = definitionText.rectTransform;
+        textRect.anchorMin = new Vector2(0f, 1f);
+        textRect.anchorMax = new Vector2(1f, 1f);
+        textRect.pivot = new Vector2(0.5f, 1f);
+        textRect.anchoredPosition = Vector2.zero;
+        textRect.sizeDelta = new Vector2(0f, height);
+        textRect.localScale = Vector3.one;
+        relicDetailScrollV25.verticalNormalizedPosition = 1f;
+        // The image does not intercept pointer events; close button stays above.
+        if (closeButton != null) closeButton.transform.SetAsLastSibling();
     }
 
     private void CloseReadingCard(bool playSound)
@@ -399,6 +550,137 @@ public sealed class IndigiTrailTermCardCollectionManager :
             ExitUiCursorMode();
     }
 
+    // v3.0: Correct the live manager progress counter after any v2.6/v2.7
+    // header layout operations. Do not create any duplicate header labels.
+    private void FixRelicLibraryCounterV30()
+    {
+        if (libraryPanelRect == null) return;
+        Transform header = FindChildRecursive(libraryPanelRect, "LibraryHeader");
+        if (header == null) return;
+
+        TMP_Text current = libraryProgressText;
+        if (current == null)
+        {
+            Transform old = FindChildRecursive(libraryPanelRect, "LibraryProgressText");
+            if (old != null) current = old.GetComponent<TMP_Text>();
+        }
+        if (current == null) return;
+
+        // Some earlier fixes left a secondary count at the top right.
+        TMP_Text[] texts = libraryPanelRect.GetComponentsInChildren<TMP_Text>(true);
+        foreach (TMP_Text text in texts)
+        {
+            if (text == null || text == current) continue;
+            if (text.name == "RelicFixedCountV25" || text.name == "LibraryProgressText")
+                text.gameObject.SetActive(false);
+        }
+        libraryProgressText = current;
+        RectTransform rect = current.rectTransform;
+        rect.SetParent(header, false);
+        rect.anchorMin = new Vector2(0.055f, 0.05f);
+        rect.anchorMax = new Vector2(0.58f, 0.40f);
+        rect.pivot = new Vector2(0f, 0.5f);
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        rect.localRotation = Quaternion.identity;
+        rect.localScale = Vector3.one;
+        current.fontSize = 18f;
+        current.enableAutoSizing = false;
+        current.enableWordWrapping = false;
+        current.overflowMode = TextOverflowModes.Ellipsis;
+        current.alignment = TextAlignmentOptions.MidlineLeft;
+        current.raycastTarget = false;
+        current.gameObject.SetActive(true);
+        RefreshLibraryProgress();
+    }
+
+    // v3.0: The Week 2 2D Term Card PNGs include a printed caption plaque,
+    // but the Term Card title is already shown by TMPro in the reading header.
+    // Display only the upper illustrated portion of the existing Sprite.
+    // Does not alter artwork files, sprite import settings or other scenes.
+    private readonly Sprite[] week2CaptionFreeV30 = new Sprite[8];
+    private Sprite WithoutEmbeddedWeek2CaptionV30(Sprite source, int cardId)
+    {
+        if (source == null || gameObject.scene.name != "Week2_Introduction" ||
+            cardId < 0 || cardId >= week2CaptionFreeV30.Length)
+            return source;
+        Sprite cached = week2CaptionFreeV30[cardId];
+        if (cached != null) return cached;
+        try
+        {
+            Rect original = source.textureRect;
+            float bottomCrop = Mathf.Round(original.height * 0.202f);
+            Rect clipped = new Rect(original.x, original.y + bottomCrop,
+                original.width, original.height - bottomCrop);
+            Sprite result = Sprite.Create(source.texture, clipped,
+                new Vector2(0.5f, 0.5f), source.pixelsPerUnit, 0,
+                SpriteMeshType.FullRect);
+            result.name = source.name + "_NoCaptionV30";
+            week2CaptionFreeV30[cardId] = result;
+            return result;
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[Week 2 library v3.0] Unable to crop visual caption: " + e.Message, this);
+            return source;
+        }
+    }
+
+    // v3.1: render the one authoritative count at a fixed panel-local position
+    // under the title, avoiding legacy header anchors and the top-right close X.
+    private TMP_Text stableRelicCountV31;
+    private void EnforceStableRelicCountV31()
+    {
+        if (libraryPanelRect == null || libraryOverlay == null) return;
+        if (stableRelicCountV31 == null)
+        {
+            Transform existing = libraryPanelRect.Find("StableCollectedCountV31");
+            stableRelicCountV31 = existing != null ? existing.GetComponent<TMP_Text>() : null;
+            if (stableRelicCountV31 == null)
+                stableRelicCountV31 = CreateRuntimeText(
+                    libraryPanelRect, "StableCollectedCountV31", "",
+                    17f, FontStyles.Bold, new Color32(229, 194, 114, 255));
+        }
+        if (stableRelicCountV31 == null) return;
+        // Hide all obsolete counters, including serialized scene references,
+        // without disturbing the title, guide text, or individual card labels.
+        TMP_Text[] labels = libraryPanelRect.GetComponentsInChildren<TMP_Text>(true);
+        foreach (TMP_Text label in labels)
+        {
+            if (label == null || label == stableRelicCountV31) continue;
+            if (label.name == "LibraryProgressText" ||
+                label.name == "RelicFixedCountV25" ||
+                label.name == "StableCollectedCountV30" ||
+                (label.text != null && label.text.StartsWith("COLLECTED  ")))
+                label.gameObject.SetActive(false);
+        }
+        libraryProgressText = stableRelicCountV31;
+        RectTransform rect = stableRelicCountV31.rectTransform;
+        if (rect.parent != libraryPanelRect)
+            rect.SetParent(libraryPanelRect, false);
+        // Fixed panel-space top-left anchors; NOT relative to the legacy
+        // LibraryHeader transform that caused the v2.7/v3.0 overlap.
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.sizeDelta = new Vector2(450f, 34f);
+        rect.anchoredPosition = new Vector2(42f, -113f);
+        rect.localScale = Vector3.one;
+        rect.localRotation = Quaternion.identity;
+        stableRelicCountV31.fontSize = 17f;
+        stableRelicCountV31.enableAutoSizing = false;
+        stableRelicCountV31.enableWordWrapping = false;
+        stableRelicCountV31.overflowMode = TextOverflowModes.Ellipsis;
+        stableRelicCountV31.alignment = TextAlignmentOptions.Left;
+        stableRelicCountV31.raycastTarget = false;
+        stableRelicCountV31.gameObject.SetActive(true);
+        stableRelicCountV31.transform.SetAsLastSibling();
+        // Keep the existing UI button as the highest sibling where applicable.
+        if (libraryCloseButton != null && libraryCloseButton.transform.parent == libraryPanelRect)
+            libraryCloseButton.transform.SetAsLastSibling();
+        stableRelicCountV31.text = "COLLECTED  " + CollectedCount + " / " + TotalCards;
+    }
+
     private void OpenLibrary()
     {
         if (libraryOpen || readingCard || pendingCollectedCardPopup)
@@ -407,6 +689,7 @@ public sealed class IndigiTrailTermCardCollectionManager :
         EnsureCollectionLibraryUI();
         RebuildLibraryCards();
         RefreshLibraryProgress();
+        ApplyCulturalRelicLibraryLayout();
 
         libraryOpen = true;
 
@@ -414,6 +697,9 @@ public sealed class IndigiTrailTermCardCollectionManager :
         {
             libraryOverlay.transform.SetAsLastSibling();
             libraryOverlay.SetActive(true);
+            RestoreCulturalRelicLibraryLayoutV26();
+            FixRelicLibraryCounterV30();
+            EnforceStableRelicCountV31();
             StartLibraryOpeningAnimation();
         }
 
@@ -848,6 +1134,8 @@ public sealed class IndigiTrailTermCardCollectionManager :
     {
         if (libraryProgressText != null)
             libraryProgressText.text = "COLLECTED  " + CollectedCount + " / " + TotalCards;
+        if (relicFixedCountV25 != null)
+            relicFixedCountV25.text = "COLLECTED  " + CollectedCount + " / " + TotalCards;
     }
 
     private void EnsureRuntimeCloseButton()
@@ -975,6 +1263,7 @@ public sealed class IndigiTrailTermCardCollectionManager :
         ConfigureButtonFeedback(libraryOpenButton, 1.055f, 0.965f);
         ConfigureButtonFeedback(libraryCloseButton, 1.10f, 0.94f);
         RefreshLibraryProgress();
+        ApplyCulturalRelicLibraryLayout();
     }
 
     private Button CreateLibraryHudButton(Transform parent)
@@ -1000,7 +1289,7 @@ public sealed class IndigiTrailTermCardCollectionManager :
         TMP_Text label = CreateRuntimeText(
             buttonObject.transform,
             "LibraryButtonLabel",
-            "TERM CARDS",
+            "CULTURAL RELICS",
             22f,
             FontStyles.Bold,
             new Color32(237, 205, 125, 255));
@@ -1061,7 +1350,7 @@ public sealed class IndigiTrailTermCardCollectionManager :
         TMP_Text title = CreateRuntimeText(
             header.transform,
             "LibraryTitle",
-            "TERM CARDS",
+            "CULTURAL RELICS",
             38f,
             FontStyles.Bold,
             new Color32(248, 240, 220, 255));
@@ -1213,8 +1502,311 @@ public sealed class IndigiTrailTermCardCollectionManager :
         }
     }
 
+    private void ApplyCulturalRelicLibraryLayout()
+    {
+        if (libraryOverlay == null || libraryGridRoot == null) return;
+        Transform header = FindChildRecursive(libraryOverlay.transform, "LibraryHeader");
+        if (header != null)
+        {
+            Transform titleObject = FindChildRecursive(header, "LibraryTitle");
+            TMP_Text heading = titleObject != null ? titleObject.GetComponent<TMP_Text>() : null;
+            if (heading != null)
+            {
+                heading.text = "CULTURAL RELICS";
+                heading.fontSize = 30f;
+                heading.enableAutoSizing = false;
+                heading.enableWordWrapping = false;
+                heading.overflowMode = TextOverflowModes.Ellipsis;
+                heading.alignment = TextAlignmentOptions.Left;
+                heading.rectTransform.anchorMin = new Vector2(0.06f, 0.48f);
+                heading.rectTransform.anchorMax = new Vector2(0.68f, 0.92f);
+                heading.rectTransform.offsetMin = Vector2.zero;
+                heading.rectTransform.offsetMax = Vector2.zero;
+                heading.rectTransform.localScale = Vector3.one;
+            }
+            if (libraryProgressText != null)
+            {
+                libraryProgressText.fontSize = 18f;
+                libraryProgressText.enableAutoSizing = false;
+                libraryProgressText.enableWordWrapping = false;
+                libraryProgressText.alignment = TextAlignmentOptions.Left;
+                libraryProgressText.rectTransform.anchorMin = new Vector2(0.06f, 0.08f);
+                libraryProgressText.rectTransform.anchorMax = new Vector2(0.68f, 0.42f);
+                libraryProgressText.rectTransform.offsetMin = Vector2.zero;
+                libraryProgressText.rectTransform.offsetMax = Vector2.zero;
+                libraryProgressText.rectTransform.localScale = Vector3.one;
+                // Count text remains managed by RefreshLibraryProgress().
+            }
+        }
+
+        Transform hintObject = FindChildRecursive(libraryOverlay.transform, "LibraryHint");
+        TMP_Text hint = hintObject != null ? hintObject.GetComponent<TMP_Text>() : null;
+        if (hint != null)
+        {
+            hint.text = "Select a collected relic to review its information.";
+            hint.fontSize = 17f;
+            hint.enableAutoSizing = false;
+            hint.enableWordWrapping = false;
+        }
+
+        libraryGridRoot.anchorMin = new Vector2(0.055f, 0.075f);
+        libraryGridRoot.anchorMax = new Vector2(0.945f, 0.69f);
+        libraryGridRoot.offsetMin = Vector2.zero;
+        libraryGridRoot.offsetMax = Vector2.zero;
+        libraryGridRoot.localScale = Vector3.one;
+
+        ContentSizeFitter fitter = libraryGridRoot.GetComponent<ContentSizeFitter>();
+        if (fitter != null) fitter.enabled = false;
+        HorizontalLayoutGroup horizontal = libraryGridRoot.GetComponent<HorizontalLayoutGroup>();
+        if (horizontal != null) horizontal.enabled = false;
+        VerticalLayoutGroup vertical = libraryGridRoot.GetComponent<VerticalLayoutGroup>();
+        if (vertical != null) vertical.enabled = false;
+        GridLayoutGroup grid = libraryGridRoot.GetComponent<GridLayoutGroup>();
+        if (grid != null)
+        {
+            grid.enabled = true;
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 3;
+            grid.startAxis = GridLayoutGroup.Axis.Horizontal;
+            grid.startCorner = GridLayoutGroup.Corner.UpperLeft;
+            grid.childAlignment = TextAnchor.UpperCenter;
+            grid.padding = new RectOffset(0, 0, 0, 0);
+            grid.spacing = new Vector2(15f, 14f);
+            // Use actual panel dimensions when available; otherwise match the
+            // existing 1240x790 Canvas reference design.
+            float width = libraryGridRoot.rect.width;
+            float height = libraryGridRoot.rect.height;
+            if (width < 100f) width = 1060f;
+            if (height < 100f) height = 470f;
+            float cellWidth = Mathf.Max(110f, (width - 2f * grid.spacing.x) / 3f);
+            float cellHeight = Mathf.Max(105f, (height - grid.spacing.y) / 2f);
+            grid.cellSize = new Vector2(cellWidth, cellHeight);
+        }
+    }
+
+    // v2.7: Position the *authoritative*, saved-reference progress text
+    // below the library title. v2.6's header.Find() lookup can miss a
+    // pre-existing scene-authored progress object with a different parent.
+    // This runs only when opening the library; no scene YAML is modified.
+    private void AlignRelicCollectedCounterV27()
+    {
+        if (libraryPanelRect == null)
+            return;
+
+        Transform header = FindChildRecursive(libraryPanelRect, "LibraryHeader");
+        if (header == null)
+        {
+            Debug.LogWarning("[Relic Library v2.7] LibraryHeader not found; counter unchanged.", this);
+            return;
+        }
+
+        TMP_Text counter = libraryProgressText;
+        if (counter == null)
+        {
+            Transform found = FindChildRecursive(libraryPanelRect, "LibraryProgressText");
+            if (found != null)
+                counter = found.GetComponent<TMP_Text>();
+        }
+        if (counter == null)
+        {
+            Debug.LogWarning("[Relic Library v2.7] Progress counter not found.", this);
+            return;
+        }
+
+        // Disable any unused duplicate counters from earlier UI revisions,
+        // but keep the live manager-bound counter and its collection count.
+        TMP_Text[] labels = libraryPanelRect.GetComponentsInChildren<TMP_Text>(true);
+        foreach (TMP_Text label in labels)
+        {
+            if (label == null || label == counter)
+                continue;
+            if (label.name == "LibraryProgressText" || label.name == "RelicFixedCountV25")
+                label.gameObject.SetActive(false);
+        }
+
+        libraryProgressText = counter;
+        RectTransform rect = counter.rectTransform;
+        rect.SetParent(header, false);
+        rect.anchorMin = new Vector2(0.055f, 0.10f);
+        rect.anchorMax = new Vector2(0.62f, 0.46f);
+        rect.pivot = new Vector2(0f, 0.5f);
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        rect.localPosition = Vector3.zero;
+        // Anchored offsets, not localPosition, must control a stretched RectTransform.
+        rect.anchoredPosition = Vector2.zero;
+        rect.localRotation = Quaternion.identity;
+        rect.localScale = Vector3.one;
+        counter.fontSize = 18f;
+        counter.enableAutoSizing = false;
+        counter.enableWordWrapping = false;
+        counter.overflowMode = TextOverflowModes.Ellipsis;
+        counter.alignment = TextAlignmentOptions.Left;
+        counter.raycastTarget = false;
+        counter.gameObject.SetActive(true);
+        RefreshLibraryProgress();
+        Debug.Log("[Relic Library v2.7] Collected counter positioned under title.", this);
+    }
+
+    // Normalize existing library transforms at opening, without creating new
+    // children under TermCardLibraryPanel. Preserve the existing title/count,
+    // thumbnail tiles, close handlers and reading popup.
+    private void RestoreCulturalRelicLibraryLayoutV26()
+    {
+        if (libraryOverlay == null || libraryPanelRect == null || libraryGridRoot == null)
+            return;
+
+        RectTransform overlayRect = libraryOverlay.GetComponent<RectTransform>();
+        if (overlayRect != null)
+            StretchRuntime(overlayRect);
+
+        libraryPanelRect.anchorMin = new Vector2(0.5f, 0.5f);
+        libraryPanelRect.anchorMax = new Vector2(0.5f, 0.5f);
+        libraryPanelRect.pivot = new Vector2(0.5f, 0.5f);
+        libraryPanelRect.anchoredPosition = Vector2.zero;
+        libraryPanelRect.sizeDelta = new Vector2(1240f, 790f);
+        libraryPanelRect.localRotation = Quaternion.identity;
+        libraryPanelRect.localScale = Vector3.one;
+        libraryPanelBaseScale = Vector3.one;
+
+        Transform frame = FindChildRecursive(libraryPanelRect, "GoldFrame");
+        if (frame != null)
+        {
+            RectTransform rect = frame as RectTransform;
+            if (rect != null) StretchRuntime(rect, -4f, -4f, -4f, -4f);
+        }
+        Transform surface = FindChildRecursive(libraryPanelRect, "InnerSurface");
+        if (surface != null)
+        {
+            RectTransform rect = surface as RectTransform;
+            if (rect != null) StretchRuntime(rect, 5f, 5f, 5f, 5f);
+        }
+
+        // Remove only legacy v2.5 *runtime* duplicate labels, if any exist.
+        Transform duplicateTitle = libraryPanelRect.Find("RelicFixedTitleV25");
+        if (duplicateTitle != null) duplicateTitle.gameObject.SetActive(false);
+        Transform duplicateCount = libraryPanelRect.Find("RelicFixedCountV25");
+        if (duplicateCount != null) duplicateCount.gameObject.SetActive(false);
+
+        Transform header = FindChildRecursive(libraryPanelRect, "LibraryHeader");
+        if (header != null)
+        {
+            header.gameObject.SetActive(true);
+            RectTransform headerRect = header as RectTransform;
+            if (headerRect != null)
+            {
+                headerRect.anchorMin = new Vector2(0f, 0.80f);
+                headerRect.anchorMax = Vector2.one;
+                headerRect.offsetMin = Vector2.zero;
+                headerRect.offsetMax = Vector2.zero;
+                headerRect.localScale = Vector3.one;
+            }
+
+            Transform title = header.Find("LibraryTitle");
+            if (title != null)
+            {
+                title.gameObject.SetActive(true);
+                TMP_Text label = title.GetComponent<TMP_Text>();
+                if (label != null)
+                {
+                    label.text = "CULTURAL RELICS";
+                    label.fontSize = 32f;
+                    label.enableAutoSizing = false;
+                    label.enableWordWrapping = false;
+                    label.overflowMode = TextOverflowModes.Ellipsis;
+                    label.alignment = TextAlignmentOptions.Left;
+                    label.raycastTarget = false;
+                }
+                RectTransform rect = title as RectTransform;
+                if (rect != null)
+                {
+                    rect.anchorMin = new Vector2(0.055f, 0.49f);
+                    rect.anchorMax = new Vector2(0.73f, 0.91f);
+                    rect.offsetMin = Vector2.zero;
+                    rect.offsetMax = Vector2.zero;
+                    rect.localScale = Vector3.one;
+                }
+            }
+
+            Transform count = header.Find("LibraryProgressText");
+            if (count != null)
+            {
+                count.gameObject.SetActive(true);
+                TMP_Text label = count.GetComponent<TMP_Text>();
+                if (label != null)
+                {
+                    libraryProgressText = label;
+                    label.fontSize = 18f;
+                    label.enableAutoSizing = false;
+                    label.enableWordWrapping = false;
+                    label.alignment = TextAlignmentOptions.Left;
+                    label.raycastTarget = false;
+                }
+                RectTransform rect = count as RectTransform;
+                if (rect != null)
+                {
+                    rect.anchorMin = new Vector2(0.055f, 0.10f);
+                    rect.anchorMax = new Vector2(0.73f, 0.47f);
+                    rect.offsetMin = Vector2.zero;
+                    rect.offsetMax = Vector2.zero;
+                    rect.localScale = Vector3.one;
+                }
+            }
+        }
+
+        if (surface != null)
+        {
+            // Restore the original, scene-tested 3-column layout under the
+            // InnerSurface RectTransform instead of positioning it on the panel.
+            libraryGridRoot.anchorMin = new Vector2(0.055f, 0.075f);
+            libraryGridRoot.anchorMax = new Vector2(0.945f, 0.69f);
+            libraryGridRoot.offsetMin = Vector2.zero;
+            libraryGridRoot.offsetMax = Vector2.zero;
+            libraryGridRoot.localScale = Vector3.one;
+            GridLayoutGroup grid = libraryGridRoot.GetComponent<GridLayoutGroup>();
+            if (grid != null)
+            {
+                grid.enabled = true;
+                grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                grid.constraintCount = 3;
+                grid.startAxis = GridLayoutGroup.Axis.Horizontal;
+                grid.startCorner = GridLayoutGroup.Corner.UpperLeft;
+                grid.childAlignment = TextAnchor.UpperCenter;
+                grid.spacing = new Vector2(15f, 14f);
+                Canvas.ForceUpdateCanvases();
+                float width = libraryGridRoot.rect.width;
+                float height = libraryGridRoot.rect.height;
+                if (width < 500f) width = 1060f;
+                if (height < 300f) height = 470f;
+                grid.cellSize = new Vector2(
+                    Mathf.Max(250f, (width - 2f * grid.spacing.x) / 3f),
+                    Mathf.Max(175f, (height - grid.spacing.y) / 2f));
+            }
+        }
+
+        if (libraryCloseButton != null)
+        {
+            RectTransform closeRect = libraryCloseButton.GetComponent<RectTransform>();
+            if (closeRect != null)
+            {
+                closeRect.anchorMin = Vector2.one;
+                closeRect.anchorMax = Vector2.one;
+                closeRect.pivot = Vector2.one;
+                closeRect.anchoredPosition = new Vector2(-18f, -18f);
+                closeRect.sizeDelta = new Vector2(56f, 56f);
+                closeRect.localScale = Vector3.one;
+            }
+            libraryCloseButton.transform.SetAsLastSibling();
+        }
+        RefreshLibraryProgress();
+        AlignRelicCollectedCounterV27();
+        Debug.Log("[Relic Library v2.6] Panel recentered; 3-column grid and original header restored.", this);
+    }
+
     private void CreateLibraryCardEntry(IndigiTrailTermCardCollectible card)
     {
+        // Visual presentation only: CardId, collected status and the existing
+        // Click-to-Read handler continue to come from the original card object.
         bool unlocked = IsCollected(card.CardId);
         Color background = unlocked
             ? new Color32(28, 65, 61, 250)
@@ -1238,32 +1830,72 @@ public sealed class IndigiTrailTermCardCollectionManager :
             ? new Color32(204, 161, 72, 255)
             : new Color32(100, 100, 94, 210);
 
+        // Important: the thumbnail is created DIRECTLY with the tile; it no
+        // longer depends on a sceneLoaded / LateUpdate helper running later.
+        string resource = IndigiTrailCulturalRelicExhibit.GetArtResourcePath(
+            gameObject.scene.name, card.CardId);
+        Sprite artwork = Resources.Load<Sprite>(resource);
+        artwork = WithoutEmbeddedWeek2CaptionV30(artwork, card.CardId);
+        if (artwork != null)
+        {
+            GameObject preview = CreateRuntimeImage(
+                cardObject.transform, "RelicPreviewArtwork", Color.white, false);
+            RectTransform previewRect = preview.GetComponent<RectTransform>();
+            previewRect.anchorMin = new Vector2(0.085f, 0.41f);
+            previewRect.anchorMax = new Vector2(0.915f, 0.96f);
+            previewRect.offsetMin = Vector2.zero;
+            previewRect.offsetMax = Vector2.zero;
+            Image artworkImage = preview.GetComponent<Image>();
+            artworkImage.sprite = artwork;
+            artworkImage.type = Image.Type.Simple;
+            artworkImage.preserveAspect = true;
+            artworkImage.raycastTarget = false;
+            // Locked tiles retain a dark silhouette without leaking details.
+            artworkImage.color = unlocked
+                ? Color.white
+                : new Color(0.30f, 0.30f, 0.30f, 0.16f);
+        }
+        else
+        {
+            Debug.LogWarning("[Relic Library v2.4] Missing preview Sprite: " + resource, this);
+        }
+
         TMP_Text title = CreateRuntimeText(
             cardObject.transform,
             "CardTitle",
             unlocked ? card.Term : "LOCKED",
-            unlocked && card.Term.Length > 28 ? 23f : 27f,
+            18f,
             FontStyles.Bold,
             unlocked ? new Color32(246, 237, 217, 255) : new Color32(172, 172, 165, 255));
-        title.rectTransform.anchorMin = new Vector2(0.07f, 0.31f);
-        title.rectTransform.anchorMax = new Vector2(0.93f, 0.90f);
+        title.rectTransform.anchorMin = new Vector2(0.055f, 0.17f);
+        title.rectTransform.anchorMax = new Vector2(0.945f, 0.415f);
         title.rectTransform.offsetMin = Vector2.zero;
         title.rectTransform.offsetMax = Vector2.zero;
         title.alignment = TextAlignmentOptions.Center;
+        title.enableAutoSizing = true;
+        title.fontSizeMin = 11f;
+        title.fontSizeMax = 18f;
         title.enableWordWrapping = true;
+        title.overflowMode = TextOverflowModes.Ellipsis;
+        title.raycastTarget = false;
 
         TMP_Text status = CreateRuntimeText(
             cardObject.transform,
             "CardStatus",
             unlocked ? "CLICK TO READ" : "EXPLORE TO UNLOCK",
-            14f,
+            12f,
             FontStyles.Bold,
             unlocked ? new Color32(222, 190, 112, 255) : new Color32(132, 132, 127, 255));
-        status.rectTransform.anchorMin = new Vector2(0.07f, 0.07f);
-        status.rectTransform.anchorMax = new Vector2(0.93f, 0.28f);
+        status.rectTransform.anchorMin = new Vector2(0.055f, 0.045f);
+        status.rectTransform.anchorMax = new Vector2(0.945f, 0.165f);
         status.rectTransform.offsetMin = Vector2.zero;
         status.rectTransform.offsetMax = Vector2.zero;
         status.alignment = TextAlignmentOptions.Center;
+        status.enableAutoSizing = true;
+        status.fontSizeMin = 10f;
+        status.fontSizeMax = 12f;
+        status.enableWordWrapping = false;
+        status.raycastTarget = false;
 
         IndigiTrailTermCardCollectible capturedCard = card;
         button.onClick.AddListener(delegate { OnLibraryCardClicked(capturedCard); });
