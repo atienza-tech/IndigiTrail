@@ -28,6 +28,7 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
 
     private const string RuntimeObjectName = "__IndigiTrailAchievements";
     private const string PlayerPrefsKey = "IndigiTrail.Achievements.v1";
+    private bool cloudInitialized;
 
     public const string KnowledgeSeeker = "knowledge_seeker";
     public const string IfugaoExplorer = "ifugao_explorer";
@@ -117,17 +118,33 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
         Instance = this;
         gameObject.name = RuntimeObjectName;
         DontDestroyOnLoad(gameObject);
+        // WebGL achievements are server-authoritative across Teacher Reset.
+        // Never import unversioned PlayerPrefs from an earlier reset epoch.
+#if !UNITY_WEBGL || UNITY_EDITOR
         LoadLocalUnlocks();
+#endif
     }
 
     private void Start()
     {
+        // The website bridge/auth session may not be ready on the first frame.
+        // Retry read-only cloud initialization until we have the current epoch.
+        // Never replay old PlayerPrefs unlocks while waiting.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        StartCoroutine(RequestCurrentEpochAchievementsUntilReady());
+#else
         IndigiTrailAchievementCloudSync.RequestUnlockedAchievements(gameObject.name);
-
-        // Backfill local achievement unlocks to the website/Firestore.
-        // This is important if an achievement was earned while the website
-        // bridge was temporarily missing or not ready.
         StartCoroutine(SyncLocalUnlocksToCloudAfterDelay());
+#endif
+    }
+
+    private IEnumerator RequestCurrentEpochAchievementsUntilReady()
+    {
+        while (!cloudInitialized)
+        {
+            IndigiTrailAchievementCloudSync.RequestUnlockedAchievements(gameObject.name);
+            yield return new WaitForSecondsRealtime(3f);
+        }
     }
 
     private IEnumerator SyncLocalUnlocksToCloudAfterDelay()
@@ -202,6 +219,9 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
 
     public bool TryUnlock(string achievementId)
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (!cloudInitialized) return false;
+#endif
         AchievementDefinition definition = GetDefinition(achievementId);
         if (definition == null || unlocked.Contains(achievementId))
             return false;
@@ -228,6 +248,12 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
 
     public void OnWebAchievementsLoaded(string responseJson)
     {
+        // Ignore late duplicate responses after the first successful sync;
+        // otherwise a stale response could clear a newly earned achievement.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (cloudInitialized)
+            return;
+#endif
         if (string.IsNullOrWhiteSpace(responseJson))
             return;
 
@@ -251,6 +277,12 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
         if (response.achievementIds == null)
             return;
 
+        // The cloud list is authoritative for this adventure reset generation.
+        // Replacing (rather than unioning) also erases stale WebGL PlayerPrefs
+        // awards from older generations. The website refuses stale queued IDs.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        unlocked.Clear();
+#endif
         bool changed = false;
         for (int i = 0; i < response.achievementIds.Length; i++)
         {
@@ -259,12 +291,13 @@ public sealed class IndigiTrailAchievementManager : MonoBehaviour
                 changed = true;
         }
 
-        if (changed)
-            SaveLocalUnlocks();
-
-        // Cloud may be missing an achievement that exists locally from a
-        // previous session. Re-send all local unlocks so the website catches up.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        cloudInitialized = true;
+        SaveLocalUnlocks();
+#else
+        if (changed) SaveLocalUnlocks();
         SyncAllLocalUnlocksToCloud();
+#endif
     }
 
     private static AchievementDefinition GetDefinition(string id)

@@ -2762,12 +2762,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
-  culturalModelPrefab: {fileID: 0}
-  exhibitHeading: CULTURAL EXHIBIT
-  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
-  modelLocalOffset: {x: 0, y: 0.58, z: 0}
-  modelSizeMultiplier: 1
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
   hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &178310213
 GameObject:
   m_ObjectHideFlags: 0
@@ -7088,12 +7088,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
-  culturalModelPrefab: {fileID: 0}
-  exhibitHeading: CULTURAL EXHIBIT
-  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
-  modelLocalOffset: {x: 0, y: 0.58, z: 0}
-  modelSizeMultiplier: 1
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
   hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &389707997
 GameObject:
   m_ObjectHideFlags: 0
@@ -10127,7 +10127,7 @@ MonoBehaviour:
   rotateTarget: {fileID: 603383769}
   faceDistance: 4
   rotationSpeed: 180
-  rotationOffsetY: 0
+  rotationOffsetY: -44.1
   returnToOriginalRotation: 1
 --- !u!1001 &615272967
 PrefabInstance:
@@ -10899,12 +10899,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
-  culturalModelPrefab: {fileID: 0}
-  exhibitHeading: CULTURAL EXHIBIT
-  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
-  modelLocalOffset: {x: 0, y: 0.58, z: 0}
-  modelSizeMultiplier: 1
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
   hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1001 &673256144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28468,12 +28468,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
-  culturalModelPrefab: {fileID: 0}
-  exhibitHeading: CULTURAL EXHIBIT
-  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
-  modelLocalOffset: {x: 0, y: 0.58, z: 0}
-  modelSizeMultiplier: 1
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
   hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &1708861410
 GameObject:
   m_ObjectHideFlags: 0
@@ -28728,10 +28728,8 @@ MonoBehaviour:
     to their identity as a community.
 
 
-
     Other Indigenous Peoples also have their
     own distinct languages, beliefs, arts, customs, traditions, and cultural practices.
-
 
 
     These
@@ -28754,7 +28752,7 @@ MonoBehaviour:
   cameraStartPoint: {fileID: 1788503592}
   cameraEndPoint: {fileID: 0}
   transitionDuration: 1
-  observationDuration: 4
+  observationDuration: 2.92
   orbitDegrees: 360
   movementCurve:
     serializedVersion: 2
@@ -33811,12 +33809,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
-  culturalModelPrefab: {fileID: 0}
-  exhibitHeading: CULTURAL EXHIBIT
-  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
-  modelLocalOffset: {x: 0, y: 0.58, z: 0}
-  modelSizeMultiplier: 1
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
   hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1 &1957986546
 GameObject:
   m_ObjectHideFlags: 0
@@ -35311,11 +35309,9 @@ MonoBehaviour:
     connections with their community across generations.
 
 
-
-    This provides an
-    example of historical continuity, which refers to how Indigenous Peoples maintain
-    connections with their ancestors, histories, traditions, and communities through
-    time.'
+    This provides an example
+    of historical continuity, which refers to how Indigenous Peoples maintain connections
+    with their ancestors, histories, traditions, and communities through time.'
   informationImage: {fileID: 0}
 --- !u!65 &2030245982
 BoxCollider:
@@ -36680,12 +36676,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6661d711e04814e4089217c3928cb502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndigiTrailCulturalRelicExhibit
-  culturalModelPrefab: {fileID: 0}
-  exhibitHeading: CULTURAL EXHIBIT
-  modelLocalEulerAngles: {x: 0, y: 0, z: 0}
-  modelLocalOffset: {x: 0, y: 0.58, z: 0}
-  modelSizeMultiplier: 1
+  faceCameraOnYAxis: 1
+  exhibitWorldHeight: 1.55
+  imageLocalOffset: {x: 0, y: 0.25, z: 0}
   hideOriginalFloatingCard: 1
+  artworkWidthMultiplier: 1.3
+  artworkCanvasYOffset: 22
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
